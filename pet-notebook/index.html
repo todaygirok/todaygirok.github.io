@@ -166,6 +166,13 @@ h1{font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:-.03em;line-hei
 .hint b{color:var(--sage-deep);font-weight:700}
 .refbox{margin-top:14px;border:1.5px solid var(--butter-line);border-radius:14px;padding:12px 14px;background:var(--butter);font-size:15.5px;color:#5C4D16;line-height:1.65}
 .refbox b{color:#4A3D12;font-weight:700}
+.safe-note{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--butter-line);background:#FFFEF9;font-size:15px;line-height:1.6;color:#5C4D16}
+.safe-note .sn-ic{flex:none;width:30px;height:30px;border-radius:10px;background:var(--butter);display:flex;align-items:center;justify-content:center;font-size:16px}
+.safe-note b{color:#4A3D12;font-weight:700}
+.safe-note .sn-sub{display:block;margin-top:4px;font-size:13.5px;color:#8A6F5C;line-height:1.5}
+.safe-note.warn{border-color:var(--peach-line);background:#FFF7FA;color:#7A4A5E}
+.safe-note.warn .sn-ic{background:var(--peach-soft)}
+.safe-note.warn b{color:#8A4A62}
 
 /* ── Profile photo ── */
 .photo-box{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px;max-width:620px;border-radius:18px;background:linear-gradient(135deg,#F7FCF4,#EAF7E4);border:1.5px dashed var(--sage-line)}
@@ -680,6 +687,15 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       <div class="card butter">
         <h3><span class="h-ico" aria-hidden="true">💾</span>저장 · 백업 안내</h3>
         <p class="hint">기록은 <b>이 브라우저(localStorage)</b>에만 자동 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에는 위의 <b>⬇️ 백업 저장</b>으로 JSON 파일을 내려받아 두세요. 새 기기에서는 <b>📂 불러오기</b>로 그대로 되살릴 수 있어요. 출력물이 필요하면 <b>🖨️ 인쇄·PDF</b>를 누르면 A4 요약본이 만들어져요.</p>
+        <div class="safe-note">
+          <span class="sn-ic" aria-hidden="true">🔒</span>
+          <div><b>개인정보는 내 폰 안에만!</b> 입력한 모든 기록과 사진은 외부 서버로 전송되지 않고 <b>내 폰 브라우저에만 저장</b>되니 개인정보가 안전해요.</div>
+        </div>
+        <div class="safe-note warn">
+          <span class="sn-ic" aria-hidden="true">📱</span>
+          <div><b>앱 안에서 바로 열면 기록이 지워질 수 있어요</b><br>인스타그램·유튜브·카카오톡 같은 <b>앱 안에서 링크를 바로 열면 임시 브라우저 창</b>으로 열려요. 이 창은 창을 닫거나 앱이 새로고침될 때 함께 사라져서 기록이 지워질 수 있어요. <b>사파리(iPhone)·크롬(Android)</b>으로 열어야 내 폰에 기록이 오래, 안전하게 남아요. <b>‘홈 화면에 추가’</b>해 두면 일반 앱처럼 편하게 바로 열 수 있어요.
+            <span class="sn-sub">iPhone 사파리: 공유 버튼 → ‘홈 화면에 추가’ / Android 크롬: ⋮ 메뉴 → ‘홈 화면에 추가’</span></div>
+        </div>
         <div class="mini-row" style="margin-top:12px">
           <button class="btn small danger-ghost" id="resetAllBtn" type="button">모든 기록 지우기</button>
         </div>
