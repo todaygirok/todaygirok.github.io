@@ -588,19 +588,45 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
 }
 
 
-/* ── 우리 동네 동물병원 찾기 카드 ── */
-.vet-card{background:linear-gradient(160deg,#FFF4F9 0%,#FFFDF4 52%,#EEFBF4 100%);border-color:#FFDCE8}
-.vet-card .hint{margin-top:6px}
-.vet-card .field{margin-top:12px}
-.vet-card .vet-links{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
-.vet-card .vet-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:11px 14px;border-radius:999px;border:2px solid #fff;text-decoration:none;font-family:'Gowun Dodum',sans-serif;font-weight:400;font-size:16px;line-height:1.3;text-align:center;letter-spacing:-.01em;box-shadow:0 4px 0 rgba(244,154,193,.24),0 8px 16px rgba(255,185,207,.18);transition:transform .12s,filter .12s;overflow-wrap:anywhere}
-.vet-card .vet-link:hover{filter:brightness(1.02)}
-.vet-card .vet-link:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(244,154,193,.24)}
-.vet-card .vet-link.naver{background:linear-gradient(135deg,#DDF5E7,#EAF8F1);color:#2F5A3E}
-.vet-card .vet-link.night{background:linear-gradient(135deg,#FFE0EC,#FFD9C8);color:#7A4A5E}
-.vet-card .vet-link.kakao{background:linear-gradient(135deg,#FFF3B8,#FFE79A);color:#6E5A0F}
-.vet-card .vet-note{margin-top:11px;font-size:14px;line-height:1.6;color:var(--sub)}
-.vet-card .vet-note b{color:var(--ink)}
+/* ── 📍 동네 탭 · 우리 동네 + 파스텔 바로가기 + 지도 토글 ── */
+.town-card{background:linear-gradient(160deg,#FFF4F9 0%,#FFFDF4 52%,#EEFBF4 100%);border-color:#FFDCE8}
+.town-card .hint{margin-top:6px}
+.town-search{display:flex;gap:8px;margin-top:12px;align-items:stretch}
+.town-search .inp{flex:1 1 auto;min-width:0}
+.town-save{flex:none;min-height:54px;padding:10px 18px;font-size:16.5px;white-space:nowrap}
+.town-status{margin-top:9px;font-size:14.5px;line-height:1.55;color:var(--sub);min-height:1.3em}
+.town-status.on{color:#3F6B55;font-weight:600}
+.town-links-card .map-toggle{display:inline-flex;gap:6px;padding:4px;border-radius:999px;background:#FFF4F8;border:2px solid #FFE3EC;margin-top:12px;max-width:100%}
+.map-pill{border:1.5px solid transparent;background:transparent;border-radius:999px;padding:8px 14px;font-family:'Gowun Dodum',sans-serif;font-size:14.5px;line-height:1.3;color:var(--sub);min-height:40px;white-space:nowrap}
+.map-pill.is-active{background:#fff;border-color:#FF9EBB;color:#7A4A5E;font-weight:700;box-shadow:0 2px 6px rgba(255,185,207,.30)}
+.map-pill:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.town-links-card .town-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:12px}
+.town-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;padding:10px 4px;border-radius:22px;border:2px solid #fff;text-decoration:none;font-family:'Gowun Dodum',sans-serif;font-size:14.5px;line-height:1.28;text-align:center;letter-spacing:-.01em;word-break:keep-all;box-shadow:0 4px 0 rgba(244,154,193,.24),0 8px 16px rgba(255,185,207,.18);transition:transform .12s,filter .12s;min-width:0}
+.town-link:hover{filter:brightness(1.02)}
+.town-link:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(244,154,193,.24)}
+.town-link:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.town-link .tl-ico{font-size:22px;line-height:1}
+.town-link .tl-lbl{display:block;max-width:100%}
+.town-link.t-vet{grid-column:span 2;background:linear-gradient(135deg,#DDF5E7,#EAF8F1);color:#2F5A3E}
+.town-link.t-night{grid-column:span 2;background:linear-gradient(135deg,#FFE0EC,#FFD9C8);color:#7A4A5E}
+.town-link.t-park{grid-column:span 2;background:linear-gradient(135deg,#DDF2D6,#EAF8E0);color:#3F6B55}
+.town-link.t-food{grid-column:span 3;background:linear-gradient(135deg,#FFF3B8,#FFE79A);color:#6E5A0F}
+.town-link.t-cafe{grid-column:span 3;background:linear-gradient(135deg,#F2EFFF,#FFEAF1);color:#7A4A5E}
+.town-note{margin-top:12px;font-size:14px;line-height:1.6;color:var(--sub)}
+.town-note b{color:var(--ink)}
+@media (min-width:760px){
+  .town-links-card .town-grid{grid-template-columns:repeat(5,1fr);gap:10px}
+  .town-link{grid-column:auto !important;flex-direction:row;gap:7px;min-height:56px;padding:10px 8px;font-size:16px;border-radius:999px}
+  .town-link .tl-ico{font-size:20px}
+}
+
+/* ── 🏥 병원 탭: 예방접종·구충 + 진료 기록·가계부 서브 토글 ── */
+.hosp-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding:5px;border-radius:24px;background:#FFF4F8;border:2px solid #FFE3EC;box-shadow:0 4px 12px rgba(255,170,195,.14)}
+.hosp-toggle-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:18px;border:1.5px solid transparent;background:transparent;font-family:'Gowun Dodum',sans-serif;font-size:15px;line-height:1.3;color:var(--sub);padding:8px 6px;word-break:keep-all;min-width:0}
+.hosp-toggle-btn.is-active{background:linear-gradient(135deg,#FFE0EC,#FFF3C4);border-color:#fff;color:#7A4A5E;font-weight:700;box-shadow:0 3px 8px rgba(255,185,207,.35)}
+.hosp-toggle-btn:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.hosp-sub{display:none}
+.hosp-sub.is-active{display:block;animation:fadeIn .18s ease}
 
 /* ── 우리 아이 전환 바 ── */
 .petbar{margin-top:12px;padding:12px 14px;background:linear-gradient(160deg,#FFF7FB 0%,#FFFDF5 55%,#F1FBF5 100%);border:2px solid #FFE3EC;border-radius:24px;box-shadow:0 5px 14px rgba(255,185,207,.16)}
@@ -650,7 +676,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
   <nav class="tabs" role="tablist" aria-label="수첩 탭">
     <button class="tab is-active" type="button" role="tab" id="tabbtn-profile" aria-controls="tab-profile" aria-selected="true" data-tab="profile"><span class="ico" aria-hidden="true">🐶</span><span class="lbl">프로필</span></button>
     <button class="tab" type="button" role="tab" id="tabbtn-walk" aria-controls="tab-walk" aria-selected="false" tabindex="-1" data-tab="walk"><span class="ico" aria-hidden="true">🐾</span><span class="lbl">산책</span></button>
-    <button class="tab" type="button" role="tab" id="tabbtn-vaccine" aria-controls="tab-vaccine" aria-selected="false" tabindex="-1" data-tab="vaccine"><span class="ico" aria-hidden="true">💉</span><span class="lbl">접종</span></button>
+    <button class="tab" type="button" role="tab" id="tabbtn-town" aria-controls="tab-town" aria-selected="false" tabindex="-1" data-tab="town"><span class="ico" aria-hidden="true">📍</span><span class="lbl">동네</span></button>
     <button class="tab" type="button" role="tab" id="tabbtn-ledger" aria-controls="tab-ledger" aria-selected="false" tabindex="-1" data-tab="ledger"><span class="ico" aria-hidden="true">🏥</span><span class="lbl">병원</span></button>
     <button class="tab" type="button" role="tab" id="tabbtn-feeding" aria-controls="tab-feeding" aria-selected="false" tabindex="-1" data-tab="feeding"><span class="ico" aria-hidden="true">🥣</span><span class="lbl">사료</span></button>
   </nav>
@@ -779,53 +805,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       </div>
     </section>
 
-    <!-- ═══ 2. 예방접종·구충 ═══ -->
-    <section class="tab-panel" id="tab-vaccine" role="tabpanel" aria-labelledby="tabbtn-vaccine">
-      <div class="card">
-        <h2><span class="h-ico" aria-hidden="true">💉</span>예방접종 · 구충 기록</h2>
-        <p class="hint">다음 예정일을 적어 두면 남은 날짜(D-day)를 자동으로 세어 보여 줘요.</p>
-        <div class="upcoming" id="vacSummary"></div>
-      </div>
-
-      <div class="card">
-        <h3><span class="h-ico" aria-hidden="true">✏️</span>기록 추가</h3>
-        <div class="field-grid">
-          <div class="field">
-            <label for="vacType">접종명</label>
-            <select class="inp" id="vacType"></select>
-          </div>
-          <div class="field full" id="vacEtcWrap" hidden>
-            <label for="vacNameEtc">접종명 직접 입력</label>
-            <input class="inp" id="vacNameEtc" type="text" maxlength="40" placeholder="예: 인플루엔자" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="vacDate">맞은 날짜</label>
-            <input class="inp" id="vacDate" type="date">
-          </div>
-          <div class="field">
-            <label for="vacNext">다음 예정일 (선택)</label>
-            <input class="inp" id="vacNext" type="date">
-          </div>
-          <div class="field full">
-            <label for="vacHospital">병원명</label>
-            <input class="inp" id="vacHospital" type="text" maxlength="60" placeholder="예: ○○동물병원" autocomplete="off">
-          </div>
-          <div class="field full">
-            <label for="vacMemo">메모</label>
-            <input class="inp" id="vacMemo" type="text" maxlength="200" placeholder="예: 접종 후 이상 반응 없음" autocomplete="off">
-          </div>
-        </div>
-        <button class="btn primary block" id="vacAddBtn" type="button">예방접종 · 구충 기록 추가</button>
-        <p class="refbox">접종 시기와 횟수는 아이의 나이·건강 상태·사는 지역에 따라 다르므로 동물병원 안내를 따르세요. 심장사상충·외부기생충 예방은 보통 매월, 구충은 3~6개월 간격으로 적어 두면 놓치기 쉬운 일정을 한눈에 볼 수 있어요.</p>
-      </div>
-
-      <div class="card">
-        <h3><span class="h-ico" aria-hidden="true">📋</span>전체 기록 <small id="vacCount"></small></h3>
-        <ul class="rec-list" id="vacList"></ul>
-      </div>
-    </section>
-
-    <!-- ═══ 3. 산책·컨디션 일지 ═══ -->
+    <!-- ═══ 2. 산책·컨디션 일지 ═══ -->
     <section class="tab-panel" id="tab-walk" role="tabpanel" aria-labelledby="tabbtn-walk">
       <div id="walkDogWrap">
       <div class="card">
@@ -938,8 +918,88 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       </div>
     </section>
 
-    <!-- ═══ 4. 병원 기록·진료 가계부 ═══ -->
+    <!-- ═══ 3. 우리 동네 ═══ -->
+    <section class="tab-panel" id="tab-town" role="tabpanel" aria-labelledby="tabbtn-town">
+      <div class="card town-card">
+        <h2><span class="h-ico" aria-hidden="true">📍</span>우리 동네</h2>
+        <p class="hint">동네 이름을 한 번 저장해 두면, 아래 버튼으로 <b>동물병원 · 24시 병원 · 산책 공원 · 동반 식당 · 카페</b>를 지도에서 바로 찾아볼 수 있어요. 비워 두면 <b>내 주변</b> 기준으로 찾아요.</p>
+        <div class="town-search">
+          <input class="inp" id="townInput" type="text" maxlength="40" placeholder="예: 강남역, 성수 · 비우면 내 주변" aria-label="우리 동네 이름" autocomplete="off" enterkeyhint="done">
+          <button class="btn primary town-save" id="townSaveBtn" type="button">저장</button>
+        </div>
+        <p class="town-status" id="townStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card town-links-card">
+        <h3><span class="h-ico" aria-hidden="true">🧭</span>지도에서 바로 찾기</h3>
+        <div class="map-toggle" role="group" aria-label="지도 선택">
+          <button class="map-pill is-active" type="button" data-map="naver" aria-pressed="true">네이버 지도</button>
+          <button class="map-pill" type="button" data-map="kakao" aria-pressed="false">카카오맵</button>
+        </div>
+        <div class="town-grid">
+          <a class="town-link t-vet" id="townLinkVet" data-town-key="vet" href="https://map.naver.com/p/search/%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener"><span class="tl-ico" aria-hidden="true">🏥</span><span class="tl-lbl">동물병원</span></a>
+          <a class="town-link t-night" id="townLinkNight" data-town-key="night" href="https://map.naver.com/p/search/24%EC%8B%9C%20%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener"><span class="tl-ico" aria-hidden="true">🚨</span><span class="tl-lbl">24시 병원</span></a>
+          <a class="town-link t-park" id="townLinkPark" data-town-key="park" href="https://map.naver.com/p/search/%EC%82%B0%EC%B1%85%20%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener"><span class="tl-ico" aria-hidden="true">🌳</span><span class="tl-lbl">산책 공원</span></a>
+          <a class="town-link t-food" id="townLinkFood" data-town-key="food" href="https://map.naver.com/p/search/%EC%95%A0%EA%B2%AC%EB%8F%99%EB%B0%98%20%EC%8B%9D%EB%8B%B9" target="_blank" rel="noopener"><span class="tl-ico" aria-hidden="true">🍽️</span><span class="tl-lbl">애견동반 식당</span></a>
+          <a class="town-link t-cafe" id="townLinkCafe" data-town-key="cafe" href="https://map.naver.com/p/search/%EC%95%A0%EA%B2%AC%EB%8F%99%EB%B0%98%20%EC%B9%B4%ED%8E%98" target="_blank" rel="noopener"><span class="tl-ico" aria-hidden="true">☕</span><span class="tl-lbl">애견동반 카페</span></a>
+        </div>
+        <p class="town-note">💡 지도에서 <b>영업 중 · 24시간</b> 표시를 확인하고, 방문 전에 전화로 진료·동반 가능 여부를 한 번 더 확인해 주세요.</p>
+      </div>
+    </section>
+
+    <!-- ═══ 4. 병원 (예방접종·구충 + 진료 기록·가계부) ═══ -->
     <section class="tab-panel" id="tab-ledger" role="tabpanel" aria-labelledby="tabbtn-ledger">
+      <div class="hosp-toggle" role="tablist" aria-label="병원 탭 보기 선택">
+        <button class="hosp-toggle-btn is-active" type="button" role="tab" id="hospTabVaccine" aria-controls="hospVaccine" aria-selected="true" data-hosp="vaccine"><span aria-hidden="true">💉</span><span>예방접종·구충</span></button>
+        <button class="hosp-toggle-btn" type="button" role="tab" id="hospTabLedger" aria-controls="hospLedger" aria-selected="false" tabindex="-1" data-hosp="ledger"><span aria-hidden="true">🏥</span><span>진료 기록·가계부</span></button>
+      </div>
+
+      <div class="hosp-sub is-active" id="hospVaccine" role="tabpanel" aria-labelledby="hospTabVaccine">
+      <div class="card">
+        <h2><span class="h-ico" aria-hidden="true">💉</span>예방접종 · 구충 기록</h2>
+        <p class="hint">다음 예정일을 적어 두면 남은 날짜(D-day)를 자동으로 세어 보여 줘요.</p>
+        <div class="upcoming" id="vacSummary"></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="h-ico" aria-hidden="true">✏️</span>기록 추가</h3>
+        <div class="field-grid">
+          <div class="field">
+            <label for="vacType">접종명</label>
+            <select class="inp" id="vacType"></select>
+          </div>
+          <div class="field full" id="vacEtcWrap" hidden>
+            <label for="vacNameEtc">접종명 직접 입력</label>
+            <input class="inp" id="vacNameEtc" type="text" maxlength="40" placeholder="예: 인플루엔자" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="vacDate">맞은 날짜</label>
+            <input class="inp" id="vacDate" type="date">
+          </div>
+          <div class="field">
+            <label for="vacNext">다음 예정일 (선택)</label>
+            <input class="inp" id="vacNext" type="date">
+          </div>
+          <div class="field full">
+            <label for="vacHospital">병원명</label>
+            <input class="inp" id="vacHospital" type="text" maxlength="60" placeholder="예: ○○동물병원" autocomplete="off">
+          </div>
+          <div class="field full">
+            <label for="vacMemo">메모</label>
+            <input class="inp" id="vacMemo" type="text" maxlength="200" placeholder="예: 접종 후 이상 반응 없음" autocomplete="off">
+          </div>
+        </div>
+        <button class="btn primary block" id="vacAddBtn" type="button">예방접종 · 구충 기록 추가</button>
+        <p class="refbox">접종 시기와 횟수는 아이의 나이·건강 상태·사는 지역에 따라 다르므로 동물병원 안내를 따르세요. 심장사상충·외부기생충 예방은 보통 매월, 구충은 3~6개월 간격으로 적어 두면 놓치기 쉬운 일정을 한눈에 볼 수 있어요.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="h-ico" aria-hidden="true">📋</span>전체 기록 <small id="vacCount"></small></h3>
+        <ul class="rec-list" id="vacList"></ul>
+      </div>
+      </div>
+
+      <div class="hosp-sub" id="hospLedger" role="tabpanel" aria-labelledby="hospTabLedger">
       <div class="card">
         <h2><span class="h-ico" aria-hidden="true">🏥</span>병원 기록 · 진료 가계부</h2>
         <p class="hint">진료비를 적어 두면 월별·연도별 합계를 자동으로 계산해요. 월 칸을 누르면 그 달의 기록만 볼 수 있어요.</p>
@@ -951,20 +1011,6 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
         <div class="month-grid" id="ledMonths"></div>
         <div class="list-head" id="ledListHead"></div>
         <ul class="rec-list" id="ledList"></ul>
-      </div>
-
-      <div class="card vet-card" id="vetFinderCard">
-        <h3><span class="h-ico" aria-hidden="true">🗺️</span>우리 동네 동물병원 찾기</h3>
-        <p class="hint">동네 이름이나 병원 이름을 적고 지도에서 바로 찾아보세요. 비워 두면 <b>내 주변</b> 기준으로 열려요.</p>
-        <div class="field">
-          <input class="inp" id="vetSearchInput" type="search" maxlength="40" placeholder="동네 이름 입력 (예: 강남역, 성수 · 비우면 내 주변)" aria-label="동네 이름 또는 병원 이름" autocomplete="off" enterkeyhint="search">
-        </div>
-        <div class="vet-links">
-          <a class="vet-link naver" id="vetLinkNaver" data-vet-link="naver" href="https://map.naver.com/p/search/%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">📍 네이버 지도 · 동물병원</a>
-          <a class="vet-link night" id="vetLinkNight" data-vet-link="night" href="https://map.naver.com/p/search/24%EC%8B%9C%20%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">🚨 24시 동물병원 찾기</a>
-          <a class="vet-link kakao" id="vetLinkKakao" data-vet-link="kakao" href="https://map.kakao.com/link/search/%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">💛 카카오맵 · 동물병원</a>
-        </div>
-        <p class="vet-note">💡 지도에서 <b>영업 중 · 24시간</b> 표시를 확인하고, 방문 전에 전화로 진료 여부를 한 번 더 확인해 주세요.</p>
       </div>
 
       <div class="card">
@@ -988,6 +1034,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
           </div>
         </div>
         <button class="btn primary block" id="visitAddBtn" type="button">병원 기록 추가</button>
+      </div>
       </div>
     </section>
 
@@ -1122,7 +1169,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
   var APP_LABEL = { good: '식욕 좋음', mid: '식욕 보통', low: '식욕 적음' };
   var COND_SHORT = { good: '좋음', mid: '보통', bad: '주의' };
   var APP_SHORT = { good: '좋음', mid: '보통', low: '적음' };
-  var TAB_NAMES = ['profile', 'walk', 'vaccine', 'ledger', 'feeding'];
+  var TAB_NAMES = ['profile', 'walk', 'town', 'ledger', 'feeding'];
 
   var state;
   var pets = [];
@@ -2601,6 +2648,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       ? '<b>참고</b> · 체중은 <b>kg</b> 단위로 적습니다. 자묘부터 노령묘까지 같은 공식을 씁니다. 결과는 <b>출발점</b>이고, 2주마다 체중과 적정 체형(갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 상태)을 보며 조금씩 조정하세요.'
       : '<b>참고</b> · 체중은 <b>kg</b> 단위로 적습니다. 소형견(예: 4kg)부터 대형견(예: 30kg)까지 같은 공식을 씁니다. 결과는 <b>출발점</b>이고, 2주마다 체중과 적정 체형(갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 상태)을 보며 조금씩 조정하세요.';
     refreshVacTypes();
+    refreshTownUI();
   }
   function setSpecies(sp){
     var next = (sp === 'cat') ? 'cat' : 'dog';
@@ -2719,17 +2767,130 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     });
     window.scrollTo(0, 0);
     if(name === 'feeding'){ updateFc(); }
+    if(name === 'town'){ updateTownLinks(); }
   }
 
-  /* ─────────── 우리 동네 동물병원 찾기 ─────────── */
-  function updateVetLinks(){
-    var el = $('vetSearchInput');
-    var q = el ? el.value.replace(/^\s+|\s+$/g, '') : '';
-    var naverQ = q ? q + ' 동물병원' : '동물병원';
-    var nightQ = q ? q + ' 24시 동물병원' : '24시 동물병원';
-    var a = $('vetLinkNaver'); if(a) a.href = 'https://map.naver.com/p/search/' + encodeURIComponent(naverQ);
-    var b = $('vetLinkNight'); if(b) b.href = 'https://map.naver.com/p/search/' + encodeURIComponent(nightQ);
-    var c = $('vetLinkKakao'); if(c) c.href = 'https://map.kakao.com/link/search/' + encodeURIComponent(naverQ);
+  /* ─────────── 📍 우리 동네 (동네 저장 + 5개 지도 바로가기) ─────────── */
+  var TOWN_KEY = 'todaygirok.pet-notebook.town';
+  var TOWN_MAP_URL = { naver: 'https://map.naver.com/p/search/', kakao: 'https://map.kakao.com/link/search/' };
+  var TOWN_MAP_LABEL = { naver: '네이버 지도', kakao: '카카오맵' };
+  var TOWN_BTN = {
+    vet:   { el: 'townLinkVet',   lbl: '동물병원',      dog: '동물병원',       cat: '동물병원' },
+    night: { el: 'townLinkNight', lbl: '24시 병원',     dog: '24시 동물병원',  cat: '24시 동물병원' },
+    park:  { el: 'townLinkPark',  lbl: '산책 공원',     dog: '산책 공원',      cat: '공원' },
+    food:  { el: 'townLinkFood',  lbl: '애견동반 식당', dog: '애견동반 식당',  cat: '애견동반 식당' },
+    cafe:  { el: 'townLinkCafe',  lbl: '애견동반 카페', dog: '애견동반 카페',  cat: '애견동반 카페' }
+  };
+  var townName = '';
+  var townMap = 'naver';
+
+  function loadTown(){
+    try{
+      var raw = localStorage.getItem(TOWN_KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(d && typeof d === 'object'){
+        townName = sstr(d.name, 40).replace(/^\s+|\s+$/g, '');
+        townMap = (d.map === 'kakao') ? 'kakao' : 'naver';
+      }
+    }catch(e){}
+  }
+  function saveTown(){
+    try{ localStorage.setItem(TOWN_KEY, JSON.stringify({ name: townName, map: townMap })); }catch(e){}
+  }
+  function townInputValue(){
+    var inp = $('townInput');
+    return inp ? inp.value.replace(/^\s+|\s+$/g, '').slice(0, 40) : townName;
+  }
+  function townQueryFor(key){
+    var kw = TOWN_BTN[key][speciesKey() === 'cat' ? 'cat' : 'dog'];
+    var town = townInputValue();
+    // 동네가 비어 있으면 내 주변(현재 위치) 기준 키워드로 찾아요
+    return town ? (town + ' ' + kw) : ('내 주변 ' + kw);
+  }
+  function updateTownLinks(){
+    var base = TOWN_MAP_URL[townMap] || TOWN_MAP_URL.naver;
+    Object.keys(TOWN_BTN).forEach(function(key){
+      var el = $(TOWN_BTN[key].el);
+      if(!el) return;
+      var q = townQueryFor(key);
+      el.href = base + encodeURIComponent(q);
+      el.setAttribute('title', TOWN_MAP_LABEL[townMap] + '에서 ‘' + q + '’ 검색');
+      el.setAttribute('aria-label', q + ' · ' + TOWN_MAP_LABEL[townMap] + '에서 새 창으로 열기');
+    });
+    document.querySelectorAll('.map-pill').forEach(function(b){
+      var on = b.getAttribute('data-map') === townMap;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function applyTownLabels(){
+    var isCat = (speciesKey() === 'cat');
+    Object.keys(TOWN_BTN).forEach(function(key){
+      var el = $(TOWN_BTN[key].el);
+      if(!el) return;
+      var lbl = el.querySelector('.tl-lbl');
+      if(!lbl) return;
+      if(key === 'park') lbl.textContent = isCat ? '공원·산책' : '산책 공원';
+      else lbl.textContent = TOWN_BTN[key].lbl;
+    });
+  }
+  function renderTownStatus(msg){
+    var st = $('townStatus');
+    if(!st) return;
+    if(msg){ st.textContent = msg; st.classList.add('on'); return; }
+    st.classList.remove('on');
+    var cur = townInputValue();
+    if(!cur){
+      st.textContent = '동네를 비워 두면 내 주변 기준으로 찾아요.';
+    } else if(cur !== townName){
+      st.textContent = '‘' + cur + '’로 찾아볼게요. 저장을 누르면 다음에도 그대로 기억해요.';
+    } else {
+      st.textContent = '‘' + cur + '’ 기준으로 찾아요. 버튼을 누르면 ' + TOWN_MAP_LABEL[townMap] + '에서 열려요.';
+    }
+  }
+  function refreshTownUI(msg){
+    var inp = $('townInput');
+    if(inp && document.activeElement !== inp) inp.value = townName;
+    applyTownLabels();
+    renderTownStatus(msg);
+    updateTownLinks();
+  }
+  function saveTownFromInput(){
+    var v = townInputValue();
+    townName = v;
+    var inp = $('townInput');
+    if(inp) inp.value = v;
+    saveTown();
+    refreshTownUI(v
+      ? ('‘' + v + '’ 저장했어요. 버튼을 누르면 ' + TOWN_MAP_LABEL[townMap] + '에서 바로 열려요.')
+      : '동네를 비웠어요. 이제 내 주변 기준으로 찾아요.');
+    toast(v ? ('우리 동네를 저장했어요 📍 ' + v) : '우리 동네를 비웠어요. 내 주변 기준으로 찾아요.');
+  }
+  function setTownMap(m){
+    var next = (m === 'kakao') ? 'kakao' : 'naver';
+    if(next === townMap){ updateTownLinks(); return; }
+    townMap = next;
+    saveTown();
+    renderTownStatus('지도를 ' + TOWN_MAP_LABEL[townMap] + '로 바꿨어요. 버튼을 누르면 ' + TOWN_MAP_LABEL[townMap] + '에서 열려요.');
+    updateTownLinks();
+    toast(TOWN_MAP_LABEL[townMap] + '로 바꿨어요.');
+  }
+
+  /* ─────────── 🏥 병원 탭 서브 토글 (예방접종·구충 ↔ 진료 기록·가계부) ─────────── */
+  var hospSub = 'vaccine';
+  function switchHospSub(name, focus){
+    hospSub = (name === 'ledger') ? 'ledger' : 'vaccine';
+    document.querySelectorAll('.hosp-toggle-btn').forEach(function(b){
+      var on = b.getAttribute('data-hosp') === hospSub;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+      if(on && focus) b.focus();
+    });
+    var v = $('hospVaccine'), l = $('hospLedger');
+    if(v) v.classList.toggle('is-active', hospSub === 'vaccine');
+    if(l) l.classList.toggle('is-active', hospSub === 'ledger');
   }
 
   /* ─────────── Events ─────────── */
@@ -2924,23 +3085,32 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       toast('입력값을 처음 상태로 되돌렸어요.');
     });
 
-    // vet finder
-    var vetInput = $('vetSearchInput');
-    if(vetInput){
-      vetInput.addEventListener('input', updateVetLinks);
-      vetInput.addEventListener('keydown', function(e){
-        if(e.key === 'Enter'){
-          e.preventDefault();
-          updateVetLinks();
-          var nv = $('vetLinkNaver');
-          if(nv) nv.click();
-        }
+    // 📍 동네: 저장 · 지도 선택
+    var townInput = $('townInput');
+    if(townInput){
+      townInput.addEventListener('input', function(){ renderTownStatus(); updateTownLinks(); });
+      townInput.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){ e.preventDefault(); saveTownFromInput(); }
       });
     }
-    document.querySelectorAll('[data-vet-link]').forEach(function(a){
-      a.addEventListener('click', updateVetLinks);
+    var townSaveBtn = $('townSaveBtn');
+    if(townSaveBtn) townSaveBtn.addEventListener('click', saveTownFromInput);
+    document.querySelectorAll('.map-pill').forEach(function(b){
+      b.addEventListener('click', function(){ setTownMap(b.getAttribute('data-map')); });
     });
-    updateVetLinks();
+
+    // 🏥 병원 탭 서브 토글
+    document.querySelectorAll('.hosp-toggle-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ switchHospSub(btn.getAttribute('data-hosp')); });
+      btn.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+          e.preventDefault();
+          switchHospSub(btn.getAttribute('data-hosp') === 'vaccine' ? 'ledger' : 'vaccine', true);
+        }
+      });
+    });
+    switchHospSub('vaccine');
+    refreshTownUI();
 
     // save on leave & print hooks
     window.addEventListener('pagehide', flushSave);
@@ -2956,6 +3126,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
   /* ─────────── Init ─────────── */
   function init(){
     load();
+    loadTown();
     ledgerYear = String(new Date().getFullYear());
     ledgerMonth = null;
     renderSpeciesUI();
@@ -2978,7 +3149,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
 (function(){
   'use strict';
 
-  const APP_VERSION = '2026.12.19.5';
+  const APP_VERSION = '2026.12.19.6';
 
   // Service Worker 등록: 온라인일 때는 항상 최신(네트워크 우선), 오프라인일 때만 캐시
   if('serviceWorker' in navigator){
