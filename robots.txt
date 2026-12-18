@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://todaygirok.github.io/sitemap.xml
