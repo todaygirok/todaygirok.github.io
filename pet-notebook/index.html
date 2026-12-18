@@ -16,12 +16,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="댕댕노트">
+<meta name="apple-mobile-web-app-title" content="댕냥노트">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-<title>댕댕노트</title>
+<title>우리 아이 평생 건강 수첩 · 댕냥노트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Jua&display=swap">
@@ -588,6 +588,28 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
 .vet-card .vet-link.kakao{background:linear-gradient(135deg,#FFF3B8,#FFE79A);color:#6E5A0F}
 .vet-card .vet-note{margin-top:11px;font-size:14px;line-height:1.6;color:var(--sub)}
 .vet-card .vet-note b{color:var(--ink)}
+
+/* ── 우리 아이 전환 바 ── */
+.petbar{margin-top:12px;padding:12px 14px;background:linear-gradient(160deg,#FFF7FB 0%,#FFFDF5 55%,#F1FBF5 100%);border:2px solid #FFE3EC;border-radius:24px;box-shadow:0 5px 14px rgba(255,185,207,.16)}
+.petbar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.petbar-now{font-size:13.5px;color:var(--sub);line-height:1.4}
+.petbar-now b{font-size:15px;color:var(--peach-deep);font-weight:700}
+.petbar-del{border:1px dashed #FFB9CF;background:#fff;color:#B0567A;border-radius:999px;padding:5px 11px;font-size:12.5px;font-family:inherit;line-height:1.3;cursor:pointer}
+.petbar-del:hover{background:#FFF0F5}
+.petbar-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.pet-pill{display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:38px;padding:7px 13px;border-radius:999px;border:1.5px solid #FFDCE8;background:#fff;color:#7A5B4B;font-family:'Gowun Dodum',sans-serif;font-size:14px;line-height:1.3;cursor:pointer}
+.pet-pill .pn{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pet-pill.is-active{background:linear-gradient(135deg,#FFE0EC,#FFF3C4);border-color:#FF9EBB;color:#6B4A3A;font-weight:700;box-shadow:inset 0 0 0 1.5px #fff,0 3px 8px rgba(255,185,207,.25)}
+.pet-pill.add{border-style:dashed;border-color:#BDEBD6;background:#F0FBF5;color:#3F6B55}
+.pet-pill.add:hover{background:#E6F8EF}
+.pet-pill:focus-visible{outline:2px solid #FF9EBB;outline-offset:2px}
+.pet-add-panel{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px;padding:10px 12px;border-radius:18px;background:#FFFDF5;border:1.5px dashed #FFD6E4}
+.pet-add-panel[hidden]{display:none}
+.pap-q{font-size:13px;color:var(--sub);flex-basis:100%}
+.pet-add-panel .pet-pill.cat{border-color:#E3DBFF;background:#F6F3FF;color:#5B4B8A}
+.pet-add-panel .pet-pill.dog{border-color:#BDEBD6;background:#F0FBF5;color:#3F6B55}
+.pet-cancel{margin-left:auto;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;padding:6px 8px;cursor:pointer;text-decoration:underline}
+#walkDogWrap[hidden],#walkCatWrap[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -595,19 +617,19 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
 
   <header class="topbar">
     <div class="top-row">
-      <span class="brand"><i></i>오늘도기록 · 반려견 건강 수첩</span>
+      <span class="brand"><i></i>오늘도기록 · 반려동물 건강 수첩</span>
       <span class="save-state" id="saveState" aria-live="polite">이 브라우저에 자동 저장</span>
     </div>
     <div class="hero-row">
       <div class="dali-wrap">
         <span class="deco deco-paw" aria-hidden="true"><svg viewBox="0 0 32 32"><g fill="currentColor"><ellipse cx="16" cy="21" rx="7.2" ry="5.8"/><ellipse cx="8.4" cy="13.6" rx="2.8" ry="3.7" transform="rotate(-22 8.4 13.6)"/><ellipse cx="13.4" cy="9" rx="2.8" ry="3.9"/><ellipse cx="18.9" cy="9" rx="2.8" ry="3.9"/><ellipse cx="23.8" cy="13.6" rx="2.8" ry="3.7" transform="rotate(22 23.8 13.6)"/></g></svg></span>
         <span class="deco deco-bone" aria-hidden="true"><svg viewBox="0 0 40 24"><g fill="currentColor"><rect x="9" y="8.5" width="22" height="7" rx="3.5"/><circle cx="9" cy="8" r="4.4"/><circle cx="9" cy="16" r="4.4"/><circle cx="31" cy="8" r="4.4"/><circle cx="31" cy="16" r="4.4"/></g></svg></span>
-        <div class="dali-avatar" id="topAvatar" role="img" aria-label="기본 강아지 달이 캐릭터"></div>
+        <div class="dali-avatar" id="topAvatar" role="img" aria-label="기본 반려동물 달이 캐릭터"></div>
         <span class="dali-name" id="topName">우리 아이</span>
       </div>
       <div class="hero-text">
-        <h1>반려견 평생 건강 수첩</h1>
-        <p class="subtitle" id="topSubtitle">우리 아이의 접종·산책·병원비·사료량을 한 곳에</p>
+        <h1>우리 아이 평생 건강 수첩</h1>
+        <p class="subtitle" id="topSubtitle">우리 아이의 접종·생활 기록·병원 기록·사료량을 한 곳에</p>
       </div>
     </div>
   </header>
@@ -616,9 +638,23 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     <button class="tab is-active" type="button" role="tab" id="tabbtn-profile" aria-controls="tab-profile" aria-selected="true" data-tab="profile"><span class="ico" aria-hidden="true">🐶</span><span class="lbl">프로필</span></button>
     <button class="tab" type="button" role="tab" id="tabbtn-walk" aria-controls="tab-walk" aria-selected="false" tabindex="-1" data-tab="walk"><span class="ico" aria-hidden="true">🐾</span><span class="lbl">산책</span></button>
     <button class="tab" type="button" role="tab" id="tabbtn-vaccine" aria-controls="tab-vaccine" aria-selected="false" tabindex="-1" data-tab="vaccine"><span class="ico" aria-hidden="true">💉</span><span class="lbl">접종</span></button>
-    <button class="tab" type="button" role="tab" id="tabbtn-ledger" aria-controls="tab-ledger" aria-selected="false" tabindex="-1" data-tab="ledger"><span class="ico" aria-hidden="true">🏥</span><span class="lbl">병원비</span></button>
+    <button class="tab" type="button" role="tab" id="tabbtn-ledger" aria-controls="tab-ledger" aria-selected="false" tabindex="-1" data-tab="ledger"><span class="ico" aria-hidden="true">🏥</span><span class="lbl">병원</span></button>
     <button class="tab" type="button" role="tab" id="tabbtn-feeding" aria-controls="tab-feeding" aria-selected="false" tabindex="-1" data-tab="feeding"><span class="ico" aria-hidden="true">🥣</span><span class="lbl">사료</span></button>
   </nav>
+
+  <section class="petbar" id="petBar" aria-label="우리 아이 선택">
+    <div class="petbar-head">
+      <span class="petbar-now">지금 보는 아이 <b id="petNowName">우리 아이</b></span>
+      <button class="petbar-del" id="petDeleteBtn" type="button" hidden>이 아이 삭제</button>
+    </div>
+    <div class="petbar-pills" id="petPills" role="group" aria-label="우리 아이 전환"></div>
+    <div class="pet-add-panel" id="petAddPanel" hidden>
+      <span class="pap-q">어떤 아이를 추가할까요?</span>
+      <button class="pet-pill add dog" type="button" data-add-species="dog">🐶 강아지 추가</button>
+      <button class="pet-pill add cat" type="button" data-add-species="cat">🐱 고양이 추가</button>
+      <button class="pet-cancel" type="button" id="petAddCancel">취소</button>
+    </div>
+  </section>
 
   <main>
 
@@ -627,15 +663,23 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       <div class="card">
         <h2><span class="h-ico" aria-hidden="true">🐶</span>우리 아이 프로필</h2>
         <p class="hint">처음 한 번만 적어 두면 병원·미용실·펜션 예약 때 바로 보여 줄 수 있어요.</p>
+        <div class="field species-field">
+          <label class="flabel">아이 종류</label>
+          <div class="pills" role="group" aria-label="아이 종류">
+            <input type="radio" name="pfSpecies" id="pfSpeciesDog" value="dog"><label for="pfSpeciesDog">🐶 강아지</label>
+            <input type="radio" name="pfSpecies" id="pfSpeciesCat" value="cat"><label for="pfSpeciesCat">🐱 고양이</label>
+          </div>
+          <p class="photo-note" style="margin-top:8px">선택한 종류에 맞춰 산책/음수·배변 탭, 접종 프리셋, 사료량 기준이 자동으로 바뀌어요.</p>
+        </div>
         <div class="photo-box">
-          <button class="photo-thumb" type="button" id="pfPhotoPick" aria-label="강아지 사진 고르기">
+          <button class="photo-thumb" type="button" id="pfPhotoPick" aria-label="우리 아이 사진 고르기">
             <span class="dali-avatar photo-preview" id="pfPhotoPreview" role="img" aria-label="우리 아이 사진 미리보기"></span>
             <span class="photo-cam" aria-hidden="true">📷</span>
           </button>
           <div class="photo-side">
             <button class="btn primary small photo-btn" type="button" id="pfPhotoBtn">📷 사진 선택</button>
             <button class="btn-mini" type="button" id="pfPhotoReset" hidden>기본 사진으로 되돌리기</button>
-            <p class="photo-note" id="pfPhotoNote">강아지 사진을 고르면 정사각형으로 예쁘게 잘라 이 브라우저에만 저장해요.</p>
+            <p class="photo-note" id="pfPhotoNote">우리 아이 사진을 고르면 정사각형으로 예쁘게 잘라 이 브라우저에만 저장해요.</p>
           </div>
           <input type="file" id="pfPhotoInput" accept="image/*" hidden>
         </div>
@@ -770,6 +814,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
 
     <!-- ═══ 3. 산책·컨디션 일지 ═══ -->
     <section class="tab-panel" id="tab-walk" role="tabpanel" aria-labelledby="tabbtn-walk">
+      <div id="walkDogWrap">
       <div class="card">
         <h2><span class="h-ico" aria-hidden="true">🐾</span>산책 · 컨디션 일지</h2>
         <p class="hint">하루 30초면 충분해요. 산책 시간·배변·컨디션·식욕만 남겨도 평소와 다른 날을 빨리 알아차릴 수 있어요.</p>
@@ -823,16 +868,71 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
         <h3><span class="h-ico" aria-hidden="true">📖</span>일지 목록 <small id="walkCount"></small></h3>
         <ul class="rec-list" id="walkList"></ul>
       </div>
+      </div>
+
+      <div id="walkCatWrap" hidden>
+        <div class="card">
+          <h2><span class="h-ico" aria-hidden="true">💧</span>음수 · 배변 일지</h2>
+          <p class="hint">하루 음수량과 소변·대변 상태를 남겨 두면 평소와 다른 날을 빨리 알아차릴 수 있어요.</p>
+          <div class="kpis ledger" id="litterKpis"></div>
+          <div class="chart-box" id="litterChart"></div>
+        </div>
+
+        <div class="card">
+          <h3><span class="h-ico" aria-hidden="true">✏️</span>오늘의 기록 추가</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="litterDate">날짜</label>
+              <input class="inp" id="litterDate" type="date">
+            </div>
+            <div class="field">
+              <label for="litterWater">하루 음수량</label>
+              <div class="inp-wrap"><input class="inp" id="litterWater" type="number" min="0" max="2000" step="10" inputmode="numeric" placeholder="예: 180"><span class="unit">ml</span></div>
+            </div>
+            <div class="field">
+              <label for="litterUrineCount">소변 횟수</label>
+              <div class="inp-wrap"><input class="inp" id="litterUrineCount" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="예: 3"><span class="unit">회</span></div>
+            </div>
+            <div class="field">
+              <label for="litterUrineSize">소변 크기</label>
+              <select class="inp" id="litterUrineSize" aria-label="소변 크기">
+                <option value="small">적음</option>
+                <option value="normal" selected>보통</option>
+                <option value="large">많음</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label class="flabel">대변 상태</label>
+              <div class="pills" role="group" aria-label="대변 상태">
+                <input type="radio" name="litterStool" id="lsNormal" value="normal" checked><label for="lsNormal">정상</label>
+                <input type="radio" name="litterStool" id="lsSoft" value="soft"><label for="lsSoft">무름</label>
+                <input type="radio" name="litterStool" id="lsDiarrhea" value="diarrhea"><label for="lsDiarrhea">설사</label>
+                <input type="radio" name="litterStool" id="lsConstip" value="constip"><label for="lsConstip">변비</label>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="litterNote">특이사항 한 줄 (선택)</label>
+              <input class="inp" id="litterNote" type="text" maxlength="100" placeholder="예: 물을 평소보다 적게 마심" autocomplete="off">
+            </div>
+          </div>
+          <button class="btn primary block" id="litterAddBtn" type="button">음수 · 배변 일지 추가</button>
+        </div>
+
+        <div class="card">
+          <h3><span class="h-ico" aria-hidden="true">📖</span>일지 목록 <small id="litterCount"></small></h3>
+          <ul class="rec-list" id="litterList"></ul>
+        </div>
+      </div>
     </section>
 
-    <!-- ═══ 4. 병원비·진료 가계부 ═══ -->
+    <!-- ═══ 4. 병원 기록·진료 가계부 ═══ -->
     <section class="tab-panel" id="tab-ledger" role="tabpanel" aria-labelledby="tabbtn-ledger">
       <div class="card">
-        <h2><span class="h-ico" aria-hidden="true">🏥</span>병원비 · 진료 가계부</h2>
+        <h2><span class="h-ico" aria-hidden="true">🏥</span>병원 기록 · 진료 가계부</h2>
         <p class="hint">진료비를 적어 두면 월별·연도별 합계를 자동으로 계산해요. 월 칸을 누르면 그 달의 기록만 볼 수 있어요.</p>
         <div class="year-row">
           <label for="ledYear">연도</label>
-          <select class="inp" id="ledYear" aria-label="병원비 연도 선택"></select>
+          <select class="inp" id="ledYear" aria-label="병원 기록 연도 선택"></select>
         </div>
         <div class="kpis ledger" id="ledKpis"></div>
         <div class="month-grid" id="ledMonths"></div>
@@ -874,7 +974,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
             <input class="inp" id="visitSymptom" type="text" maxlength="200" placeholder="예: 정기검진 · 심장사상충 처방" autocomplete="off">
           </div>
         </div>
-        <button class="btn primary block" id="visitAddBtn" type="button">병원비 기록 추가</button>
+        <button class="btn primary block" id="visitAddBtn" type="button">병원 기록 추가</button>
       </div>
     </section>
 
@@ -887,7 +987,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
 
       <div class="fc-grid">
         <div class="card" id="fcInputCard">
-          <h3><span class="h-ico" aria-hidden="true">🐶</span>1. 우리 아이 정보</h3>
+          <h3><span class="h-ico" aria-hidden="true" id="fcInputIco">🐶</span>1. 우리 아이 정보</h3>
           <p class="hint">사료 포장지의 ‘등록성분량’에서 100g당 칼로리를 확인해 넣어 주세요.</p>
 
           <div class="field">
@@ -899,10 +999,10 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
           <div class="field">
             <label class="flabel">생애 단계</label>
             <div class="seg" id="fcStageSeg" role="group" aria-label="생애 단계">
-              <input type="radio" name="fcStage" id="fcs-pup1" value="pup1"><label for="fcs-pup1">자견<small>4개월 미만</small></label>
-              <input type="radio" name="fcStage" id="fcs-pup2" value="pup2"><label for="fcs-pup2">자견<small>4~12개월</small></label>
-              <input type="radio" name="fcStage" id="fcs-adult" value="adult" checked><label for="fcs-adult">성견<small>1~6세</small></label>
-              <input type="radio" name="fcStage" id="fcs-senior" value="senior"><label for="fcs-senior">노령견<small>7세 이상</small></label>
+              <input type="radio" name="fcStage" id="fcs-pup1" value="pup1"><label for="fcs-pup1"><span class="sp-word" data-dog="자견" data-cat="자묘">자견</span><small>4개월 미만</small></label>
+              <input type="radio" name="fcStage" id="fcs-pup2" value="pup2"><label for="fcs-pup2"><span class="sp-word" data-dog="자견" data-cat="자묘">자견</span><small>4~12개월</small></label>
+              <input type="radio" name="fcStage" id="fcs-adult" value="adult" checked><label for="fcs-adult"><span class="sp-word" data-dog="성견" data-cat="성묘">성견</span><small>1~6세</small></label>
+              <input type="radio" name="fcStage" id="fcs-senior" value="senior"><label for="fcs-senior"><span class="sp-word" data-dog="노령견" data-cat="노령묘">노령견</span><small>7세 이상</small></label>
             </div>
           </div>
 
@@ -930,8 +1030,8 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
             <label class="flabel">활동량</label>
             <div class="pills" role="group" aria-label="활동량">
               <input type="radio" name="fcAct" id="fca-low" value="low"><label for="fca-low">실내 위주 (저활동)</label>
-              <input type="radio" name="fcAct" id="fca-mid" value="mid" checked><label for="fca-mid">보통 (산책 30분~1시간)</label>
-              <input type="radio" name="fcAct" id="fca-high" value="high"><label for="fca-high">활발 (매일 1시간 이상)</label>
+              <input type="radio" name="fcAct" id="fca-mid" value="mid" checked><label for="fca-mid">보통 (<span class="sp-word" data-dog="산책 30분~1시간" data-cat="하루 20~30분 놀이">산책 30분~1시간</span>)</label>
+              <input type="radio" name="fcAct" id="fca-high" value="high"><label for="fca-high">활발 (<span class="sp-word" data-dog="매일 1시간 이상" data-cat="매일 1시간 이상 놀이">매일 1시간 이상</span>)</label>
             </div>
           </div>
 
@@ -940,8 +1040,8 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
             <div class="inp-wrap"><input class="inp" id="fcKcal" type="number" min="50" max="600" step="5" inputmode="numeric" value="350"><span class="unit">kcal / 100g</span></div>
             <div class="mini-row">
               <button class="btn-mini" type="button" data-fc-kcal="320">320 · 저칼로리</button>
-              <button class="btn-mini" type="button" data-fc-kcal="350">350 · 일반 성견</button>
-              <button class="btn-mini" type="button" data-fc-kcal="400">400 · 자견·고활동</button>
+              <button class="btn-mini" type="button" data-fc-kcal="350">350 · 일반 <span class="sp-word" data-dog="성견" data-cat="성묘">성견</span></button>
+              <button class="btn-mini" type="button" data-fc-kcal="400">400 · <span class="sp-word" data-dog="자견" data-cat="자묘">자견</span>·고활동</button>
             </div>
           </div>
 
@@ -951,7 +1051,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
             <button class="btn-mini" type="button" id="fcExampleBtn">예시로 채우기</button>
             <button class="btn-mini" type="button" id="fcResetBtn">초기화</button>
           </div>
-          <div class="fc-refbox"><b>참고</b> · 체중은 <b>kg</b> 단위로 적습니다. 소형견(예: 4kg)부터 대형견(예: 30kg)까지 같은 공식을 씁니다. 결과는 <b>출발점</b>이고, 2주마다 체중과 적정 체형(갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 상태)을 보며 조금씩 조정하세요.</div>
+          <div class="fc-refbox" id="fcRefBox"><b>참고</b> · 체중은 <b>kg</b> 단위로 적습니다. 소형견(예: 4kg)부터 대형견(예: 30kg)까지 같은 공식을 씁니다. 결과는 <b>출발점</b>이고, 2주마다 체중과 적정 체형(갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 상태)을 보며 조금씩 조정하세요.</div>
         </div>
 
         <div class="card" id="fcResultCard">
@@ -968,7 +1068,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       <div class="dali-avatar promo-avatar" role="img" aria-label="빨간 목도리를 두른 강아지 달이 캐릭터"></div>
       <div class="promo-copy">
         <div class="promo-name">달이네 꿀템노트 <span class="promo-handle">@moon_pick_note</span></div>
-        <p class="promo-desc">반려견과 함께하는 생활 꿀템·기록을 나누는 채널이에요. 마음에 들면 놀러 오세요 🐾</p>
+        <p class="promo-desc">반려동물과 함께하는 생활 꿀템·기록을 나누는 채널이에요. 마음에 들면 놀러 오세요 🐾</p>
       </div>
     </div>
     <div class="promo-links">
@@ -983,7 +1083,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     <a class="promo-bar-link" href="https://www.instagram.com/moon_pick_note/" target="_blank" rel="noopener noreferrer">📸 인스타</a>
   </nav>
 
-  <p class="footnote">© 오늘도기록 · 반려견 평생 건강 수첩</p>
+  <p class="footnote">© 오늘도기록 · 우리 아이 평생 건강 수첩</p>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -994,7 +1094,11 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
   'use strict';
 
   var STORAGE_KEY = 'todaygirok.pet-notebook.v1';
-  var VAC_TYPES = ['종합백신(DHP)', '광견병', '코로나장염', '켄넬코프', '심장사상충', '외부기생충', '구충', '기타'];
+  var VAC_TYPES_DOG = ['종합백신(DHPPL)', '코로나', '켄넬코프', '광견병', '매월 심장사상충', '기타'];
+  var VAC_TYPES_CAT = ['종합백신(FVRCP)', '광견병', '백혈병(FeLV)', '매월 심장사상충·내외부구충', '기타'];
+  var URINE_SIZE_LABEL = { small: '적음', normal: '보통', large: '많음' };
+  var STOOL_LABEL = { normal: '정상', soft: '무름', diarrhea: '설사', constip: '변비' };
+  var STOOL_CLASS = { normal: 'good', soft: 'warn', diarrhea: 'over', constip: 'warn' };
   var POOP_LABEL = { good: '배변 양호', warn: '배변 주의' };
   var COND_LABEL = { good: '컨디션 좋음', mid: '컨디션 보통', bad: '컨디션 주의' };
   var APP_LABEL = { good: '식욕 좋음', mid: '식욕 보통', low: '식욕 적음' };
@@ -1003,6 +1107,9 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
   var TAB_NAMES = ['profile', 'walk', 'vaccine', 'ledger', 'feeding'];
 
   var state;
+  var pets = [];
+  var activePetId = '';
+  var MAX_PETS = 10;
   var ledgerYear = String(new Date().getFullYear());
   var ledgerMonth = null;
   var saveTimer = null;
@@ -1066,13 +1173,15 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
   }
 
   /* ─────────── State ─────────── */
-  function defaultState(){
+  function defaultState(species){
     return {
-      version: 1,
+      id: uid(),
+      species: species === 'cat' ? 'cat' : 'dog',
       profile: { name: '', breed: '', birth: '', sex: '', neuter: '', chip: '', hospital: '', photo: '' },
       weightHistory: [],
       vaccines: [],
       walks: [],
+      litter: [],
       visits: [],
       calc: { weight: null, kcal: 350, stage: 'adult', neuter: 'yes', act: 'mid', meals: 2 }
     };
@@ -1081,6 +1190,8 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
   function normalizeState(raw){
     var o = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
     var s = defaultState();
+    s.id = sstr(o.id, 40).trim() || s.id;
+    s.species = (o.species === 'cat') ? 'cat' : 'dog';
     var p = (o.profile && typeof o.profile === 'object') ? o.profile : {};
     s.profile.name = sstr(p.name, 30).trim();
     s.profile.breed = sstr(p.breed, 40).trim();
@@ -1136,6 +1247,22 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       }).filter(Boolean);
     }
 
+    if(Array.isArray(o.litter)){
+      s.litter = o.litter.map(function(x){
+        if(!x || typeof x !== 'object') return null;
+        if(!validDate(x.date)) return null;
+        var wm = (x.waterMl === null || x.waterMl === undefined || x.waterMl === '') ? null : Math.round(snum(x.waterMl, 0, 2000, 0));
+        var uc = (x.urineCount === null || x.urineCount === undefined || x.urineCount === '') ? null : Math.round(snum(x.urineCount, 0, 20, 0));
+        if(wm === null && uc === null) return null;
+        return {
+          id: sstr(x.id, 40) || uid(), date: x.date, waterMl: wm, urineCount: uc,
+          urineSize: (['small', 'normal', 'large'].indexOf(x.urineSize) >= 0) ? x.urineSize : 'normal',
+          stool: (['normal', 'soft', 'diarrhea', 'constip'].indexOf(x.stool) >= 0) ? x.stool : 'normal',
+          note: sstr(x.note, 100).trim(), created: snum(x.created, 0, 9000000000000000, Date.now())
+        };
+      }).filter(Boolean);
+    }
+
     if(Array.isArray(o.visits)){
       s.visits = o.visits.map(function(v){
         if(!v || typeof v !== 'object') return null;
@@ -1162,21 +1289,70 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     return s;
   }
 
+  /* 여러 마리 저장: { pets: [pet...], activePetId } / 예전 단일 저장은 첫 번째 아이로 자동 이전 */
+  function normalizeDb(raw){
+    var top = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    var o = top;
+    if(!Array.isArray(top.pets) && top.data && typeof top.data === 'object' && !Array.isArray(top.data)) o = top.data;
+    var list = Array.isArray(o.pets) ? o.pets : null;
+    if(!list){
+      var legacy = o;
+      if(legacy && typeof legacy === 'object' && ('profile' in legacy || 'vaccines' in legacy || 'walks' in legacy || 'visits' in legacy || 'weightHistory' in legacy || 'calc' in legacy)){
+        list = [legacy];
+      }
+    }
+    var out = [];
+    var seen = {};
+    if(list){
+      list.slice(0, MAX_PETS).forEach(function(p){
+        var pet = normalizeState(p);
+        if(seen[pet.id]) pet.id = uid();
+        seen[pet.id] = 1;
+        out.push(pet);
+      });
+    }
+    if(!out.length) out.push(defaultState());
+    var want = sstr(o.activePetId, 40).trim();
+    var active = out[0];
+    for(var i = 0; i < out.length; i++){ if(out[i].id === want){ active = out[i]; break; } }
+    return { pets: out, activePetId: active.id };
+  }
+
+  function getActivePet(){
+    for(var i = 0; i < pets.length; i++){ if(pets[i].id === activePetId) return pets[i]; }
+    activePetId = pets.length ? pets[0].id : '';
+    return pets.length ? pets[0] : null;
+  }
+
+  function applyDb(db){
+    pets = db.pets;
+    activePetId = db.activePetId;
+    state = getActivePet() || defaultState();
+  }
+
+  function countRecords(db){
+    var n = 0;
+    db.pets.forEach(function(p){
+      n += p.weightHistory.length + p.vaccines.length + p.walks.length + (p.litter ? p.litter.length : 0) + p.visits.length;
+    });
+    return n;
+  }
+
   function load(){
     try{
       var raw = localStorage.getItem(STORAGE_KEY);
       if(raw){
         var parsed = JSON.parse(raw);
-        state = normalizeState(parsed && parsed.data ? parsed.data : parsed);
+        applyDb(normalizeDb(parsed));
         return;
       }
     }catch(e){}
-    state = defaultState();
+    applyDb(normalizeDb(null));
   }
 
   function saveNow(){
     try{
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ app: 'todaygirok-pet-notebook', version: 1, data: state }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ app: 'todaygirok-pet-notebook', version: 2, activePetId: activePetId, pets: pets }));
       var d = new Date();
       $('saveState').textContent = '자동 저장됨 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
     }catch(e){
@@ -1223,9 +1399,10 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     var shown = nm || '우리 아이';
     var nameEl = $('topName');
     if(nameEl){ nameEl.textContent = shown; nameEl.title = shown; }
-    $('topSubtitle').textContent = shown + '의 접종·산책·병원비·사료량을 한 곳에';
+    $('topSubtitle').textContent = shown + (speciesKey() === 'cat' ? '의 접종·음수·배변·병원 기록·사료량을 한 곳에' : '의 접종·산책·병원 기록·사료량을 한 곳에');
     var av = $('topAvatar');
-    if(av) av.setAttribute('aria-label', state.profile.photo ? (shown + ' 사진') : '기본 강아지 달이 캐릭터');
+    if(av) av.setAttribute('aria-label', state.profile.photo ? (shown + ' 사진') : '기본 반려동물 달이 캐릭터');
+    renderPetBar();
   }
   function applyPhoto(){
     var photo = state.profile.photo || '';
@@ -1240,9 +1417,9 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     var note = $('pfPhotoNote');
     if(note) note.textContent = photo
       ? '우리 아이 사진이 저장됐어요. 다른 사진으로 바꾸거나 기본 사진으로 되돌릴 수 있어요.'
-      : '강아지 사진을 고르면 정사각형으로 예쁘게 잘라 이 브라우저에만 저장해요.';
+      : '우리 아이 사진을 고르면 정사각형으로 예쁘게 잘라 이 브라우저에만 저장해요.';
     var pick = $('pfPhotoPick');
-    if(pick) pick.setAttribute('aria-label', photo ? '우리 아이 사진 바꾸기' : '강아지 사진 고르기');
+    if(pick) pick.setAttribute('aria-label', photo ? '우리 아이 사진 바꾸기' : '우리 아이 사진 고르기');
   }
   function handlePhotoFile(file){
     if(!file) return;
@@ -1468,7 +1645,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       id: uid(), date: date, type: type, name: type === '기타' ? etc.slice(0, 40) : '',
       next: next || '', hospital: hospital.slice(0, 60), memo: memo.slice(0, 200), created: Date.now()
     });
-    $('vacType').value = VAC_TYPES[0];
+    $('vacType').value = vacTypesFor(speciesKey())[0];
     toggleVacEtc();
     $('vacNameEtc').value = '';
     $('vacDate').value = todayStr();
@@ -1590,6 +1767,121 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     toast('산책·컨디션 일지를 추가했어요.');
   }
 
+  /* ─────────── 고양이 음수·배변 ─────────── */
+  function litterStats(){
+    var wr = weekRange();
+    var today = todayStr();
+    var week = state.litter.filter(function(x){ return x.date >= wr.start && x.date <= wr.end; });
+    var waterDays = {};
+    var waterSum = 0, waterDaysCount = 0;
+    week.forEach(function(x){
+      if(x.waterMl !== null && x.waterMl !== undefined){
+        waterSum += x.waterMl;
+        if(!waterDays[x.date]){ waterDays[x.date] = 1; waterDaysCount++; }
+      }
+    });
+    var todayRecs = state.litter.filter(function(x){ return x.date === today; });
+    var todayWater = null, todayUrine = null;
+    todayRecs.forEach(function(x){
+      if(x.waterMl !== null && x.waterMl !== undefined) todayWater = (todayWater || 0) + x.waterMl;
+      if(x.urineCount !== null && x.urineCount !== undefined) todayUrine = (todayUrine || 0) + x.urineCount;
+    });
+    var caution = week.filter(function(x){ return x.stool !== 'normal'; }).length;
+    return { week: week, avgWater: waterDaysCount ? Math.round(waterSum / waterDaysCount) : 0, waterDays: waterDaysCount, todayWater: todayWater, todayUrine: todayUrine, todayCount: todayRecs.length, caution: caution };
+  }
+  function litterChartSvg(){
+    var days = [];
+    var now = new Date();
+    for(var i = 6; i >= 0; i--){
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      days.push({ date: dateToStr(d), label: '일월화수목금토'.charAt(d.getDay()), ml: 0, isToday: i === 0 });
+    }
+    state.litter.forEach(function(x){
+      if(x.waterMl === null || x.waterMl === undefined) return;
+      for(var j = 0; j < days.length; j++){ if(days[j].date === x.date) days[j].ml += x.waterMl; }
+    });
+    var max = 200;
+    days.forEach(function(d){ if(d.ml > max) max = d.ml; });
+    var W = 340, H = 158, L = 6, R = 6, T = 26, B = 30;
+    var iw = W - L - R, ih = H - T - B;
+    var slot = iw / 7;
+    var bw = Math.min(30, slot * 0.56);
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="최근 7일 음수량 막대그래프">';
+    s += '<line class="c-grid" x1="' + L + '" y1="' + (T + ih) + '" x2="' + (W - R) + '" y2="' + (T + ih) + '"/>';
+    days.forEach(function(d, i){
+      var cx = L + slot * i + slot / 2;
+      var h = d.ml > 0 ? Math.max(4, d.ml / max * ih) : 2;
+      var y = T + ih - h;
+      var cls = d.isToday ? 'c-bar-today' : (d.ml > 0 ? 'c-bar' : 'c-bar-zero');
+      s += '<rect class="' + cls + '" x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + (h > 4 ? 5 : 1) + '"/>';
+      if(d.ml > 0) s += '<text class="' + (d.isToday ? 'c-val c-val-last' : 'c-val') + '" x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle">' + d.ml + '</text>';
+      s += '<text class="' + (d.isToday ? 'c-day c-day-today' : 'c-day') + '" x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + d.label + '</text>';
+      s += '<text class="c-dnum" x="' + cx.toFixed(1) + '" y="' + (H - 2) + '" text-anchor="middle">' + pad2(parseDate(d.date).getDate()) + '</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+  function renderLitter(){
+    if(!$('litterKpis')) return;
+    var st = litterStats();
+    $('litterKpis').innerHTML =
+      '<div class="kpi span2"><div class="k">이번 주 평균 음수량</div><div class="v">' + st.avgWater + '<small>ml</small></div><div class="d">오늘 ' + (st.todayWater === null ? '기록 없음' : st.todayWater + 'ml') + ' · 이번 주 ' + st.waterDays + '일 기록</div></div>' +
+      '<div class="kpi"><div class="k">오늘 소변</div><div class="v">' + (st.todayUrine === null ? '-' : st.todayUrine) + '<small>' + (st.todayUrine === null ? '' : '회') + '</small></div><div class="d">오늘 ' + st.todayCount + '건 기록</div></div>' +
+      '<div class="kpi"><div class="k">이번 주 대변 주의</div><div class="v">' + st.caution + '<small>건</small></div><div class="d">무름·설사·변비 기록</div></div>';
+    $('litterChart').innerHTML = litterChartSvg();
+    var list = state.litter.slice().sort(function(a, b){
+      if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (b.created || 0) - (a.created || 0);
+    });
+    $('litterCount').textContent = list.length ? '총 ' + list.length + '건' : '';
+    if(!list.length){
+      $('litterList').innerHTML = '<div class="empty">아직 음수·배변 일지가 없어요. 위에서 오늘의 기록을 남겨 보세요.</div>';
+      return;
+    }
+    $('litterList').innerHTML = list.map(function(x){
+      return '<li class="rec-item"><div class="rec-body"><div class="rec-top">' +
+        '<span class="tag neutral">' + fmtDateW(x.date) + '</span>' +
+        (x.waterMl !== null && x.waterMl !== undefined ? '<span class="tag">💧 ' + x.waterMl + 'ml</span>' : '') +
+        (x.urineCount !== null && x.urineCount !== undefined ? '<span class="tag">소변 ' + x.urineCount + '회 · ' + URINE_SIZE_LABEL[x.urineSize] + '</span>' : '') +
+        '<span class="tag ' + (STOOL_CLASS[x.stool] || 'neutral') + '">대변 ' + STOOL_LABEL[x.stool] + '</span>' +
+        '</div>' +
+        (x.note ? '<div class="rec-note">' + esc(x.note) + '</div>' : '') +
+        '</div>' +
+        '<button class="del-btn" type="button" data-del="litter" data-id="' + esc(x.id) + '" aria-label="' + fmtDate(x.date) + ' 음수·배변 일지 삭제">삭제</button></li>';
+    }).join('');
+  }
+  function addLitter(){
+    var date = $('litterDate').value;
+    var waterRaw = $('litterWater').value.trim();
+    var urineRaw = $('litterUrineCount').value.trim();
+    var water = waterRaw === '' ? null : parseFloat(waterRaw);
+    var urineCount = urineRaw === '' ? null : parseInt(urineRaw, 10);
+    if(!validDate(date)){ toast('날짜를 선택해 주세요.'); return; }
+    if(water !== null && (!isFinite(water) || water < 0 || water > 2000)){ toast('하루 음수량은 0 ~ 2000ml 사이로 입력해 주세요.'); return; }
+    if(urineCount !== null && (!isFinite(urineCount) || urineCount < 0 || urineCount > 20)){ toast('소변 횟수는 0 ~ 20회 사이로 입력해 주세요.'); return; }
+    if(water === null && urineCount === null){ toast('음수량이나 소변 횟수 중 하나는 입력해 주세요.'); return; }
+    var size = $('litterUrineSize').value || 'normal';
+    if(['small', 'normal', 'large'].indexOf(size) < 0) size = 'normal';
+    var stool = (document.querySelector('input[name=litterStool]:checked') || {}).value || 'normal';
+    if(['normal', 'soft', 'diarrhea', 'constip'].indexOf(stool) < 0) stool = 'normal';
+    state.litter.push({
+      id: uid(), date: date,
+      waterMl: water === null ? null : Math.round(water),
+      urineCount: urineCount === null ? null : Math.round(urineCount),
+      urineSize: size, stool: stool,
+      note: $('litterNote').value.trim().slice(0, 100), created: Date.now()
+    });
+    $('litterDate').value = todayStr();
+    $('litterWater').value = '';
+    $('litterUrineCount').value = '';
+    $('litterUrineSize').value = 'normal';
+    $('lsNormal').checked = true;
+    $('litterNote').value = '';
+    renderLitter();
+    commit();
+    toast('음수·배변 일지를 추가했어요.');
+  }
+
   /* ─────────── Ledger ─────────── */
   function ledgerYears(){
     var set = {};
@@ -1651,7 +1943,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       (ledgerMonth !== null ? '<button type="button" class="btn-mini" id="ledAllBtn">전체 보기</button>' : '') +
       '<span class="lh-sum">' + list.length + '건 · ' + won(sum) + '</span>';
     if(!list.length){
-      $('ledList').innerHTML = '<div class="empty">' + (ledgerMonth !== null ? '이 달에는 기록이 없어요.' : '아직 병원비 기록이 없어요. 아래에서 첫 기록을 추가해 보세요.') + '</div>';
+      $('ledList').innerHTML = '<div class="empty">' + (ledgerMonth !== null ? '이 달에는 기록이 없어요.' : '아직 병원 기록이 없어요. 아래에서 첫 기록을 추가해 보세요.') + '</div>';
       return;
     }
     $('ledList').innerHTML = list.map(function(v){
@@ -1687,20 +1979,31 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     $('visitSymptom').value = '';
     renderLedger();
     commit();
-    toast('병원비 기록을 추가했어요.');
+    toast('병원 기록을 추가했어요.');
   }
 
   /* ─────────── Feeding calculator ─────────── */
-  var FC_STAGE = {
+  var FC_STAGE_DOG = {
     pup1: { label: '자견 (4개월 미만)', base: 3.0, puppy: true },
     pup2: { label: '자견 (4~12개월)', base: 2.0, puppy: true },
-    adult: { label: '성견 (1~6세)', base: 1.6 },
-    senior: { label: '노령견 (7세 이상)', base: 1.4 }
+    adult: { label: '성견 (1~6세)', base: 1.6, neuterYes: 1.6, neuterNo: 1.8 },
+    senior: { label: '노령견 (7세 이상)', base: 1.4, neuterYes: 1.4, neuterNo: 1.6 }
   };
-  var FC_ACT = {
+  var FC_STAGE_CAT = {
+    pup1: { label: '자묘 (4개월 미만)', base: 2.5, puppy: true },
+    pup2: { label: '자묘 (4~12개월)', base: 2.0, puppy: true },
+    adult: { label: '성묘 (1~6세)', base: 1.2, neuterYes: 1.2, neuterNo: 1.4 },
+    senior: { label: '노령묘 (7세 이상)', base: 1.1, neuterYes: 1.1, neuterNo: 1.3 }
+  };
+  var FC_ACT_DOG = {
     low: { label: '실내 위주 (저활동)', mult: 0.9 },
     mid: { label: '보통 (산책 30분~1시간)', mult: 1.0 },
     high: { label: '활발 (매일 1시간 이상)', mult: 1.15 }
+  };
+  var FC_ACT_CAT = {
+    low: { label: '실내 위주 (저활동)', mult: 0.9 },
+    mid: { label: '보통 (하루 20~30분 놀이)', mult: 1.0 },
+    high: { label: '활발 (매일 1시간 이상 놀이)', mult: 1.15 }
   };
   var FC_MEALS = { 1: ['한 끼'], 2: ['아침', '저녁'], 3: ['아침', '점심', '저녁'], 4: ['아침', '점심', '저녁', '야식'] };
 
@@ -1713,7 +2016,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     var mv = (document.querySelector('input[name=fcMeals]:checked') || {}).value || '2';
     var meals = (mv === 'free' || mv === '0') ? 0 : parseInt(mv, 10);
     if([0, 1, 2, 3, 4].indexOf(meals) < 0) meals = 2;
-    return { weight: w, kcal: kcal, stage: stage, neuter: neuter, act: act, meals: meals };
+    return { weight: w, kcal: kcal, stage: stage, neuter: neuter, act: act, meals: meals, species: speciesKey() };
   }
   function fcValidate(inp){
     if(!isFinite(inp.weight)) return '체중을 입력해 주세요.';
@@ -1723,13 +2026,16 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     return '';
   }
   function fcFactorFor(inp){
-    var st = FC_STAGE[inp.stage];
+    var isCat = (inp.species === 'cat');
+    var sm = isCat ? FC_STAGE_CAT : FC_STAGE_DOG;
+    var am = isCat ? FC_ACT_CAT : FC_ACT_DOG;
+    var st = sm[inp.stage] || sm.adult;
+    var act = am[inp.act] || am.mid;
     var base;
     if(st.puppy) base = st.base;
-    else if(inp.stage === 'adult') base = inp.neuter === 'yes' ? 1.6 : 1.8;
-    else base = inp.neuter === 'yes' ? 1.4 : 1.6;
-    var mult = st.puppy ? 1.0 : FC_ACT[inp.act].mult;
-    return { base: base, mult: mult, factor: base * mult, stageLabel: st.label, actLabel: FC_ACT[inp.act].label, puppy: !!st.puppy };
+    else base = inp.neuter === 'yes' ? st.neuterYes : st.neuterNo;
+    var mult = st.puppy ? 1.0 : act.mult;
+    return { base: base, mult: mult, factor: base * mult, stageLabel: st.label, actLabel: act.label, puppy: !!st.puppy, species: isCat ? 'cat' : 'dog' };
   }
   function fcCompute(inp){
     var f = fcFactorFor(inp);
@@ -1771,11 +2077,12 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     mealRows += '<tr class="treat"><td>하루 간식 상한 <span style="font-weight:600">(10% 이내)</span></td><td class="r">' + Math.round(r.treatG) + ' g</td><td class="r">' + fmt(r.treatKcal) + ' kcal</td></tr>';
 
     var warn = '';
+    var isCatInp = (inp.species === 'cat');
     if(f.puppy){
-      warn = '<div class="fc-alert"><b>자견은 생애 단계 계수(' + f.base.toFixed(1) + ')를 그대로 씁니다.</b> 활동량 보정(×' + f.mult.toFixed(2) + ')은 성견부터 적용해요. 자견은 하루 3~4회 나눠 주고, 성장 속도에 따라 양을 조절하세요.</div>';
+      warn = '<div class="fc-alert"><b>' + (isCatInp ? '자묘' : '자견') + '는 생애 단계 계수(' + f.base.toFixed(1) + ')를 그대로 씁니다.</b> 활동량 보정(×' + f.mult.toFixed(2) + ')은 ' + (isCatInp ? '성묘' : '성견') + '부터 적용해요. ' + (isCatInp ? '자묘' : '자견') + '는 하루 3~4회 나눠 주고, 성장 속도에 따라 양을 조절하세요.</div>';
     }
     if(inp.stage === 'senior'){
-      warn += '<div class="fc-alert cool"><b>노령견(7세 이상)</b>은 활동량과 근육량이 줄어 체중이 변하기 쉬워요. 2주마다 같은 조건에서 체중을 재고, 급여량을 조금씩 조정하세요.</div>';
+      warn += '<div class="fc-alert cool"><b>' + (isCatInp ? '노령묘' : '노령견') + '(7세 이상)</b>은 활동량과 근육량이 줄어 체중이 변하기 쉬워요. 2주마다 같은 조건에서 체중을 재고, 급여량을 조금씩 조정하세요.</div>';
     }
 
     return '<div class="fc-kpis">' +
@@ -1827,7 +2134,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
   function hydrateCalc(){
     var latest = getLatestWeight();
     var w = state.calc.weight;
-    if(w === null || w === undefined){ w = latest ? latest.kg : 6.0; state.calc.weight = w; }
+    if(w === null || w === undefined){ w = latest ? latest.kg : (speciesKey() === 'cat' ? 4.5 : 6.0); state.calc.weight = w; }
     $('fcWeight').value = w;
     $('fcKcal').value = state.calc.kcal;
     document.querySelectorAll('input[name=fcStage]').forEach(function(el){ el.checked = (el.value === state.calc.stage); });
@@ -1838,7 +2145,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     updateFc();
   }
   function fcSetDefaults(){
-    $('fcWeight').value = '6.0';
+    $('fcWeight').value = (speciesKey() === 'cat') ? '4.5' : '6.0';
     $('fcKcal').value = '350';
     $('fcs-adult').checked = true;
     $('fcn-yes').checked = true;
@@ -1860,7 +2167,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     var av = photo
       ? '<div class="dali-avatar p-dali is-photo" style="background-image:url(\'' + photo + '\')" aria-hidden="true"></div>'
       : '<div class="dali-avatar p-dali" aria-hidden="true"></div>';
-    return '<div class="p-head"><div class="p-head-l">' + av + '<div><h1>반려견 평생 건강 수첩</h1><div class="sub">오늘도기록 · 접종·산책·병원비·사료량 요약</div></div></div>' +
+    return '<div class="p-head"><div class="p-head-l">' + av + '<div><h1>우리 아이 평생 건강 수첩</h1><div class="sub">오늘도기록 · 예방접종·생활·병원·사료량 요약</div></div></div>' +
       '<div class="p-meta"><div>이름 <b>' + esc(nm) + '</b></div><div>출력일 <b>' + d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.</b></div></div></div>';
   }
   function pHtmlProfile(){
@@ -1943,6 +2250,25 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       '<thead><tr><th class="c">날짜</th><th class="r">산책</th><th class="c">배변</th><th class="c">컨디션</th><th class="c">식욕</th><th>특이사항</th></tr></thead><tbody>' + rows + '</tbody></table>';
     return pSec('4. 산책 · 컨디션 일지 (최근 ' + list.length + '건)', summary + '<div style="margin-top:2.5mm">' + table + '</div>');
   }
+  function pHtmlLitter(){
+    var list = state.litter.slice().sort(function(a, b){
+      if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (b.created || 0) - (a.created || 0);
+    }).slice(0, 14);
+    var st = litterStats();
+    var summary = '<div class="p-formula"><b>이번 주 요약</b> · 평균 음수량 ' + st.avgWater + 'ml · 오늘 음수 ' + (st.todayWater === null ? '-' : st.todayWater + 'ml') + ' · 대변 주의 ' + st.caution + '건 · 최근 기록 ' + (list.length ? fmtDate(list[0].date) : '-') + '</div>';
+    if(!list.length){
+      return pSec('4. 음수 · 배변 일지', summary + '<div class="p-note" style="margin-top:2mm">아직 기록이 없습니다.</div>');
+    }
+    var rows = list.map(function(x){
+      return '<tr><td class="c">' + fmtDate(x.date) + '</td><td class="r">' + (x.waterMl === null ? '-' : x.waterMl + 'ml') + '</td><td class="c">' +
+        (x.urineCount === null ? '-' : x.urineCount + '회') + '</td><td class="c">' + URINE_SIZE_LABEL[x.urineSize] + '</td><td class="c">' + STOOL_LABEL[x.stool] + '</td><td>' + esc(x.note || '') + '</td></tr>';
+    }).join('');
+    for(var i = list.length; i < 10; i++) rows += '<tr class="empty"><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+    var table = '<table class="p-table"><colgroup><col style="width:24mm"><col style="width:18mm"><col style="width:15mm"><col style="width:15mm"><col style="width:14mm"><col></colgroup>' +
+      '<thead><tr><th class="c">날짜</th><th class="r">음수량</th><th class="c">소변</th><th class="c">소변 크기</th><th class="c">대변</th><th>특이사항</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    return pSec('4. 음수 · 배변 일지 (최근 ' + list.length + '건)', summary + '<div style="margin-top:2.5mm">' + table + '</div>');
+  }
   function pHtmlLedger(){
     var year = ledgerYear;
     var months = ledgerMonthSums(year);
@@ -1960,7 +2286,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     var monthTable = '<table class="p-table"><tbody>' + mrows + '</tbody></table>' +
       '<div class="p-formula"><b>' + year + '년 합계</b> · ' + won(total) + ' · 진료 ' + yv.length + '건</div>';
     if(!yv.length){
-      return pSec('5. 병원비 · 진료 가계부', monthTable + '<div class="p-note" style="margin-top:2mm">아직 기록된 진료비가 없습니다.</div>');
+      return pSec('5. 병원 기록 · 진료 가계부', monthTable + '<div class="p-note" style="margin-top:2mm">아직 기록된 진료비가 없습니다.</div>');
     }
     var list = yv.slice().sort(function(a, b){
       if(a.date !== b.date) return a.date < b.date ? 1 : -1;
@@ -1973,7 +2299,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     var table = '<table class="p-table"><colgroup><col style="width:23mm"><col style="width:35mm"><col><col style="width:26mm"></colgroup>' +
       '<thead><tr><th class="c">날짜</th><th>병원</th><th>증상 · 진료내용</th><th class="r">금액</th></tr></thead><tbody>' + rows +
       '<tr class="total"><td colspan="3" style="text-align:right">' + year + '년 합계</td><td class="r">' + won(total) + '</td></tr></tbody></table>';
-    return pSec('5. 병원비 · 진료 가계부 (' + year + '년)', monthTable + '<div style="margin-top:2.5mm">' + table + '</div>');
+    return pSec('5. 병원 기록 · 진료 가계부 (' + year + '년)', monthTable + '<div style="margin-top:2.5mm">' + table + '</div>');
   }
   function pHtmlFeeding(){
     var inp = readFc();
@@ -2017,13 +2343,13 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     var only = (mode === 'feeding');
     var html = '<div class="p-doc' + (only ? ' compact' : '') + '">' + printHead();
     if(only){
-      html += pHtmlFeeding() + '<div class="p-foot"><span>오늘도기록 · 반려견 평생 건강 수첩 · 달이네 꿀템노트(@moon_pick_note)</span><span>이 급여표는 일반적인 참고값입니다. 수의사와 상담해 조정하세요.</span></div>';
+      html += pHtmlFeeding() + '<div class="p-foot"><span>오늘도기록 · 우리 아이 평생 건강 수첩 · 달이네 꿀템노트(@moon_pick_note)</span><span>이 급여표는 일반적인 참고값입니다. 수의사와 상담해 조정하세요.</span></div>';
     } else {
       html += pHtmlProfile() + pHtmlWeight() +
-        '<div class="p-break"></div>' + pHtmlVaccines() + pHtmlWalks() +
+        '<div class="p-break"></div>' + pHtmlVaccines() + (state.species === 'cat' ? pHtmlLitter() : pHtmlWalks()) +
         '<div class="p-break"></div>' + pHtmlLedger() +
         '<div class="p-break"></div>' + pHtmlFeeding() +
-        '<div class="p-foot"><span>오늘도기록 · 반려견 평생 건강 수첩 · 달이네 꿀템노트(@moon_pick_note)</span><span>이 기록은 참고용이며 진료를 대신하지 않습니다.</span></div>';
+        '<div class="p-foot"><span>오늘도기록 · 우리 아이 평생 건강 수첩 · 달이네 꿀템노트(@moon_pick_note)</span><span>이 기록은 참고용이며 진료를 대신하지 않습니다.</span></div>';
     }
     html += '</div>';
     $('printSheet').innerHTML = html;
@@ -2038,13 +2364,13 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
 
   /* ─────────── Export / Import / Reset ─────────── */
   function exportJson(){
-    var payload = { app: 'todaygirok-pet-notebook', version: 1, exportedAt: new Date().toISOString(), data: state };
+    var payload = { app: 'todaygirok-pet-notebook', version: 2, exportedAt: new Date().toISOString(), data: { activePetId: activePetId, pets: pets } };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var d = new Date();
     var a = document.createElement('a');
     a.href = url;
-    a.download = '반려견_건강수첩_백업_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.json';
+    a.download = '우리아이_건강수첩_백업_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -2057,26 +2383,28 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     reader.onload = function(){
       try{
         var parsed = JSON.parse(String(reader.result));
-        var data = (parsed && typeof parsed === 'object' && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
-        if(!data || typeof data !== 'object' || !('profile' in data || 'vaccines' in data || 'walks' in data || 'visits' in data || 'weightHistory' in data)){
+        var top = (parsed && typeof parsed === 'object' && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+        if(!top || typeof top !== 'object' || !(Array.isArray(top.pets) || 'profile' in top || 'vaccines' in top || 'walks' in top || 'visits' in top || 'weightHistory' in top)){
           throw new Error('shape');
         }
-        var next = normalizeState(data);
-        var count = next.weightHistory.length + next.vaccines.length + next.walks.length + next.visits.length;
-        var curCount = state.weightHistory.length + state.vaccines.length + state.walks.length + state.visits.length;
-        if(curCount > 0 && !window.confirm('불러온 백업으로 지금 기록을 덮어씁니다. 계속할까요?\n(지금 기록 ' + curCount + '건 → 백업 ' + count + '건)')){
+        var nextDb = normalizeDb(parsed);
+        var count = countRecords(nextDb);
+        var curCount = countRecords({ pets: pets });
+        var petTxt = nextDb.pets.length > 1 ? (' · 아이 ' + nextDb.pets.length + '마리') : '';
+        if(curCount > 0 && !window.confirm('불러온 백업으로 지금 기록을 덮어씁니다. 계속할까요?\n(지금 기록 ' + curCount + '건 → 백업 ' + count + '건' + petTxt + ')')){
           return;
         }
-        state = next;
+        applyDb(nextDb);
         ledgerYear = String(new Date().getFullYear());
         ledgerMonth = null;
         hydrateProfile();
         hydrateCalc();
         resetEntryForms();
+        renderPetBar();
         renderAll();
         saveNow();
         buildPrintSheet('all');
-        toast('백업을 불러왔어요. (기록 ' + count + '건)');
+        toast('백업을 불러왔어요. (기록 ' + count + '건' + petTxt + ')');
       }catch(err){
         toast('이 파일은 수첩 백업 파일이 아니에요.');
       }finally{
@@ -2090,14 +2418,15 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     reader.readAsText(file);
   }
   function resetAll(){
-    if(!window.confirm('모든 기록을 지울까요?\n프로필·사진·체중·예방접종·산책·병원비·사료량 기록이 모두 삭제되고 되돌릴 수 없어요.')) return;
+    if(!window.confirm('모든 기록을 지울까요?\n모든 아이의 프로필·사진·체중·예방접종·산책·병원 기록·사료량 기록이 모두 삭제되고 되돌릴 수 없어요.')) return;
     try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
-    state = defaultState();
+    applyDb(normalizeDb(null));
     ledgerYear = String(new Date().getFullYear());
     ledgerMonth = null;
     hydrateProfile();
     hydrateCalc();
     resetEntryForms();
+    renderPetBar();
     renderAll();
     saveNow();
     buildPrintSheet('all');
@@ -2113,6 +2442,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     $('pfHospital').value = state.profile.hospital;
     document.querySelectorAll('input[name=pfSex]').forEach(function(el){ el.checked = (el.value === state.profile.sex); });
     document.querySelectorAll('input[name=pfNeuter]').forEach(function(el){ el.checked = (el.value === state.profile.neuter); });
+    document.querySelectorAll('input[name=pfSpecies]').forEach(function(el){ el.checked = (el.value === speciesKey()); });
     renderAge();
     applyPhoto();
     renderHeader();
@@ -2121,7 +2451,8 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     var t = todayStr();
     $('wDate').value = t;
     $('wKg').value = '';
-    $('vacType').value = VAC_TYPES[0];
+    refreshVacTypes();
+    $('vacType').value = vacTypesFor(speciesKey())[0];
     toggleVacEtc();
     $('vacNameEtc').value = '';
     $('vacDate').value = t;
@@ -2134,21 +2465,160 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     $('wpGood').checked = true;
     $('wcGood').checked = true;
     $('waGood').checked = true;
+    if($('litterDate')){
+      $('litterDate').value = t;
+      $('litterWater').value = '';
+      $('litterUrineCount').value = '';
+      $('litterUrineSize').value = 'normal';
+      $('lsNormal').checked = true;
+      $('litterNote').value = '';
+    }
     $('visitDate').value = t;
     $('visitAmt').value = '';
     $('visitHospital').value = '';
     $('visitSymptom').value = '';
   }
   function renderAll(){
+    renderSpeciesUI();
     applyPhoto();
     renderHeader();
     renderAge();
     renderWeight();
     renderVaccines();
     renderWalks();
+    renderLitter();
     renderLedger();
     renderProfileWeightBtn();
     updateFc();
+  }
+
+  /* ─────────── 우리 아이 전환 · 종류(강아지/고양이) ─────────── */
+  function speciesOf(pet){ return (pet && pet.species === 'cat') ? 'cat' : 'dog'; }
+  function speciesKey(){ return speciesOf(state); }
+  function speciesEmoji(pet){ return speciesOf(pet) === 'cat' ? '🐱' : '🐶'; }
+  function vacTypesFor(sp){ return sp === 'cat' ? VAC_TYPES_CAT : VAC_TYPES_DOG; }
+  function refreshVacTypes(){
+    var sel = $('vacType');
+    if(!sel) return;
+    var types = vacTypesFor(speciesKey());
+    var cur = sel.value;
+    sel.innerHTML = types.map(function(t){ return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join('');
+    sel.value = (types.indexOf(cur) >= 0) ? cur : types[0];
+    toggleVacEtc();
+  }
+  function renderSpeciesUI(){
+    var isCat = (speciesKey() === 'cat');
+    var btn = $('tabbtn-walk');
+    if(btn){
+      var ico = btn.querySelector('.ico'), lbl = btn.querySelector('.lbl');
+      if(ico) ico.textContent = isCat ? '💧' : '🐾';
+      if(lbl) lbl.textContent = isCat ? '음수·배변' : '산책';
+    }
+    var dogWrap = $('walkDogWrap'), catWrap = $('walkCatWrap');
+    if(dogWrap) dogWrap.hidden = isCat;
+    if(catWrap) catWrap.hidden = !isCat;
+    document.querySelectorAll('.sp-word').forEach(function(el){
+      var v = el.getAttribute(isCat ? 'data-cat' : 'data-dog');
+      if(v) el.textContent = v;
+    });
+    var calcIco = $('fcInputIco');
+    if(calcIco) calcIco.textContent = isCat ? '🐱' : '🐶';
+    var refbox = $('fcRefBox');
+    if(refbox) refbox.innerHTML = isCat
+      ? '<b>참고</b> · 체중은 <b>kg</b> 단위로 적습니다. 자묘부터 노령묘까지 같은 공식을 씁니다. 결과는 <b>출발점</b>이고, 2주마다 체중과 적정 체형(갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 상태)을 보며 조금씩 조정하세요.'
+      : '<b>참고</b> · 체중은 <b>kg</b> 단위로 적습니다. 소형견(예: 4kg)부터 대형견(예: 30kg)까지 같은 공식을 씁니다. 결과는 <b>출발점</b>이고, 2주마다 체중과 적정 체형(갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 상태)을 보며 조금씩 조정하세요.';
+    refreshVacTypes();
+  }
+  function setSpecies(sp){
+    var next = (sp === 'cat') ? 'cat' : 'dog';
+    if(speciesKey() === next) return;
+    fcSyncState();
+    state.species = next;
+    renderSpeciesUI();
+    hydrateCalc();
+    renderAll();
+    saveNow();
+    buildPrintSheet(printMode === 'feeding' ? 'feeding' : 'all');
+    toast(next === 'cat' ? '고양이 기준으로 바꿨어요 🐱' : '강아지 기준으로 바꿨어요 🐶');
+  }
+  function petDisplayName(pet, idx){
+    var nm = pet && pet.profile ? pet.profile.name.trim() : '';
+    return nm || ('아이 ' + (idx + 1));
+  }
+  function petIndexById(id){
+    for(var i = 0; i < pets.length; i++){ if(pets[i].id === id) return i; }
+    return -1;
+  }
+  function hidePetAddPanel(){
+    var ap = $('petAddPanel');
+    if(ap) ap.hidden = true;
+  }
+  function renderPetBar(){
+    var box = $('petPills');
+    if(!box) return;
+    var html = '';
+    pets.forEach(function(p, i){
+      var nm = petDisplayName(p, i);
+      var on = (p.id === activePetId);
+      html += '<button class="pet-pill' + (on ? ' is-active' : '') + '" type="button" data-pet-id="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span aria-hidden="true">' + speciesEmoji(p) + '</span><span class="pn">' + esc(nm) + '</span></button>';
+    });
+    if(pets.length < MAX_PETS){
+      html += '<button class="pet-pill add" type="button" id="petAddBtn">+ 아이 추가</button>';
+    }
+    box.innerHTML = html;
+    var now = $('petNowName');
+    if(now){
+      var ai = petIndexById(activePetId);
+      var ap = getActivePet();
+      now.textContent = speciesEmoji(ap) + ' ' + petDisplayName(ap, ai < 0 ? 0 : ai);
+    }
+    var del = $('petDeleteBtn');
+    if(del) del.hidden = (pets.length < 2);
+  }
+  function refreshAfterPetChange(msg){
+    ledgerMonth = null;
+    hydrateProfile();
+    hydrateCalc();
+    resetEntryForms();
+    renderPetBar();
+    renderAll();
+    saveNow();
+    buildPrintSheet(printMode === 'feeding' ? 'feeding' : 'all');
+    if(msg) toast(msg);
+  }
+  function switchPet(id){
+    if(id === activePetId || petIndexById(id) < 0) return;
+    hidePetAddPanel();
+    fcSyncState();
+    var target = pets[petIndexById(id)];
+    activePetId = target.id;
+    state = target;
+    refreshAfterPetChange(speciesEmoji(target) + ' ' + petDisplayName(target, petIndexById(id)) + ' 기록을 보고 있어요.');
+  }
+  function addPet(species){
+    if(pets.length >= MAX_PETS){ toast('아이는 최대 ' + MAX_PETS + '마리까지 저장할 수 있어요.'); return; }
+    hidePetAddPanel();
+    fcSyncState();
+    var sp = (species === 'cat') ? 'cat' : 'dog';
+    var pet = defaultState(sp);
+    pets.push(pet);
+    activePetId = pet.id;
+    state = pet;
+    refreshAfterPetChange((sp === 'cat' ? '새 고양이를 추가했어요. 이름을 지어 주세요 🐱' : '새 강아지를 추가했어요. 이름을 지어 주세요 🐶'));
+    var nmEl = $('pfName');
+    if(nmEl){ try{ nmEl.focus(); nmEl.select(); }catch(e){} }
+  }
+  function deleteActivePet(){
+    if(pets.length < 2) return;
+    var idx = petIndexById(activePetId);
+    if(idx < 0) idx = 0;
+    var nm = petDisplayName(pets[idx], idx);
+    if(!window.confirm(nm + '을(를) 삭제할까요?\n이 아이의 프로필·사진·체중·예방접종·산책·음수·배변·병원 기록·사료량 기록이 모두 삭제되고 되돌릴 수 없어요.')) return;
+    pets.splice(idx, 1);
+    var nextIdx = idx < pets.length ? idx : pets.length - 1;
+    activePetId = pets[nextIdx].id;
+    state = pets[nextIdx];
+    refreshAfterPetChange(nm + ' 기록을 삭제했어요.');
   }
 
   /* ─────────── Tabs ─────────── */
@@ -2205,6 +2675,27 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       });
     });
 
+    // 우리 아이 전환 바
+    var petPillsEl = $('petPills');
+    if(petPillsEl){
+      petPillsEl.addEventListener('click', function(e){
+        var addBtn = e.target.closest ? e.target.closest('#petAddBtn') : null;
+        if(addBtn){ var ap = $('petAddPanel'); if(ap) ap.hidden = false; return; }
+        var pill = e.target.closest ? e.target.closest('[data-pet-id]') : null;
+        if(pill) switchPet(pill.getAttribute('data-pet-id'));
+      });
+    }
+    var petAddPanel = $('petAddPanel');
+    if(petAddPanel){
+      petAddPanel.addEventListener('click', function(e){
+        var ch = e.target.closest ? e.target.closest('[data-add-species]') : null;
+        if(ch){ addPet(ch.getAttribute('data-add-species')); return; }
+        if(e.target && e.target.id === 'petAddCancel') hidePetAddPanel();
+      });
+    }
+    var petDelBtn = $('petDeleteBtn');
+    if(petDelBtn) petDelBtn.addEventListener('click', deleteActivePet);
+
     // tools (상단 버튼은 제거됨 — 버튼이 남아 있을 때만 연결)
     var exBtn = $('exportBtn');
     if(exBtn) exBtn.addEventListener('click', exportJson);
@@ -2256,6 +2747,9 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     document.querySelectorAll('input[name=pfNeuter]').forEach(function(el){
       el.addEventListener('change', function(){ state.profile.neuter = el.value; scheduleSave(); });
     });
+    document.querySelectorAll('input[name=pfSpecies]').forEach(function(el){
+      el.addEventListener('change', function(){ if(el.checked) setSpecies(el.value); });
+    });
 
     // weights
     $('wAddBtn').addEventListener('click', addWeight);
@@ -2272,6 +2766,9 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     // walks
     $('walkAddBtn').addEventListener('click', addWalk);
     $('walkMin').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); addWalk(); } });
+    // cat water & litter
+    $('litterAddBtn').addEventListener('click', addLitter);
+    $('litterNote').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); addLitter(); } });
 
     // ledger
     $('visitAddBtn').addEventListener('click', addVisit);
@@ -2309,6 +2806,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
         if(kind === 'weight'){ state.weightHistory = state.weightHistory.filter(function(w){ return w.id !== id; }); renderWeight(); renderProfileWeightBtn(); }
         else if(kind === 'vaccine'){ state.vaccines = state.vaccines.filter(function(v){ return v.id !== id; }); renderVaccines(); }
         else if(kind === 'walk'){ state.walks = state.walks.filter(function(w){ return w.id !== id; }); renderWalks(); }
+        else if(kind === 'litter'){ state.litter = state.litter.filter(function(x){ return x.id !== id; }); renderLitter(); }
         else if(kind === 'visit'){ state.visits = state.visits.filter(function(v){ return v.id !== id; }); renderLedger(); }
         else return;
         commit();
@@ -2341,7 +2839,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     });
     $('fcExampleBtn').addEventListener('click', function(){
       fcSetDefaults();
-      toast('6kg 중성화 성견 예시를 채웠어요.');
+      toast(speciesKey() === 'cat' ? '4.5kg 중성화 성묘 예시를 채웠어요.' : '6kg 중성화 성견 예시를 채웠어요.');
     });
     $('fcResetBtn').addEventListener('click', function(){
       fcSetDefaults();
@@ -2382,10 +2880,11 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     load();
     ledgerYear = String(new Date().getFullYear());
     ledgerMonth = null;
-    $('vacType').innerHTML = VAC_TYPES.map(function(t){ return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join('');
+    renderSpeciesUI();
     hydrateProfile();
     hydrateCalc();
     resetEntryForms();
+    renderPetBar();
     bindEvents();
     renderAll();
     saveNow();

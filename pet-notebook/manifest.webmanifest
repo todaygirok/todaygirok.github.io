@@ -1,7 +1,7 @@
 {
-  "name": "댕댕노트 · 우리 아이 건강 기록",
-  "short_name": "댕댕노트",
-  "description": "우리 아이의 접종·산책·병원비·사료량을 한 곳에 기록하는 무료 웹 수첩",
+  "name": "댕냥노트 · 우리 아이 평생 건강 수첩",
+  "short_name": "댕냥노트",
+  "description": "강아지·고양이의 접종·산책·음수·배변·병원 기록·사료량을 한 곳에 기록하는 무료 웹 수첩",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
@@ -10,7 +10,15 @@
   "background_color": "#FFF9F5",
   "theme_color": "#FFF9F5",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
