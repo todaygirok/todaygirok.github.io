@@ -2895,5 +2895,71 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
   init();
 })();
 </script>
+<script>
+/* ─────────── 자동 업데이트 (홈 화면 앱도 아이콘을 지우지 않고 최신 버전 반영) ─────────── */
+(function(){
+  'use strict';
+
+  const APP_VERSION = '2026.12.19.3';
+
+  // Service Worker 등록: 온라인일 때는 항상 최신(네트워크 우선), 오프라인일 때만 캐시
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then(function(reg){ try{ reg.update(); }catch(e){} })
+        .catch(function(){});
+    });
+  }
+
+  // localStorage에 저장된 사용자 기록은 절대 건드리지 않고, 캐시만 비움
+  function clearCaches(){
+    try{
+      if('caches' in window){
+        return caches.keys().then(function(keys){
+          return Promise.all(keys.map(function(k){ return caches.delete(k); }));
+        }).catch(function(){});
+      }
+    }catch(e){}
+    return Promise.resolve();
+  }
+
+  var reloading = false;
+  function checkUpdate(){
+    if(reloading) return;
+    fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(data){
+        var latest = (data && typeof data.version === 'string') ? data.version.trim() : '';
+        if(!latest || latest === APP_VERSION) return;
+
+        // 같은 버전으로 새로고침했는데도 계속 예전 화면이면 무한 새로고침 방지
+        try{
+          var now = Date.now();
+          var prev = sessionStorage.getItem('todaygirok.pet-notebook.updateTry');
+          if(prev){
+            var p = prev.split('|');
+            if(p[0] === latest && (now - (+p[1] || 0)) < 15000) return;
+          }
+          sessionStorage.setItem('todaygirok.pet-notebook.updateTry', latest + '|' + now);
+        }catch(e){}
+
+        reloading = true;
+        var t = document.getElementById('toast');
+        if(t){ t.textContent = '새 버전으로 업데이트할게요'; t.classList.add('on'); }
+        clearCaches().then(function(){
+          setTimeout(function(){ location.replace(location.pathname + '?u=' + Date.now()); }, 500);
+        });
+      })
+      .catch(function(){});
+  }
+
+  // 앱 실행 시 + 다시 화면으로 돌아올 때마다 최신 버전 확인
+  checkUpdate();
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible') checkUpdate();
+  });
+  window.addEventListener('pageshow', function(e){ if(e.persisted) checkUpdate(); });
+})();
+</script>
 </body>
 </html>
