@@ -583,12 +583,6 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
         <p class="subtitle" id="topSubtitle">우리 아이의 접종·산책·병원비·사료량을 한 곳에</p>
       </div>
     </div>
-    <div class="tools">
-      <button class="tool-btn primary" type="button" id="printBtn" aria-label="A4로 인쇄하거나 PDF로 저장">🖨️ 인쇄·PDF</button>
-      <button class="tool-btn" type="button" id="exportBtn" aria-label="기록을 JSON 파일로 백업 저장">⬇️ 백업 저장</button>
-      <button class="tool-btn" type="button" id="importBtn" aria-label="백업 JSON 파일 불러오기">📂 불러오기</button>
-      <input type="file" id="importFile" accept="application/json,.json" hidden>
-    </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="수첩 탭">
@@ -685,16 +679,15 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       </div>
 
       <div class="card butter">
-        <h3><span class="h-ico" aria-hidden="true">💾</span>저장 · 백업 안내</h3>
-        <p class="hint">기록은 <b>이 브라우저(localStorage)</b>에만 자동 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에는 위의 <b>⬇️ 백업 저장</b>으로 JSON 파일을 내려받아 두세요. 새 기기에서는 <b>📂 불러오기</b>로 그대로 되살릴 수 있어요. 출력물이 필요하면 <b>🖨️ 인쇄·PDF</b>를 누르면 A4 요약본이 만들어져요.</p>
+        <h3><span class="h-ico" aria-hidden="true">💾</span>저장 · 이용 안내</h3>
         <div class="safe-note">
           <span class="sn-ic" aria-hidden="true">🔒</span>
-          <div><b>개인정보는 내 폰 안에만!</b> 입력한 모든 기록과 사진은 외부 서버로 전송되지 않고 <b>내 폰 브라우저에만 저장</b>되니 개인정보가 안전해요.</div>
+          <div>입력한 기록과 사진은 외부로 전송되지 않고 <b>내 폰 브라우저에만 안전하게 저장</b>돼요.</div>
         </div>
         <div class="safe-note warn">
           <span class="sn-ic" aria-hidden="true">📱</span>
-          <div><b>앱 안에서 바로 열면 기록이 지워질 수 있어요</b><br>인스타그램·유튜브·카카오톡 같은 <b>앱 안에서 링크를 바로 열면 임시 브라우저 창</b>으로 열려요. 이 창은 창을 닫거나 앱이 새로고침될 때 함께 사라져서 기록이 지워질 수 있어요. <b>사파리(iPhone)·크롬(Android)</b>으로 열어야 내 폰에 기록이 오래, 안전하게 남아요. <b>‘홈 화면에 추가’</b>해 두면 일반 앱처럼 편하게 바로 열 수 있어요.
-            <span class="sn-sub">iPhone 사파리: 공유 버튼 → ‘홈 화면에 추가’ / Android 크롬: ⋮ 메뉴 → ‘홈 화면에 추가’</span></div>
+          <div>인스타·유튜브·카톡 같은 <b>앱 안에서 바로 열면 임시 창</b>이라 닫을 때 기록이 지워질 수 있어요. <b>사파리(아이폰)나 크롬(안드로이드)</b>으로 열어서 <b>‘홈 화면에 추가’</b>해 두면 일반 앱처럼 편하게 쓰고 기록도 오래 남아요.
+            <span class="sn-sub">아이폰 사파리: 공유 버튼 → 홈 화면에 추가 / 안드로이드 크롬: ⋮ 메뉴 → 홈 화면에 추가</span></div>
         </div>
         <div class="mini-row" style="margin-top:12px">
           <button class="btn small danger-ghost" id="resetAllBtn" type="button">모든 기록 지우기</button>
@@ -2040,12 +2033,12 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       }catch(err){
         toast('이 파일은 수첩 백업 파일이 아니에요.');
       }finally{
-        $('importFile').value = '';
+        var impEl = $('importFile'); if(impEl) impEl.value = '';
       }
     };
     reader.onerror = function(){
       toast('파일을 읽지 못했어요.');
-      $('importFile').value = '';
+      var impEl2 = $('importFile'); if(impEl2) impEl2.value = '';
     };
     reader.readAsText(file);
   }
@@ -2154,11 +2147,15 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       });
     });
 
-    // tools
-    $('exportBtn').addEventListener('click', exportJson);
-    $('importBtn').addEventListener('click', function(){ $('importFile').click(); });
-    $('importFile').addEventListener('change', function(e){ handleImportFile(e.target.files && e.target.files[0]); });
-    $('printBtn').addEventListener('click', function(){ openPrint('all'); });
+    // tools (상단 버튼은 제거됨 — 버튼이 남아 있을 때만 연결)
+    var exBtn = $('exportBtn');
+    if(exBtn) exBtn.addEventListener('click', exportJson);
+    var imBtn = $('importBtn');
+    if(imBtn) imBtn.addEventListener('click', function(){ var f = $('importFile'); if(f) f.click(); });
+    var imFile = $('importFile');
+    if(imFile) imFile.addEventListener('change', function(e){ handleImportFile(e.target.files && e.target.files[0]); });
+    var prBtn = $('printBtn');
+    if(prBtn) prBtn.addEventListener('click', function(){ openPrint('all'); });
     $('resetAllBtn').addEventListener('click', resetAll);
 
     // profile photo
