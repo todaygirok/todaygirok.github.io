@@ -957,7 +957,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
         <h3><span class="h-ico" aria-hidden="true">🗺️</span>우리 동네 동물병원 찾기</h3>
         <p class="hint">동네 이름이나 병원 이름을 적고 지도에서 바로 찾아보세요. 비워 두면 <b>내 주변</b> 기준으로 열려요.</p>
         <div class="field">
-          <input class="inp" id="vetSearchInput" type="search" maxlength="40" placeholder="동네 이름 입력 (예: 덕소, 강남역 · 비우면 내 주변)" aria-label="동네 이름 또는 병원 이름" autocomplete="off" enterkeyhint="search">
+          <input class="inp" id="vetSearchInput" type="search" maxlength="40" placeholder="동네 이름 입력 (예: 강남역, 성수 · 비우면 내 주변)" aria-label="동네 이름 또는 병원 이름" autocomplete="off" enterkeyhint="search">
         </div>
         <div class="vet-links">
           <a class="vet-link naver" id="vetLinkNaver" data-vet-link="naver" href="https://map.naver.com/p/search/%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">📍 네이버 지도 · 동물병원</a>
@@ -2978,7 +2978,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
 (function(){
   'use strict';
 
-  const APP_VERSION = '2026.12.19.4';
+  const APP_VERSION = '2026.12.19.5';
 
   // Service Worker 등록: 온라인일 때는 항상 최신(네트워크 우선), 오프라인일 때만 캐시
   if('serviceWorker' in navigator){
