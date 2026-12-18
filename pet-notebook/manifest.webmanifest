@@ -1,0 +1,16 @@
+{
+  "name": "반려견 평생 건강 수첩",
+  "short_name": "건강수첩",
+  "description": "우리 아이의 접종·산책·병원비·사료량을 한 곳에 기록하는 무료 웹 수첩",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9F5",
+  "theme_color": "#FFF9F5",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
