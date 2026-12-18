@@ -577,6 +577,20 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
 }
 }
 
+
+/* ── 우리 동네 동물병원 찾기 카드 ── */
+.vet-card{background:linear-gradient(160deg,#FFF4F9 0%,#FFFDF4 52%,#EEFBF4 100%);border-color:#FFDCE8}
+.vet-card .hint{margin-top:6px}
+.vet-card .field{margin-top:12px}
+.vet-card .vet-links{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+.vet-card .vet-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:11px 14px;border-radius:999px;border:2px solid #fff;text-decoration:none;font-family:'Gowun Dodum',sans-serif;font-weight:400;font-size:16px;line-height:1.3;text-align:center;letter-spacing:-.01em;box-shadow:0 4px 0 rgba(244,154,193,.24),0 8px 16px rgba(255,185,207,.18);transition:transform .12s,filter .12s;overflow-wrap:anywhere}
+.vet-card .vet-link:hover{filter:brightness(1.02)}
+.vet-card .vet-link:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(244,154,193,.24)}
+.vet-card .vet-link.naver{background:linear-gradient(135deg,#DDF5E7,#EAF8F1);color:#2F5A3E}
+.vet-card .vet-link.night{background:linear-gradient(135deg,#FFE0EC,#FFD9C8);color:#7A4A5E}
+.vet-card .vet-link.kakao{background:linear-gradient(135deg,#FFF3B8,#FFE79A);color:#6E5A0F}
+.vet-card .vet-note{margin-top:11px;font-size:14px;line-height:1.6;color:var(--sub)}
+.vet-card .vet-note b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -829,6 +843,20 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
         <ul class="rec-list" id="ledList"></ul>
       </div>
 
+      <div class="card vet-card" id="vetFinderCard">
+        <h3><span class="h-ico" aria-hidden="true">🗺️</span>우리 동네 동물병원 찾기</h3>
+        <p class="hint">동네 이름이나 병원 이름을 적고 지도에서 바로 찾아보세요. 비워 두면 <b>내 주변</b> 기준으로 열려요.</p>
+        <div class="field">
+          <input class="inp" id="vetSearchInput" type="search" maxlength="40" placeholder="동네 이름 입력 (예: 덕소, 강남역 · 비우면 내 주변)" aria-label="동네 이름 또는 병원 이름" autocomplete="off" enterkeyhint="search">
+        </div>
+        <div class="vet-links">
+          <a class="vet-link naver" id="vetLinkNaver" data-vet-link="naver" href="https://map.naver.com/p/search/%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">📍 네이버 지도 · 동물병원</a>
+          <a class="vet-link night" id="vetLinkNight" data-vet-link="night" href="https://map.naver.com/p/search/24%EC%8B%9C%20%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">🚨 24시 동물병원 찾기</a>
+          <a class="vet-link kakao" id="vetLinkKakao" data-vet-link="kakao" href="https://map.kakao.com/link/search/%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">💛 카카오맵 · 동물병원</a>
+        </div>
+        <p class="vet-note">💡 지도에서 <b>영업 중 · 24시간</b> 표시를 확인하고, 방문 전에 전화로 진료 여부를 한 번 더 확인해 주세요.</p>
+      </div>
+
       <div class="card">
         <h3><span class="h-ico" aria-hidden="true">✏️</span>진료 기록 추가</h3>
         <div class="field-grid">
@@ -857,7 +885,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     <section class="tab-panel" id="tab-feeding" role="tabpanel" aria-labelledby="tabbtn-feeding">
       <div class="card">
         <h2><span class="h-ico" aria-hidden="true">🥣</span>사료량 계산기</h2>
-        <p class="hint">체중 · 생애 단계 · 중성화 여부 · 활동량 · 사료 칼로리를 넣으면 <b>RER</b>(기초 에너지)과 <b>DER</b>(하루 필요 열량), <b>하루 사료 급여량(g)</b>, <b>간식 허용량(10% 이내)</b>, <b>끼니별 양</b>을 계산해요. 입력값은 이 브라우저에만 저장돼요.</p>
+        <p class="hint">체중 · 생애 단계 · 중성화 여부 · 활동량 · 사료 칼로리를 넣으면 <b>기초 에너지</b>, <b>하루 권장 칼로리</b>, <b>하루 사료 급여량(g)</b>, <b>간식 허용량(10% 이내)</b>, <b>끼니별 양</b>을 계산해요. 입력값은 이 브라우저에만 저장돼요.</p>
       </div>
 
       <div class="fc-grid">
@@ -896,6 +924,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
                 <input type="radio" name="fcMeals" id="fcm-2" value="2" checked><label for="fcm-2">2회</label>
                 <input type="radio" name="fcMeals" id="fcm-3" value="3"><label for="fcm-3">3회</label>
                 <input type="radio" name="fcMeals" id="fcm-4" value="4"><label for="fcm-4">4회</label>
+                <input type="radio" name="fcMeals" id="fcm-free" value="0"><label for="fcm-free">자율급식</label>
               </div>
             </div>
           </div>
@@ -925,7 +954,7 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
             <button class="btn-mini" type="button" id="fcExampleBtn">예시로 채우기</button>
             <button class="btn-mini" type="button" id="fcResetBtn">초기화</button>
           </div>
-          <div class="fc-refbox"><b>참고</b> · 체중은 <b>kg</b> 단위로 적습니다. 소형견(예: 4kg)부터 대형견(예: 30kg)까지 같은 공식을 씁니다. 결과는 <b>출발점</b>이고, 2주마다 체중·체형(BCS)을 보며 조금씩 조정하세요.</div>
+          <div class="fc-refbox"><b>참고</b> · 체중은 <b>kg</b> 단위로 적습니다. 소형견(예: 4kg)부터 대형견(예: 30kg)까지 같은 공식을 씁니다. 결과는 <b>출발점</b>이고, 2주마다 체중과 적정 체형(갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 상태)을 보며 조금씩 조정하세요.</div>
         </div>
 
         <div class="card" id="fcResultCard">
@@ -1130,7 +1159,11 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     s.calc.stage = (['pup1', 'pup2', 'adult', 'senior'].indexOf(c.stage) >= 0) ? c.stage : 'adult';
     s.calc.neuter = (c.neuter === 'no') ? 'no' : 'yes';
     s.calc.act = (['low', 'mid', 'high'].indexOf(c.act) >= 0) ? c.act : 'mid';
-    s.calc.meals = ([1, 2, 3, 4].indexOf(Number(c.meals)) >= 0) ? Number(c.meals) : 2;
+    var mc = c.meals;
+    var mm = NaN;
+    if(mc === 'free' || mc === '0' || mc === 0) mm = 0;
+    else if(mc !== null && mc !== undefined && mc !== '' && [1, 2, 3, 4].indexOf(Number(mc)) >= 0) mm = Number(mc);
+    s.calc.meals = isNaN(mm) ? 2 : mm;
     return s;
   }
 
@@ -1682,7 +1715,9 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     var stage = (document.querySelector('input[name=fcStage]:checked') || {}).value || 'adult';
     var neuter = (document.querySelector('input[name=fcNeuter]:checked') || {}).value || 'yes';
     var act = (document.querySelector('input[name=fcAct]:checked') || {}).value || 'mid';
-    var meals = parseInt((document.querySelector('input[name=fcMeals]:checked') || {}).value || '2', 10);
+    var mv = (document.querySelector('input[name=fcMeals]:checked') || {}).value || '2';
+    var meals = (mv === 'free' || mv === '0') ? 0 : parseInt(mv, 10);
+    if([0, 1, 2, 3, 4].indexOf(meals) < 0) meals = 2;
     return { weight: w, kcal: kcal, stage: stage, neuter: neuter, act: act, meals: meals };
   }
   function fcValidate(inp){
@@ -1712,8 +1747,8 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     var treatG = treatKcal / inp.kcal * 100;
     var mainKcal = Math.round(der * 0.90);
     var mainG = mainKcal / inp.kcal * 100;
-    var perMealG = mainG / inp.meals;
-    var perMealKcal = mainKcal / inp.meals;
+    var perMealG = inp.meals > 0 ? mainG / inp.meals : mainG;
+    var perMealKcal = inp.meals > 0 ? mainKcal / inp.meals : mainKcal;
     return { inp: inp, f: f, rerRaw: rerRaw, rer: rer, derRaw: derRaw, der: der, foodG: foodG, treatKcal: treatKcal, treatG: treatG, mainKcal: mainKcal, mainG: mainG, perMealG: perMealG, perMealKcal: perMealKcal };
   }
   function fcSyncState(){
@@ -1728,11 +1763,16 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
   function fcResultHtml(r){
     var inp = r.inp, f = r.f;
     var nm = state.profile.name.trim() ? esc(state.profile.name.trim()) : '우리 아이';
-    var names = FC_MEALS[inp.meals];
+    var freeFeed = (inp.meals === 0);
+    var names = freeFeed ? [] : (FC_MEALS[inp.meals] || FC_MEALS[2]);
     var mealRows = '';
-    names.forEach(function(n){
-      mealRows += '<tr><td>' + n + ' <span style="color:var(--muted);font-weight:600">(본식)</span></td><td class="r">' + Math.round(r.perMealG) + ' g</td><td class="r">' + Math.round(r.perMealKcal) + ' kcal</td></tr>';
-    });
+    if(freeFeed){
+      mealRows += '<tr><td>하루 총량 <span style="color:var(--muted);font-weight:600">(자율급식 · 본식)</span></td><td class="r">' + Math.round(r.mainG) + ' g</td><td class="r">' + Math.round(r.mainKcal) + ' kcal</td></tr>';
+    } else {
+      names.forEach(function(n){
+        mealRows += '<tr><td>' + n + ' <span style="color:var(--muted);font-weight:600">(본식)</span></td><td class="r">' + Math.round(r.perMealG) + ' g</td><td class="r">' + Math.round(r.perMealKcal) + ' kcal</td></tr>';
+      });
+    }
     mealRows += '<tr class="treat"><td>하루 간식 상한 <span style="font-weight:600">(10% 이내)</span></td><td class="r">' + Math.round(r.treatG) + ' g</td><td class="r">' + fmt(r.treatKcal) + ' kcal</td></tr>';
 
     var warn = '';
@@ -1745,24 +1785,16 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
 
     return '<div class="fc-kpis">' +
       '<div class="fc-kpi main"><div class="k">하루 사료 급여량 (본식 90%)</div><div class="v">' + Math.round(r.mainG) + '<small>g / 일</small></div><div class="d">' + nm + ' · ' + inp.weight + 'kg · + 간식 ' + fmt(r.treatKcal) + 'kcal(약 ' + Math.round(r.treatG) + 'g) = 총 ' + Math.round(r.foodG) + 'g 상당</div></div>' +
-      '<div class="fc-kpi"><div class="k">DER · 하루 권장 칼로리</div><div class="v">' + fmt(r.der) + '<small>kcal / 일</small></div><div class="d">RER ' + fmt(r.rer) + ' × 계수 ' + f.factor.toFixed(2) + '</div></div>' +
-      '<div class="fc-kpi"><div class="k">RER · 기초 에너지</div><div class="v">' + fmt(r.rer) + '<small>kcal</small></div><div class="d">70 × ' + inp.weight + '<sup>0.75</sup> = ' + fmt(r.rerRaw) + '</div></div>' +
+      '<div class="fc-kpi"><div class="k">하루 권장 칼로리</div><div class="v">' + fmt(r.der) + '<small>kcal / 일</small></div><div class="d">기초 에너지 ' + fmt(r.rer) + ' × 계수 ' + f.factor.toFixed(2) + '</div></div>' +
+      '<div class="fc-kpi"><div class="k">기초 에너지</div><div class="v">' + fmt(r.rer) + '<small>kcal</small></div><div class="d">가만히 쉬고 있을 때 하루에 쓰는 최소 열량</div></div>' +
       '<div class="fc-kpi accent"><div class="k">간식 허용량 (10% 이내)</div><div class="v">' + fmt(r.treatKcal) + '<small>kcal</small></div><div class="d">약 ' + Math.round(r.treatG) + 'g · 이만큼 사료를 줄여요</div></div>' +
       '</div>' +
 
-      '<div class="fc-block"><h4><span class="dot"></span>계산 과정 <small>' + esc(f.stageLabel) + (f.puppy ? '' : ' · ' + esc(f.actLabel)) + ' · ' + (inp.neuter === 'yes' ? '중성화' : '미중성화') + '</small></h4>' +
-      '<div class="fc-calc">' +
-        '<div class="calc-row"><span class="s">1</span><div><div class="nm">RER = 70 × 체중(kg)<sup>0.75</sup></div><div class="fx">70 × ' + inp.weight + '<sup>0.75</sup> = ' + fmt(r.rerRaw) + ' kcal</div></div><div class="val">' + fmt(r.rer) + ' kcal</div></div>' +
-        '<div class="calc-row"><span class="s">2</span><div><div class="nm">DER 계수 = 기본 계수 × 활동 보정</div><div class="fx">' + f.base.toFixed(1) + ' × ' + f.mult.toFixed(2) + ' = ' + f.factor.toFixed(2) + ' (' + esc(f.stageLabel) + (f.puppy ? '' : ' · ' + esc(f.actLabel)) + ')</div></div><div class="val">× ' + f.factor.toFixed(2) + '</div></div>' +
-        '<div class="calc-row"><span class="s">3</span><div><div class="nm">DER = RER × 계수</div><div class="fx">' + fmt(r.rer) + ' × ' + f.factor.toFixed(2) + ' ≈ ' + fmt(r.der) + ' kcal</div></div><div class="val">' + fmt(r.der) + ' kcal</div></div>' +
-        '<div class="calc-row"><span class="s">4</span><div><div class="nm">본식 양 = DER의 90% ÷ 사료 칼로리 × 100</div><div class="fx">' + fmt(r.mainKcal) + ' kcal ÷ ' + inp.kcal + ' × 100</div></div><div class="val">' + Math.round(r.mainG) + ' g</div></div>' +
-        '<div class="calc-row"><span class="s">5</span><div><div class="nm">간식 상한 = DER × 0.10</div><div class="fx">' + fmt(r.der) + ' × 0.10 ≈ ' + fmt(r.treatKcal) + ' kcal (약 ' + Math.round(r.treatG) + 'g)</div></div><div class="val">' + fmt(r.treatKcal) + ' kcal</div></div>' +
-      '</div></div>' +
-
-      '<div class="fc-block"><h4><span class="dot" style="background:var(--accent)"></span>끼니별 급여 계획 <small>하루 ' + inp.meals + '회 · 본식 + 간식</small></h4>' +
-      '<table class="fc-meal"><thead><tr><th>끼니</th><th style="text-align:right;width:84px">사료 양</th><th style="text-align:right;width:88px">열량</th></tr></thead><tbody>' + mealRows + '</tbody></table>' +
+      '<div class="fc-block"><h4><span class="dot" style="background:var(--accent)"></span>끼니별 급여 계획 <small>' + (freeFeed ? '하루 총량 · 자율급식' : '하루 ' + inp.meals + '회 · 본식 + 간식') + '</small></h4>' +
+      '<table class="fc-meal"><thead><tr><th>' + (freeFeed ? '급여' : '끼니') + '</th><th style="text-align:right;width:84px">사료 양</th><th style="text-align:right;width:88px">열량</th></tr></thead><tbody>' + mealRows + '</tbody></table>' +
+      (freeFeed ? '<div class="fc-alert cool">하루 총량만큼 그릇에 채워 두고, 남기거나 더 먹는지 체크하면 체중 관리가 쉬워요.</div>' : '') +
       '<div class="fc-notes">' +
-        '<div class="fc-note-card"><div class="t">2주마다 체중·BCS 확인</div>갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 <b>BCS 4~5</b>를 목표로, 같은 시간(아침 식사 전)·같은 체중계로 잽니다.</div>' +
+        '<div class="fc-note-card"><div class="t">2주마다 체중·적정 체형 확인</div>갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 <b>적정 체형</b>을 목표로, 같은 시간(아침 식사 전)·같은 체중계로 잽니다.</div>' +
         '<div class="fc-note-card"><div class="t">사료 바꿀 땐 7일 동안</div><b>1~2일</b> 새 사료 25% → <b>3~4일</b> 50% → <b>5~6일</b> 75% → <b>7일</b> 100%. 급하게 바꾸면 설사·구토가 생길 수 있어요.</div>' +
       '</div>' + warn + '</div>' +
 
@@ -1956,23 +1988,27 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     }
     var r = fcCompute(inp), f = r.f;
     var nm = state.profile.name.trim() || '우리 아이';
-    var mealRows = FC_MEALS[inp.meals].map(function(n){
+    var freeFeed = (inp.meals === 0);
+    var mealRows = freeFeed
+      ? '<tr><td><b>하루 총량</b> (자율급식 · 본식)</td><td class="r">' + Math.round(r.mainG) + ' g</td><td class="r">' + Math.round(r.mainKcal) + ' kcal</td><td class="c"><span style="display:inline-block;width:3.6mm;height:3.6mm;border:1px solid #6B7690;border-radius:.7mm;vertical-align:middle"></span></td></tr>'
+      : (FC_MEALS[inp.meals] || FC_MEALS[2]).map(function(n){
       return '<tr><td><b>' + n + '</b> (본식)</td><td class="r">' + Math.round(r.perMealG) + ' g</td><td class="r">' + Math.round(r.perMealKcal) + ' kcal</td><td class="c"><span style="display:inline-block;width:3.6mm;height:3.6mm;border:1px solid #6B7690;border-radius:.7mm;vertical-align:middle"></span></td></tr>';
     }).join('');
     mealRows += '<tr><td><b>간식 상한</b> (하루 10% 이내)</td><td class="r">' + Math.round(r.treatG) + ' g</td><td class="r">' + fmt(r.treatKcal) + ' kcal</td><td class="c"><span style="display:inline-block;width:3.6mm;height:3.6mm;border:1px solid #6B7690;border-radius:.7mm;vertical-align:middle"></span></td></tr>';
     var kpis = '<div class="p-kpis">' +
       '<div class="p-kpi"><div class="k">체중</div><div class="v">' + inp.weight + '<span class="u">kg</span></div></div>' +
-      '<div class="p-kpi"><div class="k">RER (기초 에너지)</div><div class="v">' + fmt(r.rer) + '<span class="u">kcal</span></div></div>' +
-      '<div class="p-kpi"><div class="k">DER (하루 필요 열량)</div><div class="v">' + fmt(r.der) + '<span class="u">kcal</span></div></div>' +
+      '<div class="p-kpi"><div class="k">기초 에너지</div><div class="v">' + fmt(r.rer) + '<span class="u">kcal</span></div></div>' +
+      '<div class="p-kpi"><div class="k">하루 권장 칼로리</div><div class="v">' + fmt(r.der) + '<span class="u">kcal</span></div></div>' +
       '<div class="p-kpi main"><div class="k">하루 사료 급여량</div><div class="v">' + Math.round(r.mainG) + '<span class="u">g</span></div></div>' +
       '</div>';
     var formula = '<div class="p-formula"><b>' + esc(nm) + ' · 계산 기준</b> · 생애 단계: ' + esc(f.stageLabel) + ' · ' + (inp.neuter === 'yes' ? '중성화' : '미중성화') +
-      (f.puppy ? '' : ' · 활동량: ' + esc(f.actLabel)) + ' · 하루 ' + inp.meals + '회 · 사료 ' + inp.kcal + ' kcal/100g<br>' +
-      'RER = 70 × 체중(kg)<sup>0.75</sup> = ' + fmt(r.rer) + ' kcal → DER = RER × 계수 ' + f.factor.toFixed(2) + ' (' + f.base.toFixed(1) + ' × ' + f.mult.toFixed(2) + ') = ' + fmt(r.der) +
-      ' kcal → 본식 ' + Math.round(r.mainG) + ' g (DER의 90%) → 간식 상한 ' + fmt(r.treatKcal) + ' kcal (약 ' + Math.round(r.treatG) + 'g)</div>';
+      (f.puppy ? '' : ' · 활동량: ' + esc(f.actLabel)) + (freeFeed ? ' · 자율급식' : ' · 하루 ' + inp.meals + '회') + ' · 사료 ' + inp.kcal + ' kcal/100g<br>' +
+      '기초 에너지 = 70 × 체중(kg)<sup>0.75</sup> = ' + fmt(r.rer) + ' kcal → 하루 권장 칼로리 = 기초 에너지 × 계수 ' + f.factor.toFixed(2) + ' (' + f.base.toFixed(1) + ' × ' + f.mult.toFixed(2) + ') = ' + fmt(r.der) +
+      ' kcal → 본식 ' + Math.round(r.mainG) + ' g (하루 권장 칼로리의 90%) → 간식 상한 ' + fmt(r.treatKcal) + ' kcal (약 ' + Math.round(r.treatG) + 'g)</div>';
     var table = '<table class="p-table"><colgroup><col><col style="width:26mm"><col style="width:28mm"><col style="width:18mm"></colgroup>' +
-      '<thead><tr><th>끼니별 급여 계획</th><th class="r">사료 양</th><th class="r">열량</th><th class="c">급여 체크</th></tr></thead><tbody>' + mealRows + '</tbody></table>';
-    var boxes = '<div class="p-two"><div class="p-box"><b>2주마다 확인</b>같은 시간(아침 식사 전)·같은 체중계로 체중을 잽니다. 갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 BCS 4~5를 목표로 하세요.</div>' +
+      '<thead><tr><th>' + (freeFeed ? '하루 총량 · 자율급식' : '끼니별 급여 계획') + '</th><th class="r">사료 양</th><th class="r">열량</th><th class="c">급여 체크</th></tr></thead><tbody>' + mealRows + '</tbody></table>' +
+      (freeFeed ? '<div class="p-note">하루 총량만큼 그릇에 채워 두고, 남기거나 더 먹는지 체크하면 체중 관리가 쉬워요.</div>' : '');
+    var boxes = '<div class="p-two"><div class="p-box"><b>2주마다 확인</b>같은 시간(아침 식사 전)·같은 체중계로 체중을 잽니다. 갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 적정 체형을 목표로 하세요.</div>' +
       '<div class="p-box"><b>급여량을 조정할 때</b>계산값은 출발점입니다. 체중이 늘거나 줄면 2주 단위로 10% 이내에서 조금씩 조정하고, 질환이 있으면 담당 수의사의 처방 사료량을 우선합니다.</div></div>';
     var weekRows = '';
     var dayNames = ['월', '화', '수', '목', '금', '토', '일'];
@@ -2147,6 +2183,17 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
     if(name === 'feeding'){ updateFc(); }
   }
 
+  /* ─────────── 우리 동네 동물병원 찾기 ─────────── */
+  function updateVetLinks(){
+    var el = $('vetSearchInput');
+    var q = el ? el.value.replace(/^\s+|\s+$/g, '') : '';
+    var naverQ = q ? q + ' 동물병원' : '동물병원';
+    var nightQ = q ? q + ' 24시 동물병원' : '24시 동물병원';
+    var a = $('vetLinkNaver'); if(a) a.href = 'https://map.naver.com/p/search/' + encodeURIComponent(naverQ);
+    var b = $('vetLinkNight'); if(b) b.href = 'https://map.naver.com/p/search/' + encodeURIComponent(nightQ);
+    var c = $('vetLinkKakao'); if(c) c.href = 'https://map.kakao.com/link/search/' + encodeURIComponent(naverQ);
+  }
+
   /* ─────────── Events ─────────── */
   function bindEvents(){
     // tabs
@@ -2305,6 +2352,24 @@ input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;text-align:
       fcSetDefaults();
       toast('입력값을 처음 상태로 되돌렸어요.');
     });
+
+    // vet finder
+    var vetInput = $('vetSearchInput');
+    if(vetInput){
+      vetInput.addEventListener('input', updateVetLinks);
+      vetInput.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){
+          e.preventDefault();
+          updateVetLinks();
+          var nv = $('vetLinkNaver');
+          if(nv) nv.click();
+        }
+      });
+    }
+    document.querySelectorAll('[data-vet-link]').forEach(function(a){
+      a.addEventListener('click', updateVetLinks);
+    });
+    updateVetLinks();
 
     // save on leave & print hooks
     window.addEventListener('pagehide', flushSave);
