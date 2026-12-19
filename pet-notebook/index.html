@@ -1894,6 +1894,28 @@ body.sc-lock{overflow:hidden}
   var scBlobCache = null;
 
   function scUseFont(ctx, weight, size){ ctx.font = weight + ' ' + size + 'px ' + SC_FONT; }
+  /* Pretendard 웹폰트 로딩을 한 번만 기다림 (1.5초 안전장치) — 캔버스가 대체 폰트로 먼저 그려지는 것 방지 */
+  var scFontsPromise = null;
+  function scWhenFontsReady(){
+    if(scFontsPromise) return scFontsPromise;
+    scFontsPromise = new Promise(function(resolve){
+      var done = false;
+      function fin(){ if(done) return; done = true; resolve(); }
+      var timer = setTimeout(fin, 1500);
+      try{
+        if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+          var jobs = [document.fonts.ready];
+          if(document.fonts.load){
+            [400, 500, 600].forEach(function(w){
+              try{ jobs.push(document.fonts.load(w + ' 40px "Pretendard Variable"', '달이 댕냥노트 산책 45분 6.0kg 접종 D-9')); }catch(e){}
+            });
+          }
+          Promise.all(jobs).then(function(){ clearTimeout(timer); fin(); }, function(){ clearTimeout(timer); fin(); });
+        } else { clearTimeout(timer); fin(); }
+      }catch(e){ clearTimeout(timer); fin(); }
+    });
+    return scFontsPromise;
+  }
   function scRoundRect(ctx, x, y, w, h, r){
     var rad = Math.max(0, Math.min(r, w / 2, h / 2));
     ctx.beginPath(); ctx.moveTo(x + rad, y);
@@ -2598,7 +2620,7 @@ body.sc-lock{overflow:hidden}
     var pills = model.pills.slice(0, 3);
     var pw = [];
     if(pills.length){
-      scUseFont(ctx, 700, P.fs);
+      scUseFont(ctx, 500, P.fs);
       pills.forEach(function(p){ pw.push(ctx.measureText(p.text).width + P.padX * 2); });
     }
     var maxPW = innerW * 0.62;
@@ -2631,21 +2653,21 @@ body.sc-lock{overflow:hidden}
     var decorW = cfgFull.nameFs * (xmas ? 3.0 : 1.5);
     var nameMaxW = innerW - (pillsW ? pillsW + 26 : 0) - decorW;
     var nfs = cfgFull.nameFs;
-    scUseFont(ctx, 800, nfs);
+    scUseFont(ctx, 600, nfs);
     while(ctx.measureText(model.name).width > nameMaxW && nfs > 36){
-      nfs -= 1; scUseFont(ctx, 800, nfs);
+      nfs -= 1; scUseFont(ctx, 600, nfs);
     }
     var nameText = scEllipsize(ctx, model.name, nameMaxW);
-    scUseFont(ctx, 800, nfs);
+    scUseFont(ctx, 600, nfs);
     var nameW = ctx.measureText(nameText).width;
     var nameLineH = nfs * 1.08;
 
     // 한 줄 소개 (알약 자리는 비워 두고 맞춤)
     var maxInfoW = innerW - (pillsW ? pillsW + 26 : 0);
     var ifs = cfgFull.infoFs;
-    scUseFont(ctx, 600, ifs);
+    scUseFont(ctx, 400, ifs);
     while(ctx.measureText(model.info).width > maxInfoW && ifs > 20){
-      ifs -= 1; scUseFont(ctx, 600, ifs);
+      ifs -= 1; scUseFont(ctx, 400, ifs);
     }
     var infoText = scEllipsize(ctx, model.info, maxInfoW);
     var infoLineH = ifs * 1.20;
@@ -2716,14 +2738,14 @@ body.sc-lock{overflow:hidden}
     ctx.stroke();
     ctx.restore();
     // 이름 (딥 브라운)
-    scUseFont(ctx, 800, L.nameFs);
+    scUseFont(ctx, 600, L.nameFs);
     ctx.fillStyle = T.name;
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(L.nameText, L.innerX, L.nameBaseline);
     // 이름 옆 장식
     scDrawNameDecor(ctx, L.innerX + L.nameW + L.nameFs * 0.18, L.nameBaseline, L.nameFs, L.xmas);
     // 한 줄 소개
-    scUseFont(ctx, 600, L.infoFs);
+    scUseFont(ctx, 400, L.infoFs);
     ctx.fillStyle = T.info;
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(L.infoText, L.innerX, L.infoBaseline);
@@ -2739,7 +2761,7 @@ body.sc-lock{overflow:hidden}
         pg.addColorStop(0, T.pill.bgTop); pg.addColorStop(1, T.pill.bgBottom);
         ctx.fillStyle = pg; ctx.fill();
         ctx.lineWidth = 2; ctx.strokeStyle = T.pill.line; ctx.stroke();
-        scUseFont(ctx, 700, L.pillFs);
+        scUseFont(ctx, 500, L.pillFs);
         ctx.fillStyle = T.pill.text;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(it.text, px + it.w / 2, py + L.pillH / 2 + 1.5);
@@ -2749,16 +2771,16 @@ body.sc-lock{overflow:hidden}
     // 우측 하단 브랜드 (아주 작고 은은하게)
     var ft = L.footerFs;
     var brand = '댕냥노트', rest = ' · is.gd/daengnyang';
-    scUseFont(ctx, 800, ft);
+    scUseFont(ctx, 400, ft);
     var wb = ctx.measureText(brand).width;
-    scUseFont(ctx, 500, ft);
+    scUseFont(ctx, 400, ft);
     var wr = ctx.measureText(rest).width;
     var fx = L.innerX + L.innerW - (wb + wr);
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    scUseFont(ctx, 800, ft);
+    scUseFont(ctx, 400, ft);
     ctx.fillStyle = T.footerBrand;
     ctx.fillText(brand, fx, L.footerBaseline);
-    scUseFont(ctx, 500, ft);
+    scUseFont(ctx, 400, ft);
     ctx.fillStyle = T.footer;
     ctx.fillText(rest, fx + wb, L.footerBaseline);
   }
@@ -2798,18 +2820,18 @@ body.sc-lock{overflow:hidden}
     var heartSize = P.nameFs * 0.54, heartGap = P.nameFs * 0.16;
     var nameMaxW = innerW - heartSize - heartGap;
     var nfs = P.nameFs;
-    scUseFont(ctx, 800, nfs);
+    scUseFont(ctx, 600, nfs);
     while(ctx.measureText(model.name).width > nameMaxW && nfs > 32){
-      nfs -= 1; scUseFont(ctx, 800, nfs);
+      nfs -= 1; scUseFont(ctx, 600, nfs);
     }
     var nameText = scEllipsize(ctx, model.name, nameMaxW);
     var nameLineH = nfs * 1.12;
 
     // 품종 · 나이
     var ifs = P.infoFs;
-    scUseFont(ctx, 600, ifs);
+    scUseFont(ctx, 400, ifs);
     while(ctx.measureText(model.info).width > innerW && ifs > 18){
-      ifs -= 1; scUseFont(ctx, 600, ifs);
+      ifs -= 1; scUseFont(ctx, 400, ifs);
     }
     var infoText = scEllipsize(ctx, model.info, innerW);
     var infoLineH = ifs * 1.26;
@@ -2818,11 +2840,11 @@ body.sc-lock{overflow:hidden}
     var sfs = P.statsFs;
     var statItems = pills.map(function(p){ return p.text; });
     if(statsOn){
-      scUseFont(ctx, 700, sfs);
+      scUseFont(ctx, 500, sfs);
       var totalW = 0;
       statItems.forEach(function(t, i){ totalW += ctx.measureText(t).width + (i ? sfs * 1.5 : 0); });
       while(totalW > innerW && sfs > 18){
-        sfs -= 1; scUseFont(ctx, 700, sfs);
+        sfs -= 1; scUseFont(ctx, 500, sfs);
         totalW = 0;
         statItems.forEach(function(t, i){ totalW += ctx.measureText(t).width + (i ? sfs * 1.5 : 0); });
       }
@@ -2876,7 +2898,7 @@ body.sc-lock{overflow:hidden}
     ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(120,100,80,.10)'; ctx.stroke();
     ctx.restore();
     // 이름 + 하트
-    scUseFont(ctx, 800, L.nameFs);
+    scUseFont(ctx, 600, L.nameFs);
     var nw = ctx.measureText(L.nameText).width;
     var total = nw + L.heartGap + L.heartSize;
     var nx = L.cx - total / 2;
@@ -2885,31 +2907,31 @@ body.sc-lock{overflow:hidden}
     ctx.fillText(L.nameText, nx, L.nameBaseline);
     scHeart(ctx, nx + nw + L.heartGap + L.heartSize / 2, L.nameBaseline - L.nameFs * 0.32, L.heartSize, T.heart);
     // 품종 · 나이
-    scUseFont(ctx, 600, L.infoFs);
+    scUseFont(ctx, 400, L.infoFs);
     ctx.fillStyle = T.info;
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(L.infoText, L.cx, L.infoBaseline);
     // 통계 줄 (구분선 |)
     if(L.statsOn){
       var sfs = L.statsFs;
-      scUseFont(ctx, 700, sfs);
+      scUseFont(ctx, 500, sfs);
       var sepGap = sfs * 0.42;
       var sepW;
-      scUseFont(ctx, 500, sfs * 1.04);
+      scUseFont(ctx, 400, sfs * 1.04);
       sepW = ctx.measureText('|').width;
-      scUseFont(ctx, 700, sfs);
+      scUseFont(ctx, 500, sfs);
       var widths = L.statItems.map(function(t){ return ctx.measureText(t).width; });
       var tw = 0;
       widths.forEach(function(w, i){ tw += w + (i ? sepGap * 2 + sepW : 0); });
       var sx = L.cx - tw / 2;
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
       for(var i = 0; i < L.statItems.length; i++){
-        scUseFont(ctx, 700, sfs);
+        scUseFont(ctx, 500, sfs);
         ctx.fillStyle = T.stats;
         ctx.fillText(L.statItems[i], sx, L.statsBaseline);
         sx += widths[i];
         if(i < L.statItems.length - 1){
-          scUseFont(ctx, 500, sfs * 1.04);
+          scUseFont(ctx, 400, sfs * 1.04);
           ctx.fillStyle = T.sep;
           ctx.fillText('|', sx + sepGap, L.statsBaseline);
           sx += sepGap * 2 + sepW;
@@ -2926,7 +2948,7 @@ body.sc-lock{overflow:hidden}
     scSparkle(ctx, L.divX0, dy, sr, T.spark, 0.95);
     scSparkle(ctx, L.divX1, dy, sr, T.spark, 0.95);
     // 댕냥노트
-    scUseFont(ctx, 600, L.footerFs);
+    scUseFont(ctx, 400, L.footerFs);
     ctx.fillStyle = T.footer;
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(L.footerText, L.cx, L.footerBaseline);
@@ -2961,15 +2983,18 @@ body.sc-lock{overflow:hidden}
     var model = scBuildModel();
     function paint(img){
       if(token !== scDrawToken) return;
-      try{
-        scPaint(ctx, cfg, scStyle, scSeason, model, img);
-        cv.setAttribute('data-sc-rendered', scStyle + '-' + scSeason + ((scStyle === 'polaroid' && scSeason === 'xmas') ? '-' + scXmasColor : '') + '-' + cfg.key);
+      scWhenFontsReady().then(function(){
+        if(token !== scDrawToken) return;
         try{
-          cv.toBlob(function(b){ if(token === scDrawToken && b) scBlobCache = b; }, 'image/png');
-        }catch(e){}
-      }catch(err){
-        cv.removeAttribute('data-sc-rendered');
-      }
+          scPaint(ctx, cfg, scStyle, scSeason, model, img);
+          cv.setAttribute('data-sc-rendered', scStyle + '-' + scSeason + ((scStyle === 'polaroid' && scSeason === 'xmas') ? '-' + scXmasColor : '') + '-' + cfg.key);
+          try{
+            cv.toBlob(function(b){ if(token === scDrawToken && b) scBlobCache = b; }, 'image/png');
+          }catch(e){}
+        }catch(err){
+          cv.removeAttribute('data-sc-rendered');
+        }
+      });
     }
     if(model.photo){
       var img = new Image();
@@ -3068,9 +3093,7 @@ body.sc-lock{overflow:hidden}
     scRenderCard();
     scFitCanvas();
     requestAnimationFrame(function(){ if(!m.hidden) scFitCanvas(); });
-    if(document.fonts && document.fonts.ready && document.fonts.ready.then){
-      document.fonts.ready.then(function(){ if(!m.hidden) scRenderCard(); });
-    }
+    scWhenFontsReady().then(function(){ if(!m.hidden) scRenderCard(); });
     setTimeout(function(){ var c = $('scClose'); if(c) c.focus(); }, 40);
   }
   function closeShareCard(){
@@ -5358,7 +5381,7 @@ body.sc-lock{overflow:hidden}
 (function(){
   'use strict';
 
-  const APP_VERSION = '2026.12.19.15';
+  const APP_VERSION = '2026.12.19.16';
 
   // Service Worker 등록: 온라인일 때는 항상 최신(네트워크 우선), 오프라인일 때만 캐시
   if('serviceWorker' in navigator){
