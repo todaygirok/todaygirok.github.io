@@ -980,6 +980,44 @@ select.inp{font-size:15.5px;padding-right:8px}
 .pet-add-panel .pet-pill.dog{border-color:var(--sky-line);background:var(--sky-soft);color:var(--sky-deep)}
 .pet-cancel{margin-left:auto;border:0;background:transparent;color:var(--sub);font-family:inherit;font-size:12.5px;padding:6px 8px;cursor:pointer;text-decoration:underline}
 #walkDogWrap[hidden],#walkCatWrap[hidden]{display:none}
+/* ── 📸 인스타·카톡 공유 카드 모달 ── */
+.sc-open-wrap{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.sc-open-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:12px 16px;border:1px solid var(--sky);border-radius:15px;background:var(--sky);color:#fff;font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.3;box-shadow:0 6px 16px rgba(59,130,246,.22);transition:.15s}
+.sc-open-btn:hover{background:var(--sky-hover)}
+.sc-open-btn:active{transform:translateY(1px)}
+.sc-open-btn:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.sc-open-note{margin-top:8px;font-size:12.5px;color:var(--sub);text-align:center;line-height:1.5}
+body.sc-lock{overflow:hidden}
+.sc-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sc-overlay[hidden]{display:none !important}
+.sc-sheet{position:relative;width:100%;max-width:470px;height:min(92vh,860px);height:min(92dvh,860px);background:#fff;border-radius:24px 24px 0 0;display:flex;flex-direction:column;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(15,23,42,.28);overflow:hidden}
+.sc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;padding-top:2px}
+.sc-title{font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.35}
+.sc-close{flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--sub);font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.sc-close:hover{background:var(--sky-soft);color:var(--sky-deep);border-color:var(--sky-line)}
+.sc-close:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.sc-controls{display:flex;flex-direction:column;gap:8px;flex:none}
+.sc-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:16px;background:#F1F5F9;border:1px solid var(--line)}
+.sc-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:38px;padding:6px 4px;border:1.5px solid transparent;border-radius:12px;background:transparent;color:#475569;font-size:13.5px;font-weight:700;line-height:1.25;letter-spacing:-.01em;white-space:nowrap;transition:.15s}
+.sc-opt small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0;line-height:1.25}
+.sc-opt.is-on{background:#fff;border-color:var(--sky);color:var(--sky-deep);box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.sc-opt.is-on small{color:var(--sky)}
+.sc-opt:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
+.sc-seg.ratio .sc-opt{min-height:46px}
+.sc-preview{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px;border-radius:18px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.sc-canvas{display:block;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 12px 28px rgba(15,23,42,.18);background:#DBEAFE}
+.sc-actions{flex:none;display:grid;grid-template-columns:1.18fr 1fr;gap:8px}
+.sc-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:50px;padding:10px 6px;border-radius:14px;font-size:clamp(12.5px,3.6vw,15px);font-weight:700;letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
+.sc-btn-share{border:1px solid var(--sky);background:var(--sky);color:#fff;box-shadow:0 6px 16px rgba(59,130,246,.24)}
+.sc-btn-share:hover{background:var(--sky-hover)}
+.sc-btn-save{border:1.5px solid var(--sky-line);background:#fff;color:var(--sky-deep)}
+.sc-btn-save:hover{background:var(--sky-soft)}
+.sc-btn:active{transform:translateY(1px)}
+.sc-btn:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.sc-msg{flex:none;font-size:12px;line-height:1.45;color:var(--sub);text-align:center}
+.sc-msg.is-warn{color:#92400E;background:var(--butter);border:1px solid var(--butter-line);border-radius:10px;padding:7px 10px}
+@media (min-width:760px){.sc-overlay{align-items:center;padding:20px}.sc-sheet{border-radius:26px;height:min(88vh,860px);padding:16px 22px 20px}}
+
 </style>
 </head>
 <body>
@@ -1101,6 +1139,10 @@ select.inp{font-size:15.5px;padding-right:8px}
             <label for="pfHospital">주치의 병원 (선택)</label>
             <input class="inp" id="pfHospital" type="text" maxlength="60" placeholder="예: ○○동물병원 · 야간 진료 여부" autocomplete="off">
           </div>
+        </div>
+        <div class="sc-open-wrap">
+          <button class="sc-open-btn" type="button" id="shareCardOpenBtn">📸 인스타·카톡 공유 카드 만들기</button>
+          <p class="sc-open-note">사진·이름·최근 기록으로 예쁜 카드를 만들어요.</p>
         </div>
       </div>
 
@@ -1495,6 +1537,33 @@ select.inp{font-size:15.5px;padding-right:8px}
   <p class="footnote">© 오늘도기록 · 우리 아이 평생 건강 수첩</p>
 </div>
 
+<div class="sc-overlay" id="shareCardModal" hidden>
+  <div class="sc-sheet" id="scSheet" role="dialog" aria-modal="true" aria-labelledby="scTitle">
+    <div class="sc-head">
+      <h3 class="sc-title" id="scTitle">📸 인스타·카톡 공유 카드</h3>
+      <button class="sc-close" type="button" id="scClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="sc-controls">
+      <div class="sc-seg" role="group" aria-label="카드 테마">
+        <button class="sc-opt is-on" type="button" data-sc-theme="sky" aria-pressed="true">💙 기본 스카이</button>
+        <button class="sc-opt" type="button" data-sc-theme="xmas" aria-pressed="false">🎄 크리스마스 카드</button>
+      </div>
+      <div class="sc-seg ratio" role="group" aria-label="카드 비율">
+        <button class="sc-opt is-on" type="button" data-sc-ratio="story" aria-pressed="true">📱 스토리 <small>(9:16 · 1080×1920)</small></button>
+        <button class="sc-opt" type="button" data-sc-ratio="feed" aria-pressed="false">🖼️ 피드 <small>(4:5 · 1080×1350)</small></button>
+      </div>
+    </div>
+    <div class="sc-preview" id="scPreview">
+      <canvas class="sc-canvas" id="scCanvas" width="1080" height="1920" role="img" aria-label="공유 카드 미리보기"></canvas>
+    </div>
+    <div class="sc-actions">
+      <button class="sc-btn sc-btn-share" type="button" id="scShareBtn">📤 카톡·인스타 공유하기</button>
+      <button class="sc-btn sc-btn-save" type="button" id="scSaveBtn">💾 이미지 저장하기</button>
+    </div>
+    <p class="sc-msg" id="scMsg" role="status" aria-live="polite">카드는 내 폰에서만 만들어요. 공유하기를 누를 때만 밖으로 나가요 🔒</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <section id="printSheet" aria-hidden="true"></section>
 
@@ -1634,6 +1703,776 @@ select.inp{font-size:15.5px;padding-right:8px}
       }
     }
     fallbackCopy();
+  }
+
+
+  /* ─────────── 📸 인스타·카톡 공유 카드 (스토리 1080×1920 · 피드 1080×1350) ─────────── */
+  var SC_SHARE_TEXT = '댕냥노트 · https://is.gd/daengnyang';
+  var SC_MSG_DEFAULT = '카드는 내 폰에서만 만들어요. 공유하기를 누를 때만 밖으로 나가요 🔒';
+  var SC_FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif';
+  var SC_THEMES = {
+    sky: {
+      key: 'sky',
+      cardShadow: 'rgba(30,64,175,.30)',
+      cardLine: '',
+      badge: { icon: '🐾', label: 'MY PET PROFILE', bg: '#FEF9E7', border: '#FDE68A', color: '#92400E' },
+      name: '#0F172A', heart: '#FB7185', info: '#64748B',
+      tones: {
+        butter: { bg: '#FEF9E7', line: '#FDE68A', text: '#92400E' },
+        blue:   { bg: '#EFF6FF', line: '#BFDBFE', text: '#1D4ED8' },
+        violet: { bg: '#F5F3FF', line: '#DDD6FE', text: '#6D28D9' }
+      },
+      ribbon: { top: '#FEF4B5', bottom: '#FBE28A', tail: '#EFD27E', fold: '#DDBB63', text: '#6B4A12' },
+      footerBrand: '#3B82F6', footer: '#64748B',
+      ribbonText: function(name){ return name + scParticle(name) + ' 함께하는 행복한 하루 🐾'; }
+    },
+    xmas: {
+      key: 'xmas',
+      cardShadow: 'rgba(30,58,138,.32)',
+      cardLine: 'rgba(252,211,77,.85)',
+      badge: { icon: '🎄', label: 'MY PET PROFILE', bg: '#DC2626', border: '#FCA5A5', color: '#FFFFFF' },
+      name: '#0F172A', heart: '#EF4444', info: '#64748B',
+      tones: {
+        butter: { bg: '#FEF3C7', line: '#FCD34D', text: '#92400E' },
+        blue:   { bg: '#EFF6FF', line: '#93C5FD', text: '#1D4ED8' },
+        violet: { bg: '#FEF2F2', line: '#FCA5A5', text: '#B91C1C' }
+      },
+      ribbon: { top: '#FDE68A', bottom: '#FBBF24', tail: '#F59E0B', fold: '#D97706', text: '#7F1D1D' },
+      footerBrand: '#DC2626', footer: '#64748B',
+      ribbonText: function(name){ return '메리 크리스마스! ' + name + scParticle(name) + ' 따뜻한 하루 🎄'; }
+    }
+  };
+  var SC_RATIOS = {
+    story: {
+      key: 'story', label: '스토리 9:16', w: 1080, h: 1920,
+      card: { x: 64, y: 64, w: 952, h: 1792, r: 80 },
+      badge: { cy: 222, h: 84, fs: 32, padX: 44 },
+      photo: { y: 322, s: 640, r: 56 },
+      name: { baseline: 1128, fs: 116, maxW: 780 },
+      info: { baseline: 1214, fs: 41, maxW: 780 },
+      pills: { cy: 1342, h: 92, fs: 35, padX: 34, gap: 18, maxW: 792 },
+      ribbon: { cy: 1520, h: 96, fs: 45, padX: 62, maxW: 640, tail: 44 },
+      footer: { baseline: 1712, fs: 34 }
+    },
+    feed: {
+      key: 'feed', label: '피드 4:5', w: 1080, h: 1350,
+      card: { x: 56, y: 56, w: 968, h: 1238, r: 68 },
+      badge: { cy: 168, h: 70, fs: 27, padX: 36 },
+      photo: { y: 246, s: 420, r: 44 },
+      name: { baseline: 806, fs: 86, maxW: 780 },
+      info: { baseline: 874, fs: 34, maxW: 780 },
+      pills: { cy: 962, h: 78, fs: 30, padX: 28, gap: 14, maxW: 800 },
+      ribbon: { cy: 1086, h: 84, fs: 38, padX: 52, maxW: 620, tail: 36 },
+      footer: { baseline: 1212, fs: 28 }
+    }
+  };
+  var scTheme = 'sky';
+  var scRatio = 'story';
+  var scDrawToken = 0;
+  var scBlobCache = null;
+
+  function scParticle(name){
+    var s = String(name || '').trim();
+    if(!s) return '와';
+    var code = s.charCodeAt(s.length - 1);
+    if(code >= 0xAC00 && code <= 0xD7A3 && ((code - 0xAC00) % 28) !== 0) return '과';
+    return '와';
+  }
+  function scRibbonName(name){ return name.length > 10 ? name.slice(0, 9) + '…' : name; }
+  function scUseFont(ctx, weight, size){ ctx.font = weight + ' ' + size + 'px ' + SC_FONT; }
+  function scRoundRect(ctx, x, y, w, h, r){
+    var rad = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+  function scEllipsize(ctx, text, maxWidth){
+    if(ctx.measureText(text).width <= maxWidth) return text;
+    var chars = Array.from(text);
+    while(chars.length > 1){
+      chars.pop();
+      var t = chars.join('').replace(/\s+$/, '') + '…';
+      if(ctx.measureText(t).width <= maxWidth) return t;
+    }
+    return '…';
+  }
+  function scAgeShort(birth){
+    var b = parseDate(birth);
+    if(!b) return '';
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if(b.getTime() > today.getTime()) return '';
+    var months = (today.getFullYear() - b.getFullYear()) * 12 + (today.getMonth() - b.getMonth());
+    if(today.getDate() < b.getDate()) months--;
+    if(months < 0) months = 0;
+    var y = Math.floor(months / 12), m = months % 12;
+    if(y === 0 && m === 0) return '아기';
+    if(y === 0) return m + '개월';
+    return y + '살' + (m ? ' ' + m + '개월' : '');
+  }
+  function scNextVaccine(){
+    var today = todayStr();
+    var withNext = state.vaccines.filter(function(v){ return v.next; }).map(function(v){
+      return { v: v, diff: daysDiff(today, v.next) };
+    }).sort(function(a, b){ return a.diff - b.diff; });
+    if(!withNext.length) return null;
+    var up = withNext.filter(function(x){ return x.diff <= 60; });
+    if(!up.length) up = withNext.slice(0, 1);
+    return up[0].v;
+  }
+  function scPillData(){
+    var out = [];
+    if(speciesOf(state) === 'cat'){
+      var ls = litterStats();
+      if(ls.todayWater !== null && ls.todayWater !== undefined) out.push({ text: '💧 오늘 음수 ' + ls.todayWater + 'ml', tone: 'blue' });
+    } else {
+      var ws = walkStats();
+      if(ws.todayMin > 0) out.push({ text: '🐕 오늘 산책 ' + ws.todayMin + '분', tone: 'butter' });
+    }
+    var lw = getLatestWeight();
+    if(lw) out.push({ text: '⚖️ 체중 ' + Number(lw.kg).toFixed(1) + 'kg', tone: 'blue' });
+    var nv = scNextVaccine();
+    if(nv){
+      var dd = ddayInfo(nv.next);
+      if(dd) out.push({ text: '💉 접종 ' + dd.txt, tone: 'violet' });
+    }
+    return out;
+  }
+  function scBuildModel(){
+    var p = state.profile || {};
+    var name = (p.name || '').trim() || '우리 아이';
+    var parts = [];
+    if((p.breed || '').trim()) parts.push(p.breed.trim());
+    var age = scAgeShort(p.birth);
+    if(age) parts.push(age);
+    if(p.sex === 'M') parts.push('수컷');
+    else if(p.sex === 'F') parts.push('암컷');
+    return { name: name, info: parts.join(' · '), pills: scPillData(), species: speciesOf(state), photo: p.photo || '' };
+  }
+
+  /* ── 그리기 도우미 ── */
+  function scGlow(ctx, W, H, x, y, r, color){
+    var rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, color);
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+  }
+  function scSparkle(ctx, cx, cy, r, color, alpha){
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for(var i = 0; i < 8; i++){
+      var ang = -Math.PI / 2 + i * Math.PI / 4;
+      var rad = (i % 2 === 0) ? r : r * 0.28;
+      var px = cx + Math.cos(ang) * rad, py = cy + Math.sin(ang) * rad;
+      if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  function scSnowflake(ctx, cx, cy, r, rot, color, alpha){
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot || 0);
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = Math.max(1.6, r * 0.13);
+    ctx.lineCap = 'round';
+    for(var i = 0; i < 6; i++){
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -r); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.56); ctx.lineTo(-r * 0.27, -r * 0.82);
+      ctx.moveTo(0, -r * 0.56); ctx.lineTo(r * 0.27, -r * 0.82);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function scHeart(ctx, cx, cy, size, color){
+    var k = size / 24;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(k, k);
+    ctx.beginPath();
+    ctx.moveTo(0, 9);
+    ctx.bezierCurveTo(-15, -1, -9, -13, 0, -4.5);
+    ctx.bezierCurveTo(9, -13, 15, -1, 0, 9);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function scDrawFrame(ctx, cfg, theme){
+    var W = cfg.w, H = cfg.h;
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#6FAEFB');
+    g.addColorStop(0.55, '#4389F7');
+    g.addColorStop(1, '#3B82F6');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    scGlow(ctx, W, H, W * 0.08, H * 0.03, W * 0.62, 'rgba(219,234,254,.80)');
+    scGlow(ctx, W, H, W * 0.99, H * 0.02, W * 0.50, 'rgba(254,243,199,.50)');
+    scGlow(ctx, W, H, W * 0.02, H * 0.99, W * 0.52, 'rgba(191,219,254,.60)');
+    scGlow(ctx, W, H, W * 0.99, H * 0.99, W * 0.42, 'rgba(254,249,231,.35)');
+
+    // 부드러운 보케 점 (프레임 여백에만)
+    var b = cfg.card.x;
+    var dots = [
+      [W * 0.26, b * 0.45, 6], [W * 0.52, b * 0.62, 4], [W * 0.74, b * 0.42, 5], [W * 0.08, b * 0.60, 4],
+      [b * 0.50, H * 0.22, 6], [b * 0.42, H * 0.46, 4], [b * 0.55, H * 0.68, 5], [b * 0.45, H * 0.84, 4],
+      [W - b * 0.45, H * 0.30, 5], [W - b * 0.52, H * 0.56, 4], [W - b * 0.40, H * 0.76, 6],
+      [W * 0.22, H - b * 0.55, 5], [W * 0.48, H - b * 0.42, 4], [W * 0.70, H - b * 0.60, 6], [W * 0.88, H - b * 0.45, 4]
+    ];
+    dots.forEach(function(d){
+      ctx.beginPath(); ctx.arc(d[0], d[1], d[2], 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,.32)'; ctx.fill();
+    });
+
+    if(theme.key === 'xmas'){
+      // 은은한 눈송이 (프레임 여백)
+      var sr = b / 64;
+      var spots = [];
+      [0.16, 0.38, 0.62, 0.84].forEach(function(fx, i){
+        spots.push([W * fx, b * 0.5 + (i % 2 ? -2 : 2) * sr, (i % 2 ? 15 : 19) * sr, i * 0.5]);
+        spots.push([W * (1 - fx), H - b * 0.5 + (i % 2 ? 2 : -2) * sr, (i % 2 ? 17 : 14) * sr, i * 0.7]);
+      });
+      [0.15, 0.33, 0.55, 0.74, 0.90].forEach(function(fy, i){
+        spots.push([b * 0.5 + (i % 2 ? 2 : -2) * sr, H * fy, (i % 2 ? 13 : 16) * sr, i * 0.4]);
+        spots.push([W - b * 0.5 + (i % 2 ? -2 : 2) * sr, H * (1 - fy), (i % 2 ? 15 : 12) * sr, i * 0.6]);
+      });
+      spots.forEach(function(sp){ scSnowflake(ctx, sp[0], sp[1], sp[2], sp[3], '#FFFFFF', 0.62); });
+      var dd = [
+        [W * 0.28, b * 0.38], [W * 0.50, b * 0.58], [W * 0.72, b * 0.36], [W * 0.06, b * 0.55],
+        [b * 0.40, H * 0.14], [W - b * 0.42, H * 0.20], [b * 0.55, H * 0.40], [W - b * 0.36, H * 0.44],
+        [b * 0.42, H * 0.63], [W - b * 0.55, H * 0.67], [b * 0.38, H * 0.82], [W - b * 0.45, H * 0.84],
+        [W * 0.22, H - b * 0.50], [W * 0.46, H - b * 0.38], [W * 0.70, H - b * 0.58], [W * 0.88, H - b * 0.42]
+      ];
+      dd.forEach(function(d, i){
+        ctx.beginPath(); ctx.arc(d[0], d[1], (2.6 + (i % 3)) * sr, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.40 + (i % 3) * 0.1) + ')'; ctx.fill();
+      });
+    }
+
+    // 반짝이 (모서리)
+    scSparkle(ctx, W * 0.048, H * 0.050, 24 * b / 64, '#FEF3C7', 0.95);
+    scSparkle(ctx, W * 0.950, H * 0.068, 15 * b / 64, '#FFFFFF', 0.85);
+    scSparkle(ctx, W * 0.036, H * 0.300, 12 * b / 64, '#FFFFFF', 0.65);
+    scSparkle(ctx, W * 0.962, H * 0.330, 10 * b / 64, '#FEF3C7', 0.85);
+    scSparkle(ctx, W * 0.962, H * 0.905, 21 * b / 64, '#FFFFFF', 0.85);
+    scSparkle(ctx, W * 0.044, H * 0.925, 15 * b / 64, '#FEF3C7', 0.9);
+    scSparkle(ctx, W * 0.100, H * 0.958, 10 * b / 64, '#FFFFFF', 0.65);
+    scSparkle(ctx, W * 0.902, H * 0.955, 12 * b / 64, '#FFFFFF', 0.75);
+  }
+
+  function scDrawCard(ctx, cfg, theme){
+    var C = cfg.card;
+    ctx.save();
+    ctx.shadowColor = theme.cardShadow;
+    ctx.shadowBlur = 48;
+    ctx.shadowOffsetY = 20;
+    scRoundRect(ctx, C.x, C.y, C.w, C.h, C.r);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.restore();
+    if(theme.cardLine){
+      ctx.save();
+      scRoundRect(ctx, C.x + 18, C.y + 18, C.w - 36, C.h - 36, C.r - 12);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = theme.cardLine;
+      ctx.stroke();
+      ctx.restore();
+      // 카드 모서리 작은 눈송이 (연한 하늘색)
+      var sr = C.x / 56;
+      var pts = [
+        [C.x + 76 * sr, C.y + 76 * sr, 21 * sr, 0.15],
+        [C.x + C.w - 76 * sr, C.y + 76 * sr, 15 * sr, 0.5],
+        [C.x + 76 * sr, C.y + C.h - 76 * sr, 15 * sr, 0.35],
+        [C.x + C.w - 76 * sr, C.y + C.h - 76 * sr, 21 * sr, 0.2]
+      ];
+      pts.forEach(function(p){ scSnowflake(ctx, p[0], p[1], p[2], p[3], '#93C5FD', 0.55); });
+    }
+  }
+
+  function scDrawBadge(ctx, cx, cy, opt, theme){
+    var fs = opt.fs, h = opt.h, padX = opt.padX;
+    var label = theme.badge.icon + ' ' + theme.badge.label;
+    scUseFont(ctx, 800, fs);
+    var w = ctx.measureText(label).width + padX * 2;
+    var x = cx - w / 2, y = cy - h / 2;
+    scRoundRect(ctx, x, y, w, h, h / 2);
+    ctx.fillStyle = theme.badge.bg; ctx.fill();
+    ctx.lineWidth = 3.5; ctx.strokeStyle = theme.badge.border; ctx.stroke();
+    ctx.fillStyle = theme.badge.color;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, cx, cy + 2);
+  }
+
+  function scDrawCover(ctx, img, x, y, w, h){
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    if(!iw || !ih) return;
+    var scale = Math.max(w / iw, h / ih);
+    var sw = w / scale, sh = h / scale;
+    var sx = (iw - sw) / 2;
+    var sy = ih > iw ? (ih - sh) * 0.42 : (ih - sh) / 2;
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+  function scDrawPhoto(ctx, x, y, s, r, img, species){
+    ctx.save();
+    ctx.shadowColor = 'rgba(15,23,42,.18)';
+    ctx.shadowBlur = 34;
+    ctx.shadowOffsetY = 14;
+    scRoundRect(ctx, x, y, s, s, r);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.restore();
+    ctx.save();
+    scRoundRect(ctx, x, y, s, s, r);
+    ctx.clip();
+    if(img) scDrawCover(ctx, img, x, y, s, s);
+    else scDrawDefaultPet(ctx, x, y, s, species);
+    ctx.restore();
+  }
+  function scDrawDefaultPet(ctx, x, y, s, species){
+    var k = s / 200;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(k, k);
+    var g = ctx.createLinearGradient(0, 0, 200, 200);
+    g.addColorStop(0, '#EAF3FF'); g.addColorStop(1, '#D3E5FF');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 200, 200);
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    ctx.beginPath(); ctx.arc(164, 32, 46, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(26, 174, 42, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(254,249,231,.9)';
+    ctx.beginPath(); ctx.arc(28, 30, 26, 0, Math.PI * 2); ctx.fill();
+    if(species === 'cat') scDrawDefaultCat(ctx); else scDrawDefaultDog(ctx);
+    ctx.restore();
+  }
+  function scDrawDefaultDog(ctx){
+    ctx.fillStyle = '#F6D7AE';
+    ctx.beginPath(); ctx.ellipse(100, 208, 78, 52, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#E7B88A';
+    ctx.save(); ctx.translate(50, 104); ctx.rotate(-0.30); ctx.beginPath(); ctx.ellipse(0, 0, 22, 40, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.translate(150, 104); ctx.rotate(0.30); ctx.beginPath(); ctx.ellipse(0, 0, 22, 40, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#FCE4C4';
+    ctx.beginPath(); ctx.ellipse(100, 108, 54, 50, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(100, 62, 18, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFF6EA';
+    ctx.beginPath(); ctx.ellipse(100, 130, 30, 22, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,143,163,.42)';
+    ctx.beginPath(); ctx.ellipse(60, 122, 11, 7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(140, 122, 11, 7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3B2A20';
+    ctx.beginPath(); ctx.arc(77, 101, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(123, 101, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.arc(79.8, 98.2, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(125.8, 98.2, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#4A3125';
+    ctx.beginPath(); ctx.ellipse(100, 121, 9.5, 6.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    ctx.beginPath(); ctx.ellipse(97, 119, 2.6, 1.6, -0.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FF9BB0';
+    ctx.beginPath(); ctx.ellipse(100, 146, 7.5, 8.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#4A3125'; ctx.lineWidth = 2.8; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(100, 127); ctx.lineTo(100, 133); ctx.stroke();
+    ctx.beginPath(); ctx.arc(92.5, 133, 7.5, 0, Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.arc(107.5, 133, 7.5, 0, Math.PI); ctx.stroke();
+    ctx.strokeStyle = 'rgba(200,80,110,.45)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(100, 143); ctx.lineTo(100, 151); ctx.stroke();
+  }
+  function scDrawDefaultCat(ctx){
+    ctx.fillStyle = '#FBE3C8';
+    ctx.beginPath(); ctx.ellipse(100, 208, 80, 52, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#F9D8B4';
+    ctx.beginPath(); ctx.moveTo(54, 84); ctx.lineTo(58, 32); ctx.lineTo(90, 56); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(146, 84); ctx.lineTo(142, 32); ctx.lineTo(110, 56); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#FFC2CF';
+    ctx.beginPath(); ctx.moveTo(61, 76); ctx.lineTo(63, 44); ctx.lineTo(82, 60); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(139, 76); ctx.lineTo(137, 44); ctx.lineTo(118, 60); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#FDECD9';
+    ctx.beginPath(); ctx.ellipse(100, 108, 55, 49, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#F3C59B'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(100, 62); ctx.lineTo(100, 76); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(85, 65); ctx.lineTo(88, 77); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(115, 65); ctx.lineTo(112, 77); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,143,163,.45)';
+    ctx.beginPath(); ctx.ellipse(60, 122, 11, 7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(140, 122, 11, 7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3B2A20';
+    ctx.beginPath(); ctx.ellipse(77, 104, 8.5, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(123, 104, 8.5, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.arc(80, 100.5, 2.7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(126, 100.5, 2.7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FF8FA3';
+    ctx.beginPath(); ctx.moveTo(94, 122); ctx.lineTo(106, 122); ctx.lineTo(100, 130); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#4A3125'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(100, 130); ctx.lineTo(100, 135); ctx.stroke();
+    ctx.beginPath(); ctx.arc(93, 135, 7, 0, Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.arc(107, 135, 7, 0, Math.PI); ctx.stroke();
+    ctx.strokeStyle = 'rgba(90,70,55,.45)'; ctx.lineWidth = 2.2;
+    [[46,120, 20,112],[46,128, 18,128],[46,136, 20,144],[154,120, 180,112],[154,128, 182,128],[154,136, 180,144]].forEach(function(w){
+      ctx.beginPath(); ctx.moveTo(w[0], w[1]); ctx.lineTo(w[2], w[3]); ctx.stroke();
+    });
+  }
+  function scDrawSantaHat(ctx, px, py, s){
+    var hw = s * 0.36;
+    var k = hw / 64;
+    ctx.save();
+    ctx.translate(px + s * 0.30, py - s * 0.10);
+    ctx.rotate(-0.16);
+    ctx.scale(-k, k);
+    ctx.shadowColor = 'rgba(15,23,42,.24)';
+    ctx.shadowBlur = 10 * k;
+    ctx.shadowOffsetY = 5 * k;
+    var g = ctx.createLinearGradient(0, 8, 0, 44);
+    g.addColorStop(0, '#F87171');
+    g.addColorStop(1, '#DC2626');
+    ctx.fillStyle = g;
+    ctx.fill(new Path2D('M8 38C9 26 16 14 27 8c7-4 15-3 21 2 4 3 8 8 9 14-6-4-12-4-16 0 4 3 4 9 4 14Z'));
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.fillStyle = 'rgba(255,255,255,.18)';
+    ctx.fill(new Path2D('M18 22c4-7 11-12 19-12 3 0 6 1 8 3-8-1-16 3-21 11-2 3-4 6-5 9-1-3-2-7-1-11Z'));
+    scRoundRect(ctx, 3, 34, 47, 12, 6);
+    ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.lineWidth = 0.9; ctx.strokeStyle = '#E2E8F0'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(56.5, 25, 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  function scDrawName(ctx, cx, cfg, theme, name){
+    var fs = cfg.name.fs, maxW = cfg.name.maxW;
+    var hSize = Math.round(fs * 0.30), gap = Math.round(fs * 0.10);
+    scUseFont(ctx, 800, fs);
+    var limit = maxW - hSize - gap;
+    while(ctx.measureText(name).width > limit && fs > 44){
+      fs -= 2;
+      scUseFont(ctx, 800, fs);
+      hSize = Math.round(fs * 0.30); gap = Math.round(fs * 0.10);
+      limit = maxW - hSize - gap;
+    }
+    var text = scEllipsize(ctx, name, limit);
+    var w = ctx.measureText(text).width;
+    var total = w + gap + hSize;
+    var x0 = cx - total / 2;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = theme.name;
+    ctx.fillText(text, x0, cfg.name.baseline);
+    scHeart(ctx, x0 + w + gap + hSize / 2, cfg.name.baseline - fs * 0.34, hSize, theme.heart);
+  }
+  function scDrawInfo(ctx, cx, cfg, theme, info){
+    var fs = cfg.info.fs, maxW = cfg.info.maxW;
+    scUseFont(ctx, 600, fs);
+    while(ctx.measureText(info).width > maxW && fs > 24){
+      fs -= 1;
+      scUseFont(ctx, 600, fs);
+    }
+    var text = scEllipsize(ctx, info, maxW);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = theme.info;
+    ctx.fillText(text, cx, cfg.info.baseline);
+  }
+  function scDrawPills(ctx, cx, cy, pills, opt, theme){
+    var fs = opt.fs, h = opt.h, padX = opt.padX, gap = opt.gap, maxW = opt.maxW;
+    function measure(size, pad){
+      scUseFont(ctx, 700, size);
+      var ws = pills.map(function(p){ return ctx.measureText(p.text).width + pad * 2; });
+      var total = 0;
+      for(var i = 0; i < ws.length; i++) total += ws[i];
+      total += gap * (pills.length - 1);
+      return { ws: ws, total: total };
+    }
+    var m = measure(fs, padX);
+    while(m.total > maxW && fs > 18){
+      fs -= 1;
+      padX = Math.max(16, padX - 0.5);
+      m = measure(fs, padX);
+    }
+    var x = cx - m.total / 2;
+    for(var i = 0; i < pills.length; i++){
+      var tone = theme.tones[pills[i].tone] || theme.tones.blue;
+      var w = m.ws[i];
+      scRoundRect(ctx, x, cy - h / 2, w, h, h / 2);
+      ctx.fillStyle = tone.bg; ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = tone.line; ctx.stroke();
+      scUseFont(ctx, 700, fs);
+      ctx.fillStyle = tone.text;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(pills[i].text, x + w / 2, cy + 2);
+      x += w + gap;
+    }
+  }
+  function scDrawRibbon(ctx, cx, cy, text, opt, theme){
+    var fs = opt.fs;
+    scUseFont(ctx, 800, fs);
+    while(ctx.measureText(text).width > opt.maxW && fs > 18){
+      fs -= 1;
+      scUseFont(ctx, 800, fs);
+    }
+    var tw = ctx.measureText(text).width;
+    var h = opt.h, padX = opt.padX;
+    var bw = Math.min(tw + padX * 2, opt.maxW + padX * 2);
+    var bx = cx - bw / 2, by = cy - h / 2;
+    var tail = opt.tail, notch = Math.round(tail * 0.42), fold = Math.round(h * 0.07), f2 = Math.round(h * 0.2);
+    var rt = theme.ribbon;
+    // 양쪽 꼬리
+    ctx.fillStyle = rt.tail;
+    ctx.beginPath();
+    ctx.moveTo(bx + 14, by + 3);
+    ctx.lineTo(bx - tail, by + fold);
+    ctx.lineTo(bx - tail + notch, by + h / 2 + fold * 0.6);
+    ctx.lineTo(bx - tail, by + h + fold);
+    ctx.lineTo(bx + 14, by + h - 3);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(bx + bw - 14, by + 3);
+    ctx.lineTo(bx + bw + tail, by + fold);
+    ctx.lineTo(bx + bw + tail - notch, by + h / 2 + fold * 0.6);
+    ctx.lineTo(bx + bw + tail, by + h + fold);
+    ctx.lineTo(bx + bw - 14, by + h - 3);
+    ctx.closePath(); ctx.fill();
+    // 접힌 부분 그림자
+    ctx.fillStyle = rt.fold;
+    ctx.beginPath();
+    ctx.moveTo(bx, by + h);
+    ctx.lineTo(bx + f2, by + h);
+    ctx.lineTo(bx, by + h - f2);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(bx + bw, by + h);
+    ctx.lineTo(bx + bw - f2, by + h);
+    ctx.lineTo(bx + bw, by + h - f2);
+    ctx.closePath(); ctx.fill();
+    // 가운데 띠
+    var g = ctx.createLinearGradient(0, by, 0, by + h);
+    g.addColorStop(0, rt.top);
+    g.addColorStop(1, rt.bottom);
+    scRoundRect(ctx, bx, by, bw, h, Math.round(h * 0.22));
+    ctx.fillStyle = g; ctx.fill();
+    // 글자
+    ctx.fillStyle = rt.text;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, cy + 2);
+  }
+  function scDrawFooter(ctx, cx, baseline, fs, theme){
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    var a = '댕냥노트', b = ' · is.gd/daengnyang';
+    scUseFont(ctx, 800, fs);
+    var wa = ctx.measureText(a).width;
+    scUseFont(ctx, 600, fs);
+    var wb = ctx.measureText(b).width;
+    var x = cx - (wa + wb) / 2;
+    ctx.fillStyle = theme.footerBrand;
+    scUseFont(ctx, 800, fs);
+    ctx.fillText(a, x, baseline);
+    ctx.fillStyle = theme.footer;
+    scUseFont(ctx, 600, fs);
+    ctx.fillText(b, x + wa, baseline);
+  }
+
+  function scPaint(ctx, cfg, theme, model, img){
+    var W = cfg.w, H = cfg.h, cx = W / 2;
+    ctx.clearRect(0, 0, W, H);
+    scDrawFrame(ctx, cfg, theme);
+    scDrawCard(ctx, cfg, theme);
+    scDrawBadge(ctx, cx, cfg.badge.cy, cfg.badge, theme);
+    var s = cfg.photo.s, px = cx - s / 2, py = cfg.photo.y;
+    scDrawPhoto(ctx, px, py, s, cfg.photo.r, img, model.species);
+    if(theme.key === 'xmas') scDrawSantaHat(ctx, px, py, s);
+    scDrawName(ctx, cx, cfg, theme, model.name);
+    if(model.info) scDrawInfo(ctx, cx, cfg, theme, model.info);
+    var pills = model.pills.length ? model.pills : [{ text: '🐾 오늘도 건강하게', tone: 'butter' }];
+    scDrawPills(ctx, cx, cfg.pills.cy, pills, cfg.pills, theme);
+    scDrawRibbon(ctx, cx, cfg.ribbon.cy, theme.ribbonText(scRibbonName(model.name)), cfg.ribbon, theme);
+    scDrawFooter(ctx, cx, cfg.footer.baseline, cfg.footer.fs, theme);
+  }
+
+  function scRenderCard(){
+    var cv = $('scCanvas');
+    if(!cv) return;
+    var cfg = SC_RATIOS[scRatio] || SC_RATIOS.story;
+    var theme = SC_THEMES[scTheme] || SC_THEMES.sky;
+    if(cv.width !== cfg.w) cv.width = cfg.w;
+    if(cv.height !== cfg.h) cv.height = cfg.h;
+    cv.setAttribute('data-sc-theme', theme.key);
+    cv.setAttribute('data-sc-ratio', cfg.key);
+    cv.setAttribute('aria-label', '공유 카드 미리보기 · ' + (theme.key === 'xmas' ? '크리스마스 카드' : '기본 스카이') + ' · ' + cfg.label);
+    cv.removeAttribute('data-sc-rendered');
+    scBlobCache = null;
+    var ctx = cv.getContext('2d');
+    var token = ++scDrawToken;
+    var model = scBuildModel();
+    function paint(img){
+      if(token !== scDrawToken) return;
+      try{
+        scPaint(ctx, cfg, theme, model, img);
+        cv.setAttribute('data-sc-rendered', theme.key + '-' + cfg.key);
+        try{
+          cv.toBlob(function(b){ if(token === scDrawToken && b) scBlobCache = b; }, 'image/png');
+        }catch(e){}
+      }catch(err){
+        cv.removeAttribute('data-sc-rendered');
+      }
+    }
+    if(model.photo){
+      var img = new Image();
+      img.onload = function(){ paint(img); };
+      img.onerror = function(){ paint(null); };
+      img.src = model.photo;
+    } else {
+      paint(null);
+    }
+  }
+  function scFitCanvas(){
+    var wrap = $('scPreview'), cv = $('scCanvas');
+    if(!wrap || !cv) return;
+    var bw = wrap.clientWidth - 8, bh = wrap.clientHeight - 8;
+    if(bw <= 0 || bh <= 0) return;
+    var ratio = cv.width / cv.height;
+    var w = bw, h = w / ratio;
+    if(h > bh){ h = bh; w = h * ratio; }
+    cv.style.width = Math.max(1, Math.floor(w)) + 'px';
+    cv.style.height = Math.max(1, Math.floor(h)) + 'px';
+  }
+  function scSyncControls(){
+    document.querySelectorAll('[data-sc-theme]').forEach(function(b){
+      var on = b.getAttribute('data-sc-theme') === scTheme;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-sc-ratio]').forEach(function(b){
+      var on = b.getAttribute('data-sc-ratio') === scRatio;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function scShowMsg(t, warn){
+    var el = $('scMsg');
+    if(!el) return;
+    el.textContent = t;
+    el.classList.toggle('is-warn', !!warn);
+  }
+  function scClearMsg(){ scShowMsg(SC_MSG_DEFAULT, false); }
+  function scSetTheme(key){
+    if(!SC_THEMES[key] || scTheme === key) return;
+    scTheme = key;
+    scSyncControls();
+    scClearMsg();
+    scRenderCard();
+  }
+  function scSetRatio(key){
+    if(!SC_RATIOS[key] || scRatio === key) return;
+    scRatio = key;
+    scSyncControls();
+    scClearMsg();
+    scRenderCard();
+    scFitCanvas();
+  }
+  function openShareCard(){
+    var m = $('shareCardModal');
+    if(!m) return;
+    scClearMsg();
+    m.hidden = false;
+    document.body.classList.add('sc-lock');
+    scSyncControls();
+    scRenderCard();
+    scFitCanvas();
+    requestAnimationFrame(function(){ if(!m.hidden) scFitCanvas(); });
+    if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+      document.fonts.ready.then(function(){ if(!m.hidden) scRenderCard(); });
+    }
+    setTimeout(function(){ var c = $('scClose'); if(c) c.focus(); }, 40);
+  }
+  function closeShareCard(){
+    var m = $('shareCardModal');
+    if(!m || m.hidden) return;
+    m.hidden = true;
+    document.body.classList.remove('sc-lock');
+    scDrawToken++;
+    var b = $('shareCardOpenBtn');
+    if(b && b.focus){ try{ b.focus({ preventScroll: true }); }catch(e){ b.focus(); } }
+  }
+  function scFileName(){
+    var nm = ((state.profile && state.profile.name) || '').trim() || '우리 아이';
+    nm = nm.replace(/[\\/:*?"<>|\r\n\t]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24) || '우리 아이';
+    return nm + '_댕냥노트_카드.png';
+  }
+  function scCanvasBlob(){
+    return new Promise(function(resolve){
+      var cv = $('scCanvas');
+      if(!cv){ resolve(null); return; }
+      if(scBlobCache){ resolve(scBlobCache); return; }
+      try{ cv.toBlob(function(b){ resolve(b || null); }, 'image/png'); }
+      catch(e){ resolve(null); }
+    });
+  }
+  function scDownloadBlob(blob){
+    if(!blob){ scShowMsg('이미지를 저장하지 못했어요. 다시 한 번 눌러 주세요.', true); return; }
+    try{
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = scFileName();
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){
+        try{ document.body.removeChild(a); }catch(e){}
+        try{ URL.revokeObjectURL(url); }catch(e){}
+      }, 1500);
+      scClearMsg();
+      toast('공유 카드 이미지를 저장했어요 💾');
+    }catch(e){
+      scShowMsg('이 브라우저에서는 저장이 안 될 수 있어요. 이미지를 길게 눌러 저장해 보세요.', true);
+    }
+  }
+  function scSaveCard(){
+    if(scBlobCache){ scDownloadBlob(scBlobCache); return; }
+    scCanvasBlob().then(scDownloadBlob);
+  }
+  function scShareWithBlob(blob){
+    if(!blob){ scShowMsg('공유할 이미지를 만들지 못했어요. 다시 시도해 주세요.', true); return; }
+    var file = null;
+    try{ file = new File([blob], scFileName(), { type: 'image/png' }); }catch(e){ file = null; }
+    var title = (((state.profile && state.profile.name) || '').trim() || '우리 아이') + '의 댕냥노트 프로필 카드';
+    var data = { title: title, text: SC_SHARE_TEXT };
+    if(file) data.files = [file];
+    var canFileShare = !!(navigator.share && file && (typeof navigator.canShare === 'function' ? navigator.canShare({ files: [file] }) : true));
+    if(!canFileShare){
+      scShowMsg('이 브라우저는 이미지 공유를 지원하지 않아요. 💾 이미지 저장하기로 저장한 뒤 카톡·인스타에 올려 주세요.', true);
+      return;
+    }
+    try{
+      var p = navigator.share(data);
+      if(p && typeof p.then === 'function'){
+        p.then(function(){ scClearMsg(); }).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          scShowMsg('공유 창을 열지 못했어요. 💾 이미지 저장하기로 저장한 뒤 카톡·인스타에 올려 주세요.', true);
+        });
+      }
+    }catch(err){
+      scShowMsg('공유 창을 열지 못했어요. 💾 이미지 저장하기로 저장한 뒤 카톡·인스타에 올려 주세요.', true);
+    }
+  }
+  function scShareCard(){
+    // 캐시된 PNG가 있으면 클릭(사용자 제스처) 안에서 곧바로 navigator.share 호출 (iOS 사파리 제스처 만료 방지)
+    if(scBlobCache){ scShareWithBlob(scBlobCache); return; }
+    scCanvasBlob().then(function(blob){
+      if(!blob) scShowMsg('공유할 이미지를 만들지 못했어요. 다시 시도해 주세요.', true);
+      else scShareWithBlob(blob);
+    });
   }
 
   /* ─────────── State ─────────── */
@@ -3244,6 +4083,32 @@ select.inp{font-size:15.5px;padding-right:8px}
       btn.addEventListener('click', shareNotebook);
     });
 
+    // 📸 인스타·카톡 공유 카드
+    var scOpenBtn = $('shareCardOpenBtn');
+    if(scOpenBtn) scOpenBtn.addEventListener('click', openShareCard);
+    var scModalEl = $('shareCardModal');
+    if(scModalEl){
+      scModalEl.addEventListener('click', function(e){ if(e.target === scModalEl) closeShareCard(); });
+    }
+    var scCloseBtn = $('scClose');
+    if(scCloseBtn) scCloseBtn.addEventListener('click', closeShareCard);
+    document.querySelectorAll('[data-sc-theme]').forEach(function(b){
+      b.addEventListener('click', function(){ scSetTheme(b.getAttribute('data-sc-theme')); });
+    });
+    document.querySelectorAll('[data-sc-ratio]').forEach(function(b){
+      b.addEventListener('click', function(){ scSetRatio(b.getAttribute('data-sc-ratio')); });
+    });
+    var scShareBtn = $('scShareBtn');
+    if(scShareBtn) scShareBtn.addEventListener('click', scShareCard);
+    var scSaveBtn = $('scSaveBtn');
+    if(scSaveBtn) scSaveBtn.addEventListener('click', scSaveCard);
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && scModalEl && !scModalEl.hidden) closeShareCard();
+    });
+    window.addEventListener('resize', function(){
+      if(scModalEl && !scModalEl.hidden) scFitCanvas();
+    });
+
     // tabs
     document.querySelectorAll('.tab').forEach(function(btn, i){
       btn.addEventListener('click', function(){ switchTab(btn.getAttribute('data-tab')); });
@@ -3493,7 +4358,7 @@ select.inp{font-size:15.5px;padding-right:8px}
 (function(){
   'use strict';
 
-  const APP_VERSION = '2026.12.19.10';
+  const APP_VERSION = '2026.12.19.11';
 
   // Service Worker 등록: 온라인일 때는 항상 최신(네트워크 우선), 오프라인일 때만 캐시
   if('serviceWorker' in navigator){
