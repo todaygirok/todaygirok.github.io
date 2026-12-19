@@ -1010,7 +1010,7 @@ body.sc-lock{overflow:hidden}
 .sc-seg.color{align-self:center;width:100%;max-width:250px;gap:4px;padding:2px;border-radius:12px}
 .sc-seg.color .sc-opt{min-height:31px;padding:3px 4px;border-radius:10px;font-size:12.5px}
 .sc-preview{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px;border-radius:18px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
-.sc-canvas{display:block;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 12px 28px rgba(15,23,42,.18);background:#F5EFE6}
+.sc-canvas{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;box-shadow:0 12px 28px rgba(15,23,42,.18);background:#F5EFE6}
 .sc-actions{flex:none;display:grid;grid-template-columns:1.18fr 1fr;gap:8px}
 .sc-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:50px;padding:10px 6px;border-radius:14px;font-size:clamp(12.5px,3.6vw,15px);font-weight:700;letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
 .sc-btn-share{border:1px solid var(--sky);background:var(--sky);color:#fff;box-shadow:0 6px 16px rgba(59,130,246,.24)}
@@ -1021,6 +1021,17 @@ body.sc-lock{overflow:hidden}
 .sc-btn:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .sc-msg{flex:none;font-size:12px;line-height:1.45;color:var(--sub);text-align:center}
 .sc-msg.is-warn{color:#92400E;background:var(--butter);border:1px solid var(--butter-line);border-radius:10px;padding:7px 10px}
+/* ── 💾 iOS 사진 저장 오버레이 (이미지를 꾹 눌러 '사진에 저장') ── */
+.sc-iosave-overlay{position:fixed;inset:0;z-index:80;display:flex;justify-content:center;background:rgba(15,23,42,.84);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+.sc-iosave-overlay[hidden]{display:none !important}
+.sc-iosave-panel{width:100%;max-width:470px;height:100%;min-height:0;display:flex;flex-direction:column;gap:8px}
+.sc-iosave-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sc-iosave-title{font-size:16px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.35}
+.sc-iosave-hint{flex:none;margin:0;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.96);color:#0F172A;font-size:13.5px;font-weight:700;line-height:1.4;text-align:center;letter-spacing:-.01em}
+.sc-iosave-subhint{flex:none;margin:0;color:rgba(255,255,255,.84);font-size:11.5px;line-height:1.4;text-align:center}
+.sc-iosave-imgwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.sc-iosave-img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.42);background:#F5EFE6;-webkit-touch-callout:default}
+.sc-iosave-actions{flex:none;display:grid;grid-template-columns:1.18fr 1fr;gap:8px}
 @media (min-width:760px){.sc-overlay{align-items:center;padding:20px}.sc-sheet{border-radius:26px;height:min(88vh,860px);padding:16px 22px 20px}}
 /* ── 📷 프로필 사진 자르기 모달 (드래그 이동 · 핀치/휠/슬라이더 확대) ── */
 .crop-overlay{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -1612,6 +1623,24 @@ body.sc-lock{overflow:hidden}
       <button class="sc-btn sc-btn-save" type="button" id="scSaveBtn">💾 이미지 저장하기</button>
     </div>
     <p class="sc-msg" id="scMsg" role="status" aria-live="polite">공유창에 인스타가 안 보이면 💾 이미지 저장 후 인스타에서 올려 주세요 · 카드는 내 폰에서만 만들어요 🔒</p>
+  </div>
+</div>
+
+<div class="sc-iosave-overlay" id="scIosaveOverlay" hidden>
+  <div class="sc-iosave-panel" role="dialog" aria-modal="true" aria-labelledby="scIosaveTitle">
+    <div class="sc-iosave-head">
+      <h3 class="sc-iosave-title" id="scIosaveTitle">💾 사진 앱에 저장하기</h3>
+      <button class="sc-close" type="button" id="scIosaveClose" aria-label="저장 안내 닫기">✕</button>
+    </div>
+    <p class="sc-iosave-hint" id="scIosaveHint">👆 위 이미지를 꾹 눌러 '사진에 저장'을 눌러 주세요!</p>
+    <div class="sc-iosave-imgwrap">
+      <img class="sc-iosave-img" id="scIosaveImg" alt="공유 카드 이미지 · 길게 눌러 사진에 저장" draggable="false">
+    </div>
+    <p class="sc-iosave-subhint">꾹 눌러도 메뉴가 안 나오면 아래 '공유창으로 저장' → '이미지 저장'을 눌러 주세요.</p>
+    <div class="sc-iosave-actions">
+      <button class="sc-btn sc-btn-share" type="button" id="scIosaveShareBtn">📤 공유창으로 저장</button>
+      <button class="sc-btn sc-btn-save" type="button" id="scIosaveCloseBtn">닫기</button>
+    </div>
   </div>
 </div>
 
@@ -3008,14 +3037,18 @@ body.sc-lock{overflow:hidden}
   function scFitCanvas(){
     var wrap = $('scPreview'), cv = $('scCanvas');
     if(!wrap || !cv) return;
-    var bw = wrap.clientWidth - 8, bh = wrap.clientHeight - 8;
-    if(bw <= 0 || bh <= 0) return;
-    var ratio = cv.width / cv.height;
-    var w = bw, h = w / ratio;
-    if(h > bh){ h = bh; w = h * ratio; }
-    var wf = Math.max(1, Math.floor(w));
+    var availW = wrap.clientWidth - 8, availH = wrap.clientHeight - 8;
+    if(availW <= 0 || availH <= 0) return;
+    // 가로·세로 가용 영역 중 더 빡빡한 쪽에 맞춰 같은 비율로 축소 (찌그러짐 없음)
+    var scale = Math.min(availW / cv.width, availH / cv.height);
+    var wf = Math.max(1, Math.floor(cv.width * scale));
+    var hf = Math.max(1, Math.round(wf * cv.height / cv.width));
     cv.style.width = wf + 'px';
-    cv.style.height = Math.max(1, Math.round(wf / ratio)) + 'px';
+    cv.style.height = hf + 'px';
+  }
+  function scRefitCanvasSoon(){
+    scFitCanvas();
+    requestAnimationFrame(function(){ var m = $('shareCardModal'); if(m && !m.hidden) scFitCanvas(); });
   }
   function scSyncControls(){
     document.querySelectorAll('[data-sc-style]').forEach(function(b){
@@ -3059,6 +3092,7 @@ body.sc-lock{overflow:hidden}
     scSyncControls();
     scClearMsg();
     scRenderCard();
+    scRefitCanvasSoon();
   }
   function scSetSeason(key){
     if((key !== 'basic' && key !== 'xmas') || scSeason === key) return;
@@ -3066,6 +3100,7 @@ body.sc-lock{overflow:hidden}
     scSyncControls();
     scClearMsg();
     scRenderCard();
+    scRefitCanvasSoon();
   }
   function scSetRatio(key){
     if(!SC_RATIOS[key] || scRatio === key) return;
@@ -3074,6 +3109,7 @@ body.sc-lock{overflow:hidden}
     scClearMsg();
     scRenderCard();
     scFitCanvas();
+    scRefitCanvasSoon();
   }
   function scSetXmasColor(key){
     if((key !== 'red' && key !== 'green') || scXmasColor === key) return;
@@ -3081,6 +3117,7 @@ body.sc-lock{overflow:hidden}
     scSyncControls();
     scClearMsg();
     scRenderCard();
+    scRefitCanvasSoon();
   }
 
   function openShareCard(){
@@ -3099,6 +3136,8 @@ body.sc-lock{overflow:hidden}
   function closeShareCard(){
     var m = $('shareCardModal');
     if(!m || m.hidden) return;
+    var iosOv = $('scIosaveOverlay');
+    if(iosOv && !iosOv.hidden) scCloseIosSaveOverlay();
     m.hidden = true;
     document.body.classList.remove('sc-lock');
     scDrawToken++;
@@ -3138,7 +3177,47 @@ body.sc-lock{overflow:hidden}
       scShowMsg('이 브라우저에서는 저장이 안 될 수 있어요. 이미지를 길게 눌러 저장해 보세요.', true);
     }
   }
+  function scIsIOSDevice(){
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function scOpenIosSaveOverlay(blob){
+    var ov = $('scIosaveOverlay'), im = $('scIosaveImg');
+    if(!ov || !im || !blob){ scShowMsg('이미지를 준비하지 못했어요. 다시 한 번 눌러 주세요.', true); return; }
+    function show(dataUrl){
+      im.src = dataUrl;
+      ov.hidden = false;
+      document.body.classList.add('sc-lock');
+      setTimeout(function(){ var c = $('scIosaveClose'); if(c) c.focus(); }, 40);
+    }
+    try{
+      var fr = new FileReader();
+      fr.onload = function(){ if(fr.result) show(String(fr.result)); else scShowMsg('이미지를 준비하지 못했어요. 다시 한 번 눌러 주세요.', true); };
+      fr.onerror = function(){ scShowMsg('이미지를 준비하지 못했어요. 다시 한 번 눌러 주세요.', true); };
+      fr.readAsDataURL(blob);
+    }catch(e){
+      try{ show($('scCanvas').toDataURL('image/png')); }
+      catch(e2){ scShowMsg('이미지를 준비하지 못했어요. 다시 한 번 눌러 주세요.', true); }
+    }
+  }
+  function scCloseIosSaveOverlay(){
+    var ov = $('scIosaveOverlay'), im = $('scIosaveImg');
+    if(!ov || ov.hidden) return;
+    ov.hidden = true;
+    try{ if(im) im.removeAttribute('src'); }catch(e){}
+    var m = $('shareCardModal');
+    if(!m || m.hidden) document.body.classList.remove('sc-lock');
+  }
   function scSaveCard(){
+    // iOS Safari·홈화면 PWA: <a download>는 사진첩이 아니라 파일 '미리보기'가 열리므로
+    // → 이미지를 오버레이로 띄워 길게 눌러 '사진에 저장'하게 한다.
+    if(scIsIOSDevice()){
+      if(scBlobCache){ scOpenIosSaveOverlay(scBlobCache); return; }
+      scCanvasBlob().then(function(blob){
+        if(blob) scOpenIosSaveOverlay(blob);
+        else scShowMsg('이미지를 준비하지 못했어요. 다시 한 번 눌러 주세요.', true);
+      });
+      return;
+    }
     if(scBlobCache){ scDownloadBlob(scBlobCache); return; }
     scCanvasBlob().then(scDownloadBlob);
   }
@@ -5107,12 +5186,29 @@ body.sc-lock{overflow:hidden}
     if(scShareBtn) scShareBtn.addEventListener('click', scShareCard);
     var scSaveBtn = $('scSaveBtn');
     if(scSaveBtn) scSaveBtn.addEventListener('click', scSaveCard);
+    var scIosaveEl = $('scIosaveOverlay');
+    if(scIosaveEl) scIosaveEl.addEventListener('click', function(e){ if(e.target === scIosaveEl) scCloseIosSaveOverlay(); });
+    var scIosaveClose = $('scIosaveClose');
+    if(scIosaveClose) scIosaveClose.addEventListener('click', scCloseIosSaveOverlay);
+    var scIosaveCloseBtn = $('scIosaveCloseBtn');
+    if(scIosaveCloseBtn) scIosaveCloseBtn.addEventListener('click', scCloseIosSaveOverlay);
+    var scIosaveShareBtn = $('scIosaveShareBtn');
+    if(scIosaveShareBtn) scIosaveShareBtn.addEventListener('click', scShareCard);
     document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape' && scModalEl && !scModalEl.hidden) closeShareCard();
+      if(e.key === 'Escape'){
+        var iosOv = $('scIosaveOverlay');
+        if(iosOv && !iosOv.hidden){ scCloseIosSaveOverlay(); return; }
+        if(scModalEl && !scModalEl.hidden) closeShareCard();
+      }
     });
     window.addEventListener('resize', function(){
       if(scModalEl && !scModalEl.hidden) scFitCanvas();
     });
+    if(typeof ResizeObserver !== 'undefined' && $('scPreview')){
+      try{
+        new ResizeObserver(function(){ if(scModalEl && !scModalEl.hidden) scFitCanvas(); }).observe($('scPreview'));
+      }catch(e){}
+    }
 
     // tabs
     document.querySelectorAll('.tab').forEach(function(btn, i){
