@@ -1443,6 +1443,7 @@ select.inp{font-size:15.5px;padding-right:8px}
             <div class="inp-wrap"><input class="inp" id="fcKcal" type="number" min="50" max="600" step="5" inputmode="numeric" value="350"><span class="unit">kcal / 100g</span></div>
             <div class="mini-row">
               <button class="btn-mini" type="button" data-fc-kcal="320">320 · 저칼로리</button>
+              <button class="btn-mini" type="button" data-fc-kcal="330">330 · <span class="sp-word" data-dog="노견(시니어)" data-cat="노묘(시니어)">노견(시니어)</span></button>
               <button class="btn-mini" type="button" data-fc-kcal="350">350 · 일반 <span class="sp-word" data-dog="성견" data-cat="성묘">성견</span></button>
               <button class="btn-mini" type="button" data-fc-kcal="400">400 · <span class="sp-word" data-dog="자견" data-cat="자묘">자견</span>·고활동</button>
             </div>
@@ -3492,7 +3493,7 @@ select.inp{font-size:15.5px;padding-right:8px}
 (function(){
   'use strict';
 
-  const APP_VERSION = '2026.12.19.9';
+  const APP_VERSION = '2026.12.19.10';
 
   // Service Worker 등록: 온라인일 때는 항상 최신(네트워크 우선), 오프라인일 때만 캐시
   if('serviceWorker' in navigator){
