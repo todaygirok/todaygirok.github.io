@@ -1,6 +1,6 @@
 /* 댕냥노트 서비스 워커 — 온라인일 때는 항상 최신(네트워크 우선), 오프라인일 때만 캐시 사용 */
 const CACHE_PREFIX = 'pet-notebook-';
-const CACHE_NAME = CACHE_PREFIX + 'v2026.12.19.13';
+const CACHE_NAME = CACHE_PREFIX + 'v2026.12.19.14';
 const CORE_ASSETS = [
   './',
   './index.html',
