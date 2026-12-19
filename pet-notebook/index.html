@@ -198,6 +198,7 @@ h1{font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:-.03em;line-hei
 .photo-side{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .photo-btn{min-height:48px;padding:9px 16px;font-size:16px;white-space:nowrap}
 .photo-note{font-size:14px;line-height:1.55;color:var(--sub);font-weight:400}
+.photo-note.is-legacy{color:#B45309;font-weight:600}
 
 /* ── Forms ── */
 .field-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
@@ -652,6 +653,7 @@ h1{font-size:clamp(22px,6.2vw,30px);font-weight:800;letter-spacing:-.035em;line-
 .photo-side{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .photo-btn{min-height:46px;padding:9px 16px;font-size:15px;white-space:nowrap}
 .photo-note{font-size:13px;line-height:1.55;color:var(--sub);font-weight:400}
+.photo-note.is-legacy{color:#B45309;font-weight:600}
 
 /* ── 입력 폼 ── */
 .field-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
@@ -1901,12 +1903,42 @@ body.sc-lock{overflow:hidden}
   }
   function scDrawCover(ctx, img, x, y, w, h){
     var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-    if(!iw || !ih) return;
+    if(!iw || !ih) return 0;
     var scale = Math.max(w / iw, h / ih);
     var sw = w / scale, sh = h / scale;
     var sx = (iw - sw) / 2;
     var sy = ih > iw ? (ih - sh) * 0.38 : (ih - sh) / 2;
+    ctx.imageSmoothingEnabled = true;
+    if('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    return scale;
+  }
+  /* 예전 320px 저장본이 크게 확대될 때만 쓰는 가벼운 언샤프 마스크(뭉개짐 완화용 보간) */
+  function scSharpenPhotoRegion(ctx, x, y, w, h, inset){
+    var cv = ctx.canvas;
+    var rx = Math.max(0, Math.round(x + (inset || 0)));
+    var ry = Math.max(0, Math.round(y + (inset || 0)));
+    var rw = Math.min(cv.width - rx, Math.round(w - (inset || 0) * 2));
+    var rh = Math.min(cv.height - ry, Math.round(h - (inset || 0) * 2));
+    if(rw < 3 || rh < 3) return;
+    if(rw * rh > 2300000) return;
+    var imgData;
+    try{ imgData = ctx.getImageData(rx, ry, rw, rh); }catch(e){ return; }
+    var d = imgData.data;
+    var src = new Uint8ClampedArray(d);
+    var amt = 0.42;
+    var k = 1 + 4 * amt;
+    for(var yy = 1; yy < rh - 1; yy++){
+      var row = yy * rw;
+      for(var xx = 1; xx < rw - 1; xx++){
+        var i = (row + xx) * 4;
+        var iU = i - rw * 4, iD = i + rw * 4, iL = i - 4, iR = i + 4;
+        d[i]     = src[i] * k - amt * (src[iU] + src[iD] + src[iL] + src[iR]);
+        d[i + 1] = src[i + 1] * k - amt * (src[iU + 1] + src[iD + 1] + src[iL + 1] + src[iR + 1]);
+        d[i + 2] = src[i + 2] * k - amt * (src[iU + 2] + src[iD + 2] + src[iL + 2] + src[iR + 2]);
+      }
+    }
+    ctx.putImageData(imgData, rx, ry);
   }
   function scDrawDefaultDog(ctx){
     ctx.fillStyle = '#F6D7AE';
@@ -2020,9 +2052,12 @@ body.sc-lock{overflow:hidden}
     ctx.save();
     scRoundRect(ctx, x, y, w, h, r || 0);
     ctx.clip();
-    if(img) scDrawCover(ctx, img, x, y, w, h);
+    var coverScale = 0;
+    if(img) coverScale = scDrawCover(ctx, img, x, y, w, h);
     else scDrawArtIn(ctx, x, y, w, h, model.species, art);
     ctx.restore();
+    // 예전에 320px로 저장된 사진은 확대 시 흐릿하므로 가벼운 선명도 보정을 덧입힌다
+    if(img && coverScale >= 1.5 && (img.naturalWidth || img.width) < 640) scSharpenPhotoRegion(ctx, x, y, w, h, r || 0);
   }
 
   /* ── 크리스마스 벡터 장식: 소나무 가지·솔방울·빨간 열매·전구 불빛 ── */
@@ -2737,8 +2772,9 @@ body.sc-lock{overflow:hidden}
     var ratio = cv.width / cv.height;
     var w = bw, h = w / ratio;
     if(h > bh){ h = bh; w = h * ratio; }
-    cv.style.width = Math.max(1, Math.floor(w)) + 'px';
-    cv.style.height = Math.max(1, Math.floor(h)) + 'px';
+    var wf = Math.max(1, Math.floor(w));
+    cv.style.width = wf + 'px';
+    cv.style.height = Math.max(1, Math.round(wf / ratio)) + 'px';
   }
   function scSyncControls(){
     document.querySelectorAll('[data-sc-style]').forEach(function(b){
@@ -2763,7 +2799,11 @@ body.sc-lock{overflow:hidden}
     el.textContent = t;
     el.classList.toggle('is-warn', !!warn);
   }
-  function scClearMsg(){ scShowMsg(SC_MSG_DEFAULT, false); }
+  function scDefaultMsg(){
+    if(photoLowRes) return '지금 사진은 예전에 작게 저장된 사진이라 조금 흐려 보일 수 있어요. 프로필에서 사진을 다시 고르면 선명해져요.';
+    return SC_MSG_DEFAULT;
+  }
+  function scClearMsg(){ scShowMsg(scDefaultMsg(), false); }
   function scSetStyle(key){
     if((key !== 'full' && key !== 'polaroid') || scStyle === key) return;
     scStyle = key;
@@ -3064,8 +3104,10 @@ body.sc-lock{overflow:hidden}
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ app: 'todaygirok-pet-notebook', version: 2, activePetId: activePetId, pets: pets }));
       var d = new Date();
       $('saveState').textContent = '자동 저장됨 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      return true;
     }catch(e){
       $('saveState').textContent = '저장 공간을 사용할 수 없어요';
+      return false;
     }
   }
   function commit(){
@@ -3123,12 +3165,83 @@ body.sc-lock{overflow:hidden}
     });
     var reset = $('pfPhotoReset');
     if(reset) reset.hidden = !photo;
-    var note = $('pfPhotoNote');
-    if(note) note.textContent = photo
-      ? '우리 아이 사진이 저장됐어요. 다른 사진으로 바꾸거나 기본 사진으로 되돌릴 수 있어요.'
-      : '우리 아이 사진을 고르면 정사각형으로 예쁘게 잘라 이 브라우저에만 저장해요.';
+    paintPhotoNote();
+    noteLegacyPhoto(photo);
     var pick = $('pfPhotoPick');
     if(pick) pick.setAttribute('aria-label', photo ? '우리 아이 사진 바꾸기' : '우리 아이 사진 고르기');
+  }
+  /* 프로필 사진은 공유 카드(스토리 1080×1920 · 폴라로이드 696×998)에 크게 들어간다.
+     예전 320px 저장본은 카드에서 3~6배 확대돼 뭉개졌으므로, 새 사진은 최대 1080px 정사각형으로 저장한다.
+     localStorage(5MB)에 여러 마리가 들어가도록 data URL 280,000자(≈210KB) 이하가 될 때까지 품질→해상도 순으로 낮춘다. */
+  var PHOTO_SIZES = [1080, 960, 840, 720];
+  var PHOTO_QUALS = [0.88, 0.84, 0.80, 0.76, 0.70];
+  var PHOTO_MAX_CHARS = 280000;
+  var PHOTO_LOWRES_WIDTH = 640;
+  var photoLowRes = false;
+  var photoResKey = '';
+  function scPhotoSquareCanvas(img, sx, sy, side, size){
+    // 큰 원본은 절반씩 줄여 단계적으로 다운스케일(계단 현상·뭉개짐 방지)
+    var work = img, wx = sx, wy = sy, ws = side;
+    while(ws > size * 2){
+      var ns = Math.ceil(ws / 2);
+      var tmp = document.createElement('canvas');
+      tmp.width = ns; tmp.height = ns;
+      var tc = tmp.getContext('2d');
+      tc.imageSmoothingEnabled = true;
+      if('imageSmoothingQuality' in tc) tc.imageSmoothingQuality = 'high';
+      tc.drawImage(work, wx, wy, ws, ws, 0, 0, ns, ns);
+      work = tmp; wx = 0; wy = 0; ws = ns;
+    }
+    var cv = document.createElement('canvas');
+    cv.width = size; cv.height = size;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#FFFDF8';
+    ctx.fillRect(0, 0, size, size);
+    ctx.imageSmoothingEnabled = true;
+    if('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(work, wx, wy, ws, ws, 0, 0, size, size);
+    return cv;
+  }
+  function encodeProfilePhoto(img, sx, sy, side){
+    var smallest = '';
+    for(var si = 0; si < PHOTO_SIZES.length; si++){
+      var cv = scPhotoSquareCanvas(img, sx, sy, side, PHOTO_SIZES[si]);
+      for(var qi = 0; qi < PHOTO_QUALS.length; qi++){
+        var out = cv.toDataURL('image/jpeg', PHOTO_QUALS[qi]);
+        smallest = out;
+        if(out.length <= PHOTO_MAX_CHARS) return out;
+      }
+    }
+    return smallest;
+  }
+  function paintPhotoNote(){
+    var note = $('pfPhotoNote');
+    if(!note) return;
+    var photo = state.profile.photo || '';
+    if(photo){
+      note.textContent = photoLowRes
+        ? '예전에 작게 저장된 사진이라 공유 카드에서 흐려 보일 수 있어요. 사진을 다시 골라 주시면 선명하게 저장돼요.'
+        : '우리 아이 사진이 저장됐어요. 다른 사진으로 바꾸거나 기본 사진으로 되돌릴 수 있어요.';
+    } else {
+      note.textContent = '우리 아이 사진을 고르면 정사각형으로 예쁘게 잘라 이 브라우저에만 저장해요. 공유 카드에서도 선명하게 보여요.';
+    }
+    note.classList.toggle('is-legacy', !!(photo && photoLowRes));
+  }
+  function noteLegacyPhoto(photo){
+    if(!photo){ photoLowRes = false; photoResKey = ''; return; }
+    var key = photo.length + ':' + photo.slice(30, 80);
+    if(key === photoResKey) return;
+    photoResKey = key;
+    photoLowRes = false;
+    var im = new Image();
+    im.onload = function(){
+      if(photoResKey !== key) return;
+      photoLowRes = !!(im.naturalWidth && im.naturalWidth < PHOTO_LOWRES_WIDTH);
+      paintPhotoNote();
+      if(!$('shareCardModal').hidden) scClearMsg();
+    };
+    im.onerror = function(){};
+    im.src = photo;
   }
   function handlePhotoFile(file){
     if(!file) return;
@@ -3138,25 +3251,23 @@ body.sc-lock{overflow:hidden}
       var img = new Image();
       img.onload = function(){
         try{
-          var S = 320;
           var sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
           if(!sw || !sh) throw new Error('size');
           var side = Math.min(sw, sh);
           var sx = (sw - side) / 2;
           var sy = sh > sw ? (sh - side) * 0.38 : (sh - side) / 2;
-          var cv = document.createElement('canvas');
-          cv.width = S; cv.height = S;
-          var ctx = cv.getContext('2d');
-          ctx.fillStyle = '#FFFDF8';
-          ctx.fillRect(0, 0, S, S);
-          if('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
-          ctx.drawImage(img, sx, sy, side, side, 0, 0, S, S);
-          var out = cv.toDataURL('image/jpeg', 0.84);
-          if(out.length > 90000) out = cv.toDataURL('image/jpeg', 0.72);
-          if(out.length > 90000) out = cv.toDataURL('image/jpeg', 0.6);
+          var out = encodeProfilePhoto(img, sx, sy, side);
+          if(!out || out.length < 100) throw new Error('encode');
+          var prev = state.profile.photo;
           state.profile.photo = out;
-          applyPhoto(); renderHeader(); commit();
-          toast('우리 아이 사진을 저장했어요 🐾');
+          if(saveNow()){
+            applyPhoto(); renderHeader(); buildPrintSheet(printMode);
+            toast('우리 아이 사진을 저장했어요 🐾');
+          } else {
+            state.profile.photo = prev;
+            saveNow();
+            toast('저장 공간이 부족해 사진을 저장하지 못했어요. 다른 사진으로 다시 해 보세요.');
+          }
         }catch(err){
           toast('사진을 처리하지 못했어요. 다른 사진으로 다시 해 보세요.');
         }
@@ -4767,7 +4878,7 @@ body.sc-lock{overflow:hidden}
 (function(){
   'use strict';
 
-  const APP_VERSION = '2026.12.19.12';
+  const APP_VERSION = '2026.12.19.13';
 
   // Service Worker 등록: 온라인일 때는 항상 최신(네트워크 우선), 오프라인일 때만 캐시
   if('serviceWorker' in navigator){
