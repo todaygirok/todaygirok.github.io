@@ -5044,6 +5044,8 @@ body.sc-lock{overflow:hidden}
   };
   var townName = '';
   var townMap = 'naver';
+  var TOWN_SCHEMA = 2;
+  var townResetOnce = false;
 
   function loadTown(){
     try{
@@ -5053,11 +5055,17 @@ body.sc-lock{overflow:hidden}
       if(d && typeof d === 'object'){
         townName = sstr(d.name, 40).replace(/^\s+|\s+$/g, '');
         townMap = (d.map === 'kakao') ? 'kakao' : 'naver';
+        // 2026.12.21: 예전 버전에 저장해 둔 동네 이름은 한 번 비워요 (비우면 내 주변 기준으로 찾아요)
+        if(!(d.v >= TOWN_SCHEMA)){
+          townName = '';
+          townResetOnce = true;
+          saveTown();
+        }
       }
     }catch(e){}
   }
   function saveTown(){
-    try{ localStorage.setItem(TOWN_KEY, JSON.stringify({ name: townName, map: townMap })); }catch(e){}
+    try{ localStorage.setItem(TOWN_KEY, JSON.stringify({ v: TOWN_SCHEMA, name: townName, map: townMap })); }catch(e){}
   }
   function townInputValue(){
     var inp = $('townInput');
@@ -5103,7 +5111,7 @@ body.sc-lock{overflow:hidden}
     st.classList.remove('on');
     var cur = townInputValue();
     if(!cur){
-      st.textContent = '동네를 비워 두면 내 주변 기준으로 찾아요.';
+      st.textContent = townResetOnce ? '저장해 둔 동네 이름을 비웠어요. 이제 내 주변 기준으로 찾아요.' : '동네를 비워 두면 내 주변 기준으로 찾아요.';
     } else if(cur !== townName){
       st.textContent = '‘' + cur + '’로 찾아볼게요. 저장을 누르면 다음에도 그대로 기억해요.';
     } else {
@@ -5120,6 +5128,7 @@ body.sc-lock{overflow:hidden}
   function saveTownFromInput(){
     var v = townInputValue();
     townName = v;
+    townResetOnce = false;
     var inp = $('townInput');
     if(inp) inp.value = v;
     saveTown();
@@ -5416,7 +5425,7 @@ body.sc-lock{overflow:hidden}
     // 📍 동네: 저장 · 지도 선택
     var townInput = $('townInput');
     if(townInput){
-      townInput.addEventListener('input', function(){ renderTownStatus(); updateTownLinks(); });
+      townInput.addEventListener('input', function(){ townResetOnce = false; renderTownStatus(); updateTownLinks(); });
       townInput.addEventListener('keydown', function(e){
         if(e.key === 'Enter'){ e.preventDefault(); saveTownFromInput(); }
       });
@@ -5477,7 +5486,7 @@ body.sc-lock{overflow:hidden}
 (function(){
   'use strict';
 
-  const APP_VERSION = '2026.12.19.17';
+  const APP_VERSION = '2026.12.19.18';
 
   // Service Worker 등록: 온라인일 때는 항상 최신(네트워크 우선), 오프라인일 때만 캐시
   if('serviceWorker' in navigator){
