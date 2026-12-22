@@ -1072,6 +1072,62 @@ body.sc-lock{overflow:hidden}
 @media (max-height:700px){.crop-stage{width:min(58vw,230px);height:min(58vw,230px)}.crop-hint{font-size:12px}}
 @media (min-width:760px){.crop-overlay{align-items:center;padding:20px}.crop-sheet{border-radius:26px;padding:16px 22px 20px}}
 
+/* ── ✅ 오늘의 한 줄 체크 · 💉 다가오는 챙김 D-day (2026.12.22) ── */
+.check-card{background:var(--sky-tint);border-color:var(--sky-line)}
+.check-card .h-ico{background:#fff;border:1px solid var(--sky-line)}
+.chk-streak-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chk-streak{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--sky-line);color:var(--sky-deep);font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.chk-streak.is-zero{border-color:var(--line);color:var(--sub);font-weight:500}
+.chk-date{font-size:12.5px;font-weight:500;color:var(--sub);letter-spacing:0}
+.chk-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.chk-chip{display:flex;align-items:center;gap:7px;min-height:52px;width:100%;padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:#475569;font-family:var(--font);font-size:14.5px;font-weight:500;letter-spacing:-.01em;line-height:1.3;cursor:pointer;text-align:left;transition:border-color .12s,background .12s,color .12s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chk-chip .chk-emoji{flex:none;font-size:18px;line-height:1;width:22px;text-align:center}
+.chk-chip .chk-lbl{flex:1;min-width:0;white-space:nowrap}
+.chk-chip .chk-box{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:transparent;line-height:1;transition:border-color .12s,background .12s}
+.chk-chip:active{transform:translateY(1px)}
+.chk-chip[aria-pressed="true"]{border-color:var(--sky);background:var(--sky-soft);color:var(--sky-ink);box-shadow:inset 0 0 0 1px var(--sky)}
+.chk-chip[aria-pressed="true"] .chk-box{border-color:var(--sky);background:var(--sky);color:#fff}
+.chk-chip:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.chk-week{margin-top:14px;padding-top:12px;border-top:1px solid var(--sky-line)}
+.chk-week-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:500;color:var(--sub);line-height:1.4}
+.chk-week-head b{color:var(--sky-deep);font-weight:600}
+.chk-dots{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.chk-day{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.2}
+.chk-dot{width:20px;height:20px;border-radius:50%;background:#E2E8F0;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:transparent;line-height:1}
+.chk-day.is-on .chk-dot{background:var(--sky);color:#fff}
+.chk-day.is-today{color:var(--sky-deep);font-weight:600}
+.chk-day.is-today .chk-dot{box-shadow:0 0 0 2px var(--sky-tint),0 0 0 4px var(--sky-line)}
+.chk-day.is-on.is-today .chk-dot{box-shadow:0 0 0 2px var(--sky-tint),0 0 0 4px var(--sky)}
+.dday-main{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg);font-family:var(--font);text-align:left;color:inherit;cursor:pointer}
+.dday-main:active{transform:translateY(1px)}
+.dday-main:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.dday-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:78px;padding:9px 10px;border-radius:14px;font-size:16.5px;font-weight:600;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dday-badge.soon{background:var(--butter);color:#B45309;border:1px solid var(--butter-line)}
+.dday-badge.later{background:var(--sky-soft);color:var(--sky-deep);border:1px solid var(--sky-line)}
+.dday-badge.over{background:var(--danger-soft);color:var(--danger);border:1px solid #FECACA}
+.dday-info{flex:1;min-width:0}
+.dday-name,.dday-sub{display:block}
+.dday-name{font-size:16px;font-weight:600;letter-spacing:-.015em;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.dday-sub{font-size:13.5px;color:var(--sub);margin-top:2px;line-height:1.5}
+.dday-arrow{flex:none;color:var(--muted);font-size:18px;line-height:1}
+.dday-empty{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.dday-empty p{margin:0;font-size:14px;color:var(--sub);line-height:1.55;flex:1;min-width:150px}
+.dday-empty .btn{flex:none;white-space:nowrap}
+.dday-extras{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dday-extra{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-family:var(--font);font-size:12.5px;font-weight:500;color:var(--sub);line-height:1.3;cursor:pointer}
+.dday-extra b{color:#B45309;font-weight:600}
+.dday-extra b.later{color:var(--sky-deep)}
+.dday-extra b.over{color:var(--danger)}
+.dday-extra:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.dday-quick{margin-top:12px}
+.dday-quick-lbl{font-size:12.5px;font-weight:500;color:var(--sub);line-height:1.4}
+.dday-quick-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dday-quick-btn{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:7px 13px;border:1px solid var(--sky-line);border-radius:999px;background:#fff;color:var(--sky-deep);font-family:var(--font);font-size:13px;font-weight:500;letter-spacing:-.01em;line-height:1.3;cursor:pointer}
+.dday-quick-btn:hover{background:var(--sky-soft)}
+.dday-quick-btn:active{transform:translateY(1px)}
+.dday-quick-btn:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+#vacAddCard{scroll-margin-top:70px}
+
 </style>
 </head>
 <body>
@@ -1134,6 +1190,32 @@ body.sc-lock{overflow:hidden}
 
     <!-- ═══ 1. 프로필 ═══ -->
     <section class="tab-panel is-active" id="tab-profile" role="tabpanel" aria-labelledby="tabbtn-profile">
+      <!-- ✅ 오늘의 한 줄 체크 -->
+      <div class="card check-card" id="todayCheckCard">
+        <h2><span class="h-ico" aria-hidden="true">✅</span>오늘의 한 줄 체크</h2>
+        <p class="hint">오늘 챙긴 것을 탭 한 번으로 체크해요. 다시 탭하면 풀려요.</p>
+        <div class="chk-streak-row">
+          <div class="chk-streak is-zero" id="chkStreak" aria-live="polite">오늘 첫 체크를 남겨 보세요</div>
+          <span class="chk-date" id="chkDate"></span>
+        </div>
+        <div class="chk-chips" id="chkChips" role="group" aria-label="오늘 챙긴 것 체크"></div>
+        <div class="chk-week">
+          <div class="chk-week-head"><span>이번 주 기록</span><span id="chkWeekCount"><b>0일</b> 체크</span></div>
+          <div class="chk-dots" id="chkDots" role="group" aria-label="이번 주 체크한 날"></div>
+        </div>
+      </div>
+
+      <!-- 💉 다가오는 챙김 D-day -->
+      <div class="card dday-card" id="ddayCard">
+        <h2><span class="h-ico" aria-hidden="true">💉</span>다가오는 챙김 D-day</h2>
+        <p class="hint">접종·사상충 예정일을 자동으로 세어 보여 줘요.</p>
+        <div id="ddayBody"></div>
+        <div class="dday-quick">
+          <div class="dday-quick-lbl">빠른 일정 넣기</div>
+          <div class="dday-quick-row" id="ddayQuick"></div>
+        </div>
+      </div>
+
       <div class="card">
         <h2><span class="h-ico" aria-hidden="true">🐶</span>우리 아이 프로필</h2>
         <p class="hint">처음 한 번만 적어 두면 병원·미용실·펜션 예약 때 바로 보여 줄 수 있어요.</p>
@@ -1400,7 +1482,7 @@ body.sc-lock{overflow:hidden}
         <div class="upcoming" id="vacSummary"></div>
       </div>
 
-      <div class="card">
+      <div class="card" id="vacAddCard">
         <h3><span class="h-ico" aria-hidden="true">✏️</span>기록 추가</h3>
         <div class="field-grid">
           <div class="field">
@@ -3954,6 +4036,262 @@ body.sc-lock{overflow:hidden}
     commit();
   }
 
+  /* ─────────── ✅ 오늘의 한 줄 체크 ─────────── */
+  var CHECK_KEY = 'todaygirok.pet-notebook.checks';
+  var CHECK_ITEMS = {
+    dog: [
+      { key: 'walk', emoji: '🚶', label: '산책' },
+      { key: 'water', emoji: '💧', label: '음수' },
+      { key: 'poo', emoji: '💩', label: '배변' },
+      { key: 'med', emoji: '💊', label: '영양제·약' }
+    ],
+    cat: [
+      { key: 'water', emoji: '💧', label: '음수' },
+      { key: 'poo', emoji: '💩', label: '배변(화장실)' },
+      { key: 'play', emoji: '🎾', label: '놀이' },
+      { key: 'med', emoji: '💊', label: '영양제·약' }
+    ]
+  };
+  var CHECK_ITEM_KEYS = ['walk', 'water', 'poo', 'med', 'play'];
+  var checkDb = { v: 1, byPet: {} };
+  var checkDayStamp = '';
+
+  function loadChecks(){
+    checkDb = { v: 1, byPet: {} };
+    try{
+      var raw = localStorage.getItem(CHECK_KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      var src = (d && typeof d === 'object' && d.byPet && typeof d.byPet === 'object' && !Array.isArray(d.byPet)) ? d.byPet : null;
+      if(!src) return;
+      Object.keys(src).forEach(function(pid){
+        var days = src[pid];
+        if(!days || typeof days !== 'object' || Array.isArray(days)) return;
+        var out = {};
+        Object.keys(days).forEach(function(ds){
+          if(!validDate(ds)) return;
+          var marks = days[ds];
+          if(!marks || typeof marks !== 'object' || Array.isArray(marks)) return;
+          var one = {};
+          CHECK_ITEM_KEYS.forEach(function(k){ if(marks[k]) one[k] = 1; });
+          if(Object.keys(one).length) out[ds] = one;
+        });
+        if(Object.keys(out).length) checkDb.byPet[pid] = out;
+      });
+    }catch(e){}
+  }
+  function saveChecks(){
+    try{ localStorage.setItem(CHECK_KEY, JSON.stringify(checkDb)); }catch(e){}
+  }
+  function checksForPet(petId){ return (petId && checkDb.byPet[petId]) ? checkDb.byPet[petId] : {}; }
+  function checkItemKeysFor(pet){ return CHECK_ITEMS[speciesOf(pet)].map(function(it){ return it.key; }); }
+  function dayHasCheck(pet, dateStr){
+    var marks = checksForPet(pet.id)[dateStr];
+    if(!marks) return false;
+    var keys = checkItemKeysFor(pet);
+    for(var i = 0; i < keys.length; i++){ if(marks[keys[i]]) return true; }
+    return false;
+  }
+  function isCheckedFor(petId, dateStr, key){
+    var marks = checksForPet(petId)[dateStr];
+    return !!(marks && marks[key]);
+  }
+  function setCheckFor(petId, dateStr, key, on){
+    if(!petId || !validDate(dateStr) || CHECK_ITEM_KEYS.indexOf(key) < 0) return;
+    var by = checkDb.byPet[petId] || (checkDb.byPet[petId] = {});
+    if(on){
+      var marks = by[dateStr] || (by[dateStr] = {});
+      marks[key] = 1;
+    } else if(by[dateStr]){
+      delete by[dateStr][key];
+      if(!Object.keys(by[dateStr]).length) delete by[dateStr];
+      if(!Object.keys(by).length) delete checkDb.byPet[petId];
+    }
+    saveChecks();
+  }
+  function markCheckFor(petId, dateStr, key){
+    setCheckFor(petId, dateStr, key, true);
+  }
+  function dropPetChecks(petId){
+    if(petId && checkDb.byPet[petId]){ delete checkDb.byPet[petId]; saveChecks(); }
+  }
+  function toggleTodayCheck(key){
+    var today = todayStr();
+    setCheckFor(state.id, today, key, !isCheckedFor(state.id, today, key));
+    renderTodayCheck();
+  }
+  function checkStreak(pet){
+    var t = parseDate(todayStr());
+    if(!t) return 0;
+    var cur = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    var n = 0;
+    if(!dayHasCheck(pet, dateToStr(cur))) cur.setDate(cur.getDate() - 1);
+    while(dayHasCheck(pet, dateToStr(cur))){
+      n++;
+      cur.setDate(cur.getDate() - 1);
+      if(n > 3660) break;
+    }
+    return n;
+  }
+  function checkWeekDays(pet){
+    var wr = weekRange();
+    var start = parseDate(wr.start);
+    var today = todayStr();
+    var out = [];
+    if(!start) return out;
+    for(var i = 0; i < 7; i++){
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      var ds = dateToStr(d);
+      out.push({ date: ds, dow: '월화수목금토일'.charAt(i), on: dayHasCheck(pet, ds), isToday: ds === today, future: ds > today });
+    }
+    return out;
+  }
+  function renderTodayCheck(){
+    if(!$('chkChips')) return;
+    var pet = state;
+    var items = CHECK_ITEMS[speciesKey()];
+    var today = todayStr();
+    checkDayStamp = today;
+    var t = parseDate(today);
+    var streak = checkStreak(pet);
+
+    var cd = $('chkDate');
+    if(cd && t) cd.textContent = (t.getMonth() + 1) + '.' + pad2(t.getDate()) + ' (' + '일월화수목금토'.charAt(t.getDay()) + ')';
+
+    var st = $('chkStreak');
+    if(st){
+      if(streak > 0){
+        st.textContent = '연속 ' + streak + '일 기록 중! 🔥';
+        st.classList.remove('is-zero');
+      } else {
+        st.textContent = '오늘 첫 체크를 남겨 보세요';
+        st.classList.add('is-zero');
+      }
+    }
+
+    $('chkChips').innerHTML = items.map(function(it){
+      var on = isCheckedFor(pet.id, today, it.key);
+      return '<button class="chk-chip" type="button" data-check="' + it.key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="chk-emoji" aria-hidden="true">' + it.emoji + '</span>' +
+        '<span class="chk-lbl">' + esc(it.label) + '</span>' +
+        '<span class="chk-box" aria-hidden="true">✓</span></button>';
+    }).join('');
+
+    var days = checkWeekDays(pet);
+    var onCount = days.filter(function(d){ return d.on; }).length;
+    var wc = $('chkWeekCount');
+    if(wc) wc.innerHTML = '<b>' + onCount + '일</b> 체크';
+    $('chkDots').innerHTML = days.map(function(d){
+      var cls = 'chk-day' + (d.on ? ' is-on' : '') + (d.isToday ? ' is-today' : '') + (d.future ? ' is-future' : '');
+      var label = d.dow + '요일 ' + parseInt(d.date.slice(5, 7), 10) + '.' + d.date.slice(8, 10) + (d.isToday ? ' 오늘' : '') + (d.on ? ' · 체크함' : ' · 체크 안 함');
+      return '<div class="' + cls + '" role="img" aria-label="' + esc(label) + '"><span class="chk-dow">' + d.dow + '</span><span class="chk-dot" aria-hidden="true">' + (d.on ? '✓' : '') + '</span></div>';
+    }).join('');
+  }
+
+  /* ─────────── 💉 다가오는 챙김 D-day ─────────── */
+  function vacDdayBadge(diff){
+    if(diff === 0) return { txt: '오늘!', cls: 'soon' };
+    if(diff > 0) return { txt: 'D-' + diff, cls: diff <= 30 ? 'soon' : 'later' };
+    return { txt: 'D+' + (-diff) + ' 지남', cls: 'over' };
+  }
+  function upcomingVaccines(){
+    var today = todayStr();
+    return state.vaccines.filter(function(v){ return v.next && validDate(v.next); }).map(function(v){
+      return { v: v, diff: daysDiff(today, v.next) };
+    }).filter(function(x){ return x.diff !== null; }).sort(function(a, b){
+      if(a.diff !== b.diff) return a.diff - b.diff;
+      return (b.v.created || 0) - (a.v.created || 0);
+    });
+  }
+  function quickVaccineKinds(){
+    if(speciesKey() === 'cat'){
+      return [
+        { kind: 'hw', label: '다음 사상충·구충 +1개월', type: '매월 심장사상충·내외부구충', months: 1 },
+        { kind: 'rabies', label: '광견병 +1년', type: '광견병', years: 1 }
+      ];
+    }
+    return [
+      { kind: 'hw', label: '다음 심장사상충 +1개월', type: '매월 심장사상충', months: 1 },
+      { kind: 'rabies', label: '광견병 +1년', type: '광견병', years: 1 }
+    ];
+  }
+  function addMonthsStr(s, months){
+    var d = parseDate(s);
+    if(!d) return '';
+    var y = d.getFullYear(), m = d.getMonth() + months, day = d.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    if(day > last) day = last;
+    return dateToStr(new Date(y, m, day));
+  }
+  function addYearsStr(s, years){
+    var d = parseDate(s);
+    if(!d) return '';
+    var y = d.getFullYear() + years, m = d.getMonth(), day = d.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    if(day > last) day = last;
+    return dateToStr(new Date(y, m, day));
+  }
+  function renderDdayCard(){
+    var body = $('ddayBody'), quick = $('ddayQuick');
+    if(!body) return;
+    var all = upcomingVaccines();
+    var upcoming = all.filter(function(x){ return x.diff >= 0; });
+    var overdue = all.filter(function(x){ return x.diff < 0; }).sort(function(a, b){ return b.diff - a.diff; });
+    var main = upcoming.length ? upcoming[0] : (overdue.length ? overdue[0] : null);
+    var extras = upcoming.filter(function(x){ return !main || x.v.id !== main.v.id; }).slice(0, 2);
+
+    if(!main){
+      body.innerHTML = '<div class="dday-empty"><p>병원 탭에서 접종·사상충 날짜를 넣으면 D-day가 떠요.</p>' +
+        '<button class="btn primary small dday-go-btn" type="button" data-dday-go>일정 넣기 →</button></div>';
+    } else {
+      var b = vacDdayBadge(main.diff);
+      var subBits = [];
+      subBits.push(main.diff < 0 ? (fmtDate(main.v.next) + ' 예정이었어요') : ('다음 예정 ' + fmtDateW(main.v.next)));
+      if(main.v.hospital) subBits.push(esc(main.v.hospital));
+      var html = '<button class="dday-main" type="button" data-dday-go aria-label="' + esc(vacName(main.v) + ' · ' + b.txt + ' · 병원 탭에서 보기') + '">' +
+        '<span class="dday-badge ' + b.cls + '">' + b.txt + '</span>' +
+        '<span class="dday-info"><span class="dday-name">' + esc(vacName(main.v)) + '</span>' +
+        '<span class="dday-sub">' + subBits.join(' · ') + '</span></span>' +
+        '<span class="dday-arrow" aria-hidden="true">›</span></button>';
+      if(extras.length){
+        html += '<div class="dday-extras">' + extras.map(function(x){
+          var eb = vacDdayBadge(x.diff);
+          return '<button class="dday-extra" type="button" data-dday-go aria-label="' + esc(vacName(x.v) + ' · ' + eb.txt + ' · 병원 탭에서 보기') + '">' + esc(vacName(x.v)) + ' <b class="' + eb.cls + '">' + eb.txt + '</b></button>';
+        }).join('') + '</div>';
+      }
+      body.innerHTML = html;
+    }
+    if(quick){
+      quick.innerHTML = quickVaccineKinds().map(function(q){
+        return '<button class="dday-quick-btn" type="button" data-quick-vac="' + q.kind + '">' + esc(q.label) + '</button>';
+      }).join('');
+    }
+  }
+  function goToVaccineTab(){
+    switchHospSub('vaccine');
+    switchTab('ledger');
+  }
+  function prefillQuickVaccine(kind){
+    var kinds = quickVaccineKinds();
+    var q = null;
+    for(var i = 0; i < kinds.length; i++){ if(kinds[i].kind === kind) q = kinds[i]; }
+    if(!q) return;
+    var todayS = todayStr();
+    goToVaccineTab();
+    refreshVacTypes();
+    $('vacType').value = q.type;
+    toggleVacEtc();
+    $('vacDate').value = todayS;
+    $('vacNext').value = q.months ? addMonthsStr(todayS, q.months) : addYearsStr(todayS, q.years || 1);
+    if(!$('vacHospital').value && state.profile.hospital) $('vacHospital').value = state.profile.hospital;
+    $('vacMemo').value = '';
+    toast(q.label.replace(/^다음 /, '') + ' 일정을 채웠어요. 기록 추가를 눌러 주세요.');
+    setTimeout(function(){
+      var card = $('vacAddCard');
+      if(card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  }
+
   /* ─────────── Vaccines ─────────── */
   function vacName(v){ return v.type === '기타' ? (v.name || '기타') : v.type; }
   function ddayInfo(next){
@@ -4034,6 +4372,7 @@ body.sc-lock{overflow:hidden}
     $('vacHospital').value = '';
     $('vacMemo').value = '';
     renderVaccines();
+    renderDdayCard();
     commit();
     toast('예방접종·구충 기록을 추가했어요.');
   }
@@ -4143,7 +4482,10 @@ body.sc-lock{overflow:hidden}
     $('wpGood').checked = true;
     $('wcGood').checked = true;
     $('waGood').checked = true;
+    markCheckFor(state.id, date, 'walk');
+    markCheckFor(state.id, date, 'poo');
     renderWalks();
+    renderTodayCheck();
     commit();
     toast('산책·컨디션 일지를 추가했어요.');
   }
@@ -4258,7 +4600,10 @@ body.sc-lock{overflow:hidden}
     $('litterUrineSize').value = 'normal';
     $('lsNormal').checked = true;
     $('litterNote').value = '';
+    if(water !== null) markCheckFor(state.id, date, 'water');
+    markCheckFor(state.id, date, 'poo');
     renderLitter();
+    renderTodayCheck();
     commit();
     toast('음수·배변 일지를 추가했어요.');
   }
@@ -4801,6 +5146,8 @@ body.sc-lock{overflow:hidden}
   function resetAll(){
     if(!window.confirm('모든 기록을 지울까요?\n모든 아이의 프로필·사진·체중·예방접종·산책·병원 기록·사료량 기록이 모두 삭제되고 되돌릴 수 없어요.')) return;
     try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    try{ localStorage.removeItem(CHECK_KEY); }catch(e){}
+    checkDb = { v: 1, byPet: {} };
     applyDb(normalizeDb(null));
     ledgerYear = String(new Date().getFullYear());
     ledgerMonth = null;
@@ -4866,6 +5213,8 @@ body.sc-lock{overflow:hidden}
     renderAge();
     renderWeight();
     renderVaccines();
+    renderDdayCard();
+    renderTodayCheck();
     renderWalks();
     renderLitter();
     renderLedger();
@@ -4996,7 +5345,9 @@ body.sc-lock{overflow:hidden}
     if(idx < 0) idx = 0;
     var nm = petDisplayName(pets[idx], idx);
     if(!window.confirm(nm + '을(를) 삭제할까요?\n이 아이의 프로필·사진·체중·예방접종·산책·음수·배변·병원 기록·사료량 기록이 모두 삭제되고 되돌릴 수 없어요.')) return;
+    var removedId = pets[idx].id;
     pets.splice(idx, 1);
+    dropPetChecks(removedId);
     var nextIdx = idx < pets.length ? idx : pets.length - 1;
     activePetId = pets[nextIdx].id;
     state = pets[nextIdx];
@@ -5380,7 +5731,7 @@ body.sc-lock{overflow:hidden}
         var kind = del.getAttribute('data-del');
         var id = del.getAttribute('data-id');
         if(kind === 'weight'){ state.weightHistory = state.weightHistory.filter(function(w){ return w.id !== id; }); renderWeight(); renderProfileWeightBtn(); }
-        else if(kind === 'vaccine'){ state.vaccines = state.vaccines.filter(function(v){ return v.id !== id; }); renderVaccines(); }
+        else if(kind === 'vaccine'){ state.vaccines = state.vaccines.filter(function(v){ return v.id !== id; }); renderVaccines(); renderDdayCard(); }
         else if(kind === 'walk'){ state.walks = state.walks.filter(function(w){ return w.id !== id; }); renderWalks(); }
         else if(kind === 'litter'){ state.litter = state.litter.filter(function(x){ return x.id !== id; }); renderLitter(); }
         else if(kind === 'visit'){ state.visits = state.visits.filter(function(v){ return v.id !== id; }); renderLedger(); }
@@ -5449,9 +5800,25 @@ body.sc-lock{overflow:hidden}
     switchHospSub('vaccine');
     refreshTownUI();
 
+    // ✅ 오늘의 한 줄 체크 · 💉 D-day 카드
+    document.addEventListener('click', function(e){
+      var chip = e.target.closest ? e.target.closest('[data-check]') : null;
+      if(chip){ toggleTodayCheck(chip.getAttribute('data-check')); return; }
+      var go = e.target.closest ? e.target.closest('[data-dday-go]') : null;
+      if(go){ goToVaccineTab(); return; }
+      var qv = e.target.closest ? e.target.closest('[data-quick-vac]') : null;
+      if(qv){ prefillQuickVaccine(qv.getAttribute('data-quick-vac')); return; }
+    });
+
     // save on leave & print hooks
     window.addEventListener('pagehide', flushSave);
-    document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') flushSave(); });
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState === 'hidden'){ flushSave(); return; }
+      if(todayStr() !== checkDayStamp){ renderTodayCheck(); renderDdayCard(); }
+    });
+    setInterval(function(){
+      if(todayStr() !== checkDayStamp){ renderTodayCheck(); renderDdayCard(); }
+    }, 30000);
     window.addEventListener('beforeprint', function(){ buildPrintSheet(printMode); });
     window.addEventListener('afterprint', function(){
       document.body.classList.remove('printing');
@@ -5463,6 +5830,7 @@ body.sc-lock{overflow:hidden}
   /* ─────────── Init ─────────── */
   function init(){
     load();
+    loadChecks();
     loadTown();
     ledgerYear = String(new Date().getFullYear());
     ledgerMonth = null;
@@ -5486,7 +5854,7 @@ body.sc-lock{overflow:hidden}
 (function(){
   'use strict';
 
-  const APP_VERSION = '2026.12.19.18';
+  const APP_VERSION = '2026.12.22.01';
 
   // Service Worker 등록: 온라인일 때는 항상 최신(네트워크 우선), 오프라인일 때만 캐시
   if('serviceWorker' in navigator){
