@@ -1128,6 +1128,59 @@ body.sc-lock{overflow:hidden}
 .dday-quick-btn:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 #vacAddCard{scroll-margin-top:70px}
 
+/* ── 사료 탭 하단 추천 용품 v2 (강아지/고양이 세그먼트 탭 · 카테고리 칩 · 다중 상품 · 쿠팡 파트너스 제휴 시안 2026-12-25) ── */
+#tab-feeding .rt-defs{position:absolute;width:0;height:0;overflow:hidden}
+#tab-feeding .rt-panel{position:relative;margin-top:16px;padding:16px 14px 13px;border:1px solid #D6E6FB;border-radius:22px;background:linear-gradient(180deg,#F8FBFF 0%,#EEF6FF 100%);box-shadow:0 6px 18px rgba(59,130,246,.07)}
+#tab-feeding .rt-head{display:flex;align-items:center;gap:10px}
+#tab-feeding .rt-mark{flex:none;width:34px;height:34px;border-radius:12px;background:#fff;border:1px solid #DBEAFE;color:var(--sky);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(59,130,246,.10)}
+#tab-feeding .rt-mark svg{width:20px;height:20px;display:block}
+#tab-feeding .rt-title-row{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tab-feeding .rt-title{margin:0;font-family:var(--font);font-size:16.5px;font-weight:600;letter-spacing:-.025em;line-height:1.35;color:var(--ink)}
+#tab-feeding .rt-badge{flex:none;display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--sky-line);color:var(--sub);font-size:11px;font-weight:500;letter-spacing:.01em;line-height:1.4;white-space:nowrap}
+#tab-feeding .rt-sub{margin-top:8px;font-size:12.5px;font-weight:400;letter-spacing:-.01em;color:var(--sub);line-height:1.55}
+
+/* 종류 세그먼트 (🐶 강아지용품 / 🐱 고양이용품) */
+#tab-feeding .rt-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;padding:4px;border-radius:16px;background:#E6F0FE;border:1px solid #D6E6FB}
+#tab-feeding .rt-seg-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;min-width:0;padding:7px 6px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--sub);font-family:var(--font);font-size:14px;font-weight:500;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+#tab-feeding .rt-seg-btn .rt-emo{font-size:16px;line-height:1}
+#tab-feeding .rt-seg-btn[aria-selected="true"]{background:#fff;border-color:var(--sky-line);color:var(--sky-deep);font-weight:600;box-shadow:0 1px 4px rgba(59,130,246,.14)}
+#tab-feeding .rt-seg-btn:active{transform:translateY(1px)}
+#tab-feeding .rt-seg-btn:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+#tab-feeding .rt-pane[hidden]{display:none !important}
+
+/* 카테고리 필터 칩 (가로 스크롤) */
+#tab-feeding .rt-chips{display:flex;gap:6px;margin:12px -14px 0;padding:2px 14px 3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#tab-feeding .rt-chips::-webkit-scrollbar{display:none}
+#tab-feeding .rt-chips.is-more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),rgba(0,0,0,.08) 100%);mask-image:linear-gradient(to right,#000 calc(100% - 28px),rgba(0,0,0,.08) 100%)}
+#tab-feeding .rt-chip{flex:none;display:inline-flex;align-items:center;min-height:34px;padding:6px 13px;border:1px solid #D6E6FB;border-radius:999px;background:#fff;color:var(--sub);font-family:var(--font);font-size:13px;font-weight:500;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;cursor:pointer;transition:background .12s,color .12s,border-color .12s;touch-action:manipulation}
+#tab-feeding .rt-chip[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:#fff;font-weight:600;box-shadow:0 2px 6px rgba(59,130,246,.22)}
+#tab-feeding .rt-chip:active{transform:translateY(1px)}
+#tab-feeding .rt-chip:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+
+/* 상품 카드 2열 그리드 */
+#tab-feeding .rt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+#tab-feeding .rt-card{display:flex;flex-direction:column;width:100%;min-width:0;margin:0;padding:8px 8px 9px;border:1px solid #DCE9FA;border-radius:16px;background:#fff;color:inherit;font-family:var(--font);text-align:left;text-decoration:none;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.04);transition:border-color .15s,box-shadow .15s,transform .1s}
+#tab-feeding .rt-card[hidden]{display:none !important}
+#tab-feeding .rt-card:hover{border-color:var(--sky-line);box-shadow:0 4px 12px rgba(59,130,246,.12)}
+#tab-feeding .rt-card:hover .rt-go{background:#DBEAFE}
+#tab-feeding .rt-card:active{transform:translateY(1px)}
+#tab-feeding .rt-card:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+#tab-feeding .rt-thumb{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:86px;padding-top:12px;border-radius:12px;background:linear-gradient(180deg,#F1F7FF 0%,#E1EEFE 100%);color:var(--sky);overflow:hidden}
+#tab-feeding .rt-thumb.rt-t-butter{background:linear-gradient(180deg,#FFFDF3 0%,#FEF3CC 100%);color:#B45309}
+#tab-feeding .rt-thumb .rt-ic{width:34px;height:34px;display:block}
+#tab-feeding .rt-th{position:absolute;top:6px;left:6px;display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid #DBEAFE;color:#1D4ED8;font-size:10.5px;font-weight:500;letter-spacing:-.01em;line-height:1.5;white-space:nowrap}
+#tab-feeding .rt-thumb.rt-t-butter .rt-th{border-color:#FDE68A;color:#92400E}
+#tab-feeding .rt-name{display:block;margin-top:8px;min-height:2.76em;font-size:14px;font-weight:500;letter-spacing:-.02em;line-height:1.38;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+#tab-feeding .rt-go{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;margin-top:4px;padding:7px 6px;border-radius:10px;background:var(--sky-soft);color:var(--sky-deep);font-size:12.5px;font-weight:500;letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
+#tab-feeding .rt-chev{font-size:15px;line-height:1;margin-top:-2px;color:var(--sky)}
+#tab-feeding .rt-disc{margin-top:12px;padding-top:10px;border-top:1px solid #DBEAFE;font-size:11.5px;font-weight:400;line-height:1.55;color:#64748B;text-align:center;letter-spacing:-.005em}
+@media (min-width:760px){
+  #tab-feeding .rt-panel{padding:20px 20px 16px}
+  #tab-feeding .rt-chips{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+  #tab-feeding .rt-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+  #tab-feeding .rt-thumb{height:104px}
+  #tab-feeding .rt-name{font-size:14.5px}
+}
 </style>
 </head>
 <body>
@@ -1641,6 +1694,202 @@ body.sc-lock{overflow:hidden}
           <div id="fcResult"></div>
         </div>
       </div>
+
+        <!-- 추천 용품 v2 (사료 탭 하단 · 강아지/고양이 세그먼트 탭 · 카테고리 칩 · 2열 다중 상품 · 쿠팡 파트너스 검색 결과 제휴 링크 30종 2026-12-25) -->
+        <section class="rt-panel" id="rtPanel" aria-labelledby="rtTitle">
+          <svg class="rt-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><symbol id="rti-jar"><rect x="5.4" y="8.6" width="13.2" height="11.2" rx="3"/><path d="M8.8 8.6V7.2a1.8 1.8 0 0 1 1.8-1.8h2.8a1.8 1.8 0 0 1 1.8 1.8v1.4"/><path d="M9.2 13.4h5.6"/></symbol><symbol id="rti-bag"><path d="M6.4 8.4h11.2l1.1 9.6a1.9 1.9 0 0 1-1.9 2.1H7.2a1.9 1.9 0 0 1-1.9-2.1Z"/><path d="M8.6 8.4 10.2 5h3.6l1.6 3.4"/><path d="M9.6 13.6h4.8"/></symbol><symbol id="rti-stick"><rect x="4.4" y="9.6" width="15.2" height="4.8" rx="2.4"/><path d="M8.6 10.4l-1 3.2M12.6 10.4l-1 3.2M16.6 10.4l-1 3.2"/></symbol><symbol id="rti-bowl-slide"><path d="M4.4 11.4h15.2c0 4.6-3 7.4-7.6 7.4s-7.6-2.8-7.6-7.4Z"/><path d="M8.2 11.4v2.2M12 11.4v2.8M15.8 11.4v2.2"/><path d="M9.4 20.8h5.2"/></symbol><symbol id="rti-bowl-tall"><path d="M4.8 8.2h14.4c0 3.4-2.9 5.6-7.2 5.6s-7.2-2.2-7.2-5.6Z"/><path d="M9 13.6l-1.8 4.6M15 13.6l1.8 4.6"/><path d="M7.4 18.2h9.2"/></symbol><symbol id="rti-fountain"><path d="M12 3.4c2.3 3 3.9 5.1 3.9 7.2a3.9 3.9 0 1 1-7.8 0c0-2.1 1.6-4.2 3.9-7.2Z"/><path d="M4.5 19.2c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></symbol><symbol id="rti-harness"><path d="M8.2 5.6h7.6l1.8 4.8-1.2 8H7.6l-1.2-8Z"/><path d="M9.4 5.6c.5 1.4 1.4 2.2 2.6 2.2s2.1-.8 2.6-2.2"/><path d="M6.8 13.2h10.4"/><path d="M8 18.4v1.2M16 18.4v1.2"/></symbol><symbol id="rti-boot"><path d="M7.2 5.2h5.4v8h3.4c2 0 3.6 1.6 3.6 3.6v1.6H7.2Z"/><path d="M7.2 16.6h12.4"/><path d="M7.2 7.6h5.4"/></symbol><symbol id="rti-belt-leash"><rect x="3.8" y="7.4" width="16.4" height="5.2" rx="2.6"/><path d="M7.4 7.4v5.2"/><circle cx="14.8" cy="14" r="1.6"/><path d="M14.8 15.6c0 2.3-1.7 4-4 4H8.6"/></symbol><symbol id="rti-balm"><rect x="5.6" y="9.8" width="12.8" height="9.6" rx="3"/><path d="M8.8 9.8V8a1.8 1.8 0 0 1 1.8-1.8h2.8A1.8 1.8 0 0 1 15.2 8v1.8"/><circle cx="12" cy="15.6" r="1.5" fill="currentColor" stroke="none"/><circle cx="9.9" cy="13.4" r=".8" fill="currentColor" stroke="none"/><circle cx="12" cy="12.7" r=".8" fill="currentColor" stroke="none"/><circle cx="14.1" cy="13.4" r=".8" fill="currentColor" stroke="none"/></symbol><symbol id="rti-tissue"><rect x="4.8" y="9.6" width="14.4" height="9.8" rx="2.6"/><path d="M9.4 9.6c.3-2.4 1.3-3.8 2.9-3.8 1.3 0 2.1.8 2.5 2.2"/><path d="M8.8 14.6h6.4"/></symbol><symbol id="rti-ear"><rect x="8.4" y="9.2" width="7.2" height="10.4" rx="2.6"/><path d="M10.4 9.2V6.8h3.2v2.4"/><path d="M12 3.4v3.4"/><path d="M12 12.8c.9 1 1.3 1.8 1.3 2.5a1.3 1.3 0 1 1-2.6 0c0-.7.4-1.5 1.3-2.5Z"/></symbol><symbol id="rti-blanket"><path d="M5 8.6c2.2-1.6 4.4-1.6 6.8 0 2.4 1.6 4.6 1.6 6.8 0v7.8c-2.2 1.6-4.4 1.6-6.8 0-2.4-1.6-4.6-1.6-6.8 0Z"/><circle cx="9.2" cy="12.6" r=".8" fill="currentColor" stroke="none"/><circle cx="12.4" cy="13.6" r=".8" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.8" r=".8" fill="currentColor" stroke="none"/></symbol><symbol id="rti-tug"><path d="M8.2 15.8 15.8 8.2"/><circle cx="6.4" cy="17.6" r="2.6"/><circle cx="17.6" cy="6.4" r="2.6"/></symbol><symbol id="rti-puzzle"><rect x="4.8" y="5.6" width="14.4" height="13" rx="3"/><path d="M4.8 12.1h14.4M12 5.6v13"/><circle cx="8.4" cy="8.8" r="1" fill="currentColor" stroke="none"/><circle cx="15.6" cy="15.4" r="1" fill="currentColor" stroke="none"/></symbol><symbol id="rti-sachet"><rect x="3.8" y="9.6" width="13.6" height="4.8" rx="2.4"/><path d="M17.4 12h2.6"/><path d="M7.6 9.8l-1 4.4M11 9.8l-1 4.4M14.4 9.8l-1 4.4"/></symbol><symbol id="rti-bowl-ceramic"><path d="M4.4 12h15.2c0 4.5-3 7.3-7.6 7.3s-7.6-2.8-7.6-7.3Z"/><path d="M4.4 12c0-1.9 3.4-3.1 7.6-3.1s7.6 1.2 7.6 3.1"/><path d="M9.4 20.6h5.2"/></symbol><symbol id="rti-bowl-tilt"><path d="M4.8 9.6h14.4c0 3.6-2.9 5.8-7.2 5.8s-7.2-2.2-7.2-5.8Z"/><path d="M6.6 15.4h10.8l-1.8 3.6H8.4Z"/></symbol><symbol id="rti-litterbox"><rect x="4.2" y="9" width="15.6" height="8.8" rx="2.4"/><path d="M4.2 12.6h15.6"/><path d="M9.8 15.6h4.4"/></symbol><symbol id="rti-sandbag"><path d="M6.4 8.6h11.2l1.1 9.6a1.9 1.9 0 0 1-1.9 2.1H7.2a1.9 1.9 0 0 1-1.9-2.1Z"/><path d="M8.6 8.6 10.2 5.2h3.6l1.6 3.4"/><circle cx="9.8" cy="13.6" r=".8" fill="currentColor" stroke="none"/><circle cx="13.6" cy="13.6" r=".8" fill="currentColor" stroke="none"/><circle cx="11.6" cy="16.4" r=".8" fill="currentColor" stroke="none"/></symbol><symbol id="rti-mat"><rect x="4" y="7.6" width="16" height="10" rx="3"/><circle cx="8" cy="11" r=".8" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r=".8" fill="currentColor" stroke="none"/><circle cx="16" cy="11" r=".8" fill="currentColor" stroke="none"/><circle cx="10" cy="14.4" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="14.4" r=".8" fill="currentColor" stroke="none"/></symbol><symbol id="rti-brush"><rect x="4.4" y="6" width="15.2" height="5.2" rx="2.6"/><path d="M6.4 11.2v4.8M9.3 11.2v4.8M12 11.2v4.8M14.7 11.2v4.8M17.6 11.2v4.8"/></symbol><symbol id="rti-wand"><path d="M4.4 19.6 15.2 8.8"/><path d="M15.2 8.8c1.2-3.4 3.6-5.4 6-5.6-.2 2.4-2.2 4.8-5.6 6Z"/><path d="M15.2 8.8 20.6 4"/><path d="M16.3 8.2l1.2-2.5M18 6.6l1.3-2.3"/></symbol><symbol id="rti-cushion"><rect x="5.2" y="8" width="13.6" height="10.4" rx="4"/><path d="M12 15.2v-3.4"/><path d="M12 13.4c0-1.7 1-2.8 2.8-2.8 0 1.7-1 2.8-2.8 2.8Z"/><path d="M12 13.4c0-1.7-1-2.8-2.8-2.8 0 1.7 1 2.8 2.8 2.8Z"/></symbol><symbol id="rti-track"><circle cx="12" cy="12" r="7.8"/><circle cx="12" cy="12" r="3.4"/><circle cx="16.2" cy="7.8" r="1.7" fill="currentColor" stroke="none"/></symbol></defs></svg>
+          <div class="rt-head">
+            <span class="rt-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.6s-7.2-4.4-7.2-9.6A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7.2 2.5c0 5.2-7.2 9.6-7.2 9.6Z"/></svg></span>
+            <div class="rt-title-row">
+              <h3 class="rt-title" id="rtTitle">우리 아이 추천 용품</h3>
+              <span class="rt-badge">광고·제휴</span>
+            </div>
+          </div>
+          <p class="rt-sub">종류별로 모은 용품을 한 번에 둘러보세요.</p>
+
+          <div class="rt-seg" role="tablist" aria-label="용품 종류 선택">
+            <button type="button" class="rt-seg-btn" role="tab" id="rtTabDog" aria-selected="true" aria-controls="rtPaneDog" data-rt-sp="dog"><span class="rt-emo" aria-hidden="true">🐶</span>강아지용품</button>
+            <button type="button" class="rt-seg-btn" role="tab" id="rtTabCat" aria-selected="false" aria-controls="rtPaneCat" tabindex="-1" data-rt-sp="cat"><span class="rt-emo" aria-hidden="true">🐱</span>고양이용품</button>
+          </div>
+
+          <div class="rt-pane" id="rtPaneDog" role="tabpanel" aria-labelledby="rtTabDog">
+            <div class="rt-chips" role="group" aria-label="강아지용품 카테고리">
+              <button type="button" class="rt-chip" data-rt-cat="all" aria-pressed="true">전체</button>
+              <button type="button" class="rt-chip" data-rt-cat="feed" aria-pressed="false">사료·간식</button>
+              <button type="button" class="rt-chip" data-rt-cat="bowl" aria-pressed="false">식기·급수</button>
+              <button type="button" class="rt-chip" data-rt-cat="walk" aria-pressed="false">산책·외출</button>
+              <button type="button" class="rt-chip" data-rt-cat="care" aria-pressed="false">위생·케어</button>
+              <button type="button" class="rt-chip" data-rt-cat="toy" aria-pressed="false">장난감</button>
+            </div>
+            <div class="rt-grid" id="rtGridDog" aria-label="강아지용품 목록">
+            <a class="rt-card" href="https://link.coupang.com/a/jKT6XMJtcq" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="feed">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">사료·간식</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-jar"/></svg></span>
+              <span class="rt-name">스테인리스 밀폐 사료통 5kg</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKT8dzZycm" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="feed">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">사료·간식</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-bag"/></svg></span>
+              <span class="rt-name">동결건조 닭고기 간식</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKT816aszQ" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="feed">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">사료·간식</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-stick"/></svg></span>
+              <span class="rt-name">치석 케어 덴탈 껌 스틱</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKT1IpURY4" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="bowl">
+              <span class="rt-thumb"><span class="rt-th">식기·급수</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-bowl-slide"/></svg></span>
+              <span class="rt-name">실리콘 슬로우 식기</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUatX3mKG" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="bowl">
+              <span class="rt-thumb"><span class="rt-th">식기·급수</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-bowl-tall"/></svg></span>
+              <span class="rt-name">세라믹 높이조절 식기</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUbIrSj6G" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="bowl">
+              <span class="rt-thumb"><span class="rt-th">식기·급수</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-fountain"/></svg></span>
+              <span class="rt-name">무소음 필터 자동 급수기</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUcrb3fYy" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="walk">
+              <span class="rt-thumb"><span class="rt-th">산책·외출</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-harness"/></svg></span>
+              <span class="rt-name">겨울 패딩 하네스</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUdaC63ZA" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="walk">
+              <span class="rt-thumb"><span class="rt-th">산책·외출</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-boot"/></svg></span>
+              <span class="rt-name">미끄럼방지 겨울 신발</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUdSpA4Sy" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="walk">
+              <span class="rt-thumb"><span class="rt-th">산책·외출</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-belt-leash"/></svg></span>
+              <span class="rt-name">핸즈프리 허리 리드줄</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUeGXNdYa" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="care">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">위생·케어</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-balm"/></svg></span>
+              <span class="rt-name">천연 발바닥 보습밤</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUfBWxDbM" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="care">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">위생·케어</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-tissue"/></svg></span>
+              <span class="rt-name">저자극 눈물 세정 티슈</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUgpQK8CO" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="care">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">위생·케어</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-ear"/></svg></span>
+              <span class="rt-name">반려견 귀 세정 클리너</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUg4bhoVo" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="toy">
+              <span class="rt-thumb"><span class="rt-th">장난감</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-blanket"/></svg></span>
+              <span class="rt-name">노즈워크 담요</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUhCHTEtg" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="toy">
+              <span class="rt-thumb"><span class="rt-th">장난감</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-tug"/></svg></span>
+              <span class="rt-name">삑삑이 터그 장난감</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUiygMgSq" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="toy">
+              <span class="rt-thumb"><span class="rt-th">장난감</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-puzzle"/></svg></span>
+              <span class="rt-name">간식 숨기는 퍼즐 토이</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            </div>
+          </div>
+          <div class="rt-pane" id="rtPaneCat" role="tabpanel" aria-labelledby="rtTabCat" hidden>
+            <div class="rt-chips" role="group" aria-label="고양이용품 카테고리">
+              <button type="button" class="rt-chip" data-rt-cat="all" aria-pressed="true">전체</button>
+              <button type="button" class="rt-chip" data-rt-cat="feed" aria-pressed="false">사료·간식</button>
+              <button type="button" class="rt-chip" data-rt-cat="bowl" aria-pressed="false">식기·급수</button>
+              <button type="button" class="rt-chip" data-rt-cat="litter" aria-pressed="false">화장실·모래</button>
+              <button type="button" class="rt-chip" data-rt-cat="care" aria-pressed="false">위생·케어</button>
+              <button type="button" class="rt-chip" data-rt-cat="toy" aria-pressed="false">장난감</button>
+            </div>
+            <div class="rt-grid" id="rtGridCat" aria-label="고양이용품 목록">
+            <a class="rt-card" href="https://link.coupang.com/a/jKUjnUlWX6" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="feed">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">사료·간식</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-jar"/></svg></span>
+              <span class="rt-name">밀폐 사료통 3kg</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUjZLVdQq" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="feed">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">사료·간식</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-bag"/></svg></span>
+              <span class="rt-name">동결건조 닭안심 간식</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUkAIqmGW" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="feed">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">사료·간식</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-sachet"/></svg></span>
+              <span class="rt-name">참치 리퀴드 스틱 간식</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUlZ4T2J2" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="bowl">
+              <span class="rt-thumb"><span class="rt-th">식기·급수</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-bowl-ceramic"/></svg></span>
+              <span class="rt-name">도자기 식기</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUncLF2Ky" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="bowl">
+              <span class="rt-thumb"><span class="rt-th">식기·급수</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-bowl-tilt"/></svg></span>
+              <span class="rt-name">경사형 세라믹 식기</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUnRKI896" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="bowl">
+              <span class="rt-thumb"><span class="rt-th">식기·급수</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-fountain"/></svg></span>
+              <span class="rt-name">스테인리스 무소음 정수기</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUopRIlkO" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="litter">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">화장실·모래</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-litterbox"/></svg></span>
+              <span class="rt-name">대형 서랍형 화장실</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUoUTj6lN" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="litter">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">화장실·모래</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-sandbag"/></svg></span>
+              <span class="rt-name">먼지 적은 벤토나이트 모래</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUqjN72Oa" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="litter">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">화장실·모래</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-mat"/></svg></span>
+              <span class="rt-name">모래 안 튀는 매트</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jJACyZen4S" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="care">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">위생·케어</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-brush"/></svg></span>
+              <span class="rt-name">헤어볼 슬리커 브러시</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUrr5EVJk" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="care">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">위생·케어</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-ear"/></svg></span>
+              <span class="rt-name">고양이 귀 세정제</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUsd9Rxan" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="care">
+              <span class="rt-thumb rt-t-butter"><span class="rt-th">위생·케어</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-tissue"/></svg></span>
+              <span class="rt-name">눈물 자국 세정 티슈</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUsQN0zgy" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="toy">
+              <span class="rt-thumb"><span class="rt-th">장난감</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-wand"/></svg></span>
+              <span class="rt-name">깃털 낚싯대 장난감</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUtCasTRY" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="toy">
+              <span class="rt-thumb"><span class="rt-th">장난감</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-cushion"/></svg></span>
+              <span class="rt-name">캣닢 쿠션 토이</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            <a class="rt-card" href="https://link.coupang.com/a/jKUukls07g" target="_blank" rel="sponsored noopener noreferrer" data-rt-cat="toy">
+              <span class="rt-thumb"><span class="rt-th">장난감</span><svg class="rt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#rti-track"/></svg></span>
+              <span class="rt-name">3단 공 굴리기 트랙</span>
+              <span class="rt-go">보러 가기 <span class="rt-chev" aria-hidden="true">›</span></span>
+            </a>
+            </div>
+          </div>
+
+          <p class="rt-disc">이 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+        </section>
+        </section>
     </section>
 
   </main>
@@ -5257,6 +5506,7 @@ body.sc-lock{overflow:hidden}
     if(refbox) refbox.innerHTML = isCat
       ? '<b>참고</b> · 체중은 <b>kg</b> 단위로 적습니다. 자묘부터 노령묘까지 같은 공식을 씁니다. 결과는 <b>출발점</b>이고, 2주마다 체중과 적정 체형(갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 상태)을 보며 조금씩 조정하세요.'
       : '<b>참고</b> · 체중은 <b>kg</b> 단위로 적습니다. 소형견(예: 4kg)부터 대형견(예: 30kg)까지 같은 공식을 씁니다. 결과는 <b>출발점</b>이고, 2주마다 체중과 적정 체형(갈비뼈가 살짝 만져지고 위에서 보면 허리선이 보이는 상태)을 보며 조금씩 조정하세요.';
+    if(window.rtSyncSpecies) window.rtSyncSpecies(isCat ? 'cat' : 'dog');
     refreshVacTypes();
     refreshTownUI();
   }
@@ -5850,11 +6100,118 @@ body.sc-lock{overflow:hidden}
 })();
 </script>
 <script>
+/* ─────────── 사료 탭 하단 추천 용품 v2 (강아지/고양이 세그먼트 탭 · 카테고리 칩 · 다중 상품 · 쿠팡 파트너스 링크 30종) 2026-12-25 ─────────── */
+(function(){
+  'use strict';
+  var panel = document.getElementById('rtPanel');
+  if(!panel) return;
+
+  var SPECIES = ['dog', 'cat'];
+  var rtState = { profile: null, current: null, filter: { dog: 'all', cat: 'all' } };
+
+  function qa(sel, root){ return Array.prototype.slice.call((root || panel).querySelectorAll(sel)); }
+  function tabFor(sp){ return document.getElementById(sp === 'cat' ? 'rtTabCat' : 'rtTabDog'); }
+  function paneFor(sp){ return document.getElementById(sp === 'cat' ? 'rtPaneCat' : 'rtPaneDog'); }
+
+  function paintTabs(){
+    SPECIES.forEach(function(sp){
+      var tab = tabFor(sp), on = (rtState.current === sp);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      paneFor(sp).hidden = !on;
+    });
+  }
+  function paintChipHint(sp){
+    var chips = paneFor(sp).querySelector('.rt-chips');
+    if(!chips) return;
+    var more = (chips.scrollLeft + chips.clientWidth) < (chips.scrollWidth - 2);
+    chips.classList.toggle('is-more', more);
+  }
+  function paintChips(sp){
+    var pane = paneFor(sp), cur = rtState.filter[sp];
+    qa('.rt-chip', pane).forEach(function(c){
+      c.setAttribute('aria-pressed', c.getAttribute('data-rt-cat') === cur ? 'true' : 'false');
+    });
+    qa('.rt-card', pane).forEach(function(card){
+      card.hidden = !(cur === 'all' || card.getAttribute('data-rt-cat') === cur);
+    });
+  }
+  function setSpecies(sp){
+    if(sp !== 'cat') sp = 'dog';
+    rtState.current = sp;
+    paintTabs();
+    paintChips(sp);
+    var chips = paneFor(sp).querySelector('.rt-chips');
+    if(chips) chips.scrollLeft = 0;
+    paintChipHint(sp);
+  }
+  function setFilter(sp, cat){
+    if(sp !== rtState.current) return;
+    rtState.filter[sp] = cat;
+    paintChips(sp);
+  }
+  /* 프로필의 반려동물 종류가 바뀔 때만 기본 탭을 따라 바꾼다 (탭을 직접 누르면 그 선택 유지) */
+  function syncProfile(sp){
+    if(sp !== 'cat') sp = 'dog';
+    if(rtState.profile === sp) return;
+    rtState.profile = sp;
+    rtState.filter[sp] = 'all';
+    setSpecies(sp);
+  }
+  window.rtSyncSpecies = syncProfile;
+
+  qa('.rt-chips').forEach(function(box){
+    box.addEventListener('scroll', function(){
+      var pane = box.closest('.rt-pane');
+      paintChipHint(pane && pane.id === 'rtPaneCat' ? 'cat' : 'dog');
+    }, { passive: true });
+  });
+  window.addEventListener('resize', function(){ if(rtState.current) paintChipHint(rtState.current); });
+  /* 사료 탭이 화면에 보이기 시작할 때(패널이 hidden → 표시)도 힌트를 다시 계산 */
+  if(window.ResizeObserver){
+    var rtRO = new ResizeObserver(function(){ if(rtState.current) paintChipHint(rtState.current); });
+    qa('.rt-chips').forEach(function(box){ rtRO.observe(box); });
+  }
+
+  panel.addEventListener('click', function(e){
+    var tab = e.target.closest ? e.target.closest('.rt-seg-btn') : null;
+    if(tab){ setSpecies(tab.getAttribute('data-rt-sp')); return; }
+    var chip = e.target.closest ? e.target.closest('.rt-chip') : null;
+    if(chip){
+      var pane = chip.closest('.rt-pane');
+      var sp = (pane && pane.id === 'rtPaneCat') ? 'cat' : 'dog';
+      var cat = chip.getAttribute('data-rt-cat');
+      if(cat !== rtState.filter[sp]) setFilter(sp, cat);
+      return;
+    }
+    /* 상품 카드는 <a target="_blank" rel="sponsored noopener noreferrer"> 링크라 기본 이동 동작에 맡긴다 */
+  });
+
+  /* 세그먼트 탭 좌우 방향키 이동 */
+  panel.addEventListener('keydown', function(e){
+    var tab = e.target.closest ? e.target.closest('.rt-seg-btn') : null;
+    if(!tab) return;
+    if(e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End'){
+      e.preventDefault();
+      var next = tab.getAttribute('data-rt-sp') === 'dog' ? 'cat' : 'dog';
+      if(e.key === 'Home') next = 'dog';
+      if(e.key === 'End') next = 'cat';
+      setSpecies(next);
+      tabFor(next).focus();
+    }
+  });
+
+  /* 첫 상태: 지금 화면에 표시된 프로필 종류(🐶/🐱)에 맞춘다 */
+  var ico = document.getElementById('fcInputIco');
+  syncProfile((ico && ico.textContent.indexOf('🐱') >= 0) ? 'cat' : 'dog');
+})();
+</script>
+<script>
 /* ─────────── 자동 업데이트 (홈 화면 앱도 아이콘을 지우지 않고 최신 버전 반영) ─────────── */
 (function(){
   'use strict';
 
-  const APP_VERSION = '2026.12.22.01';
+  const APP_VERSION = '2026.12.25.01';
 
   // Service Worker 등록: 온라인일 때는 항상 최신(네트워크 우선), 오프라인일 때만 캐시
   if('serviceWorker' in navigator){
